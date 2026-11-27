@@ -80,8 +80,38 @@
   aspect-ratio: 571 / 761;
 }
 
-.panel > .imageBlock {
-  aspect-ratio: 16 / 9; /* volle-breedte foto, zelfde verhouding als de afbeelding */
+/* Eerste foto (biljet op tafel), zelfde verhouding als de afbeelding */
+.panel > .hero {
+  aspect-ratio: 16 / 9;
+}
+
+/* Voorkant / achterkant: hele biljet zichtbaar, niks bijgesneden */
+.panel > .bill {
+  aspect-ratio: 2400 / 1286;
+}
+
+/* Tekstblok tussen de foto's — lijnt uit met de kolommen van het metablok */
+.textRow {
+  display: grid;
+  grid-template-columns: 150px 300px 1fr;
+  gap: var(--gap);
+  padding: calc(var(--gap) * 2) 0;
+}
+
+.textLabel {
+  grid-column: 2;
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.text {
+  grid-column: 3;
+  color: #d9d9d9;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 640px;
 }
 
 .imageBlock img {
@@ -124,11 +154,22 @@
     font-size: 14px;
   }
 
-  .grid {
+  .textRow {
     grid-template-columns: 1fr;
+    gap: 8px;
+    padding: var(--gap) 0;
   }
 
-  .desktopOnly {
-    display: none;
+  .textLabel,
+  .text {
+    grid-column: 1;
+  }
+
+  .textLabel {
+    font-size: 16px;
+  }
+
+  .text {
+    font-size: 14px;
   }
 }
