@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,10 +6,16 @@ import SmoothScroll from "@/components/SmoothScroll";
 import PageTransition from "@/components/PageTransition";
 
 // Inter, in de 3 gewichten die je gebruikt: Regular / Semi Bold / Bold
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Zelf gehost (app/fonts) i.p.v. Google Fonts, zodat de build niet meer
+// afhangt van Google tijdens het deployen.
+const inter = localFont({
+  src: [
+    { path: "./fonts/Inter-Regular.woff", weight: "400", style: "normal" },
+    { path: "./fonts/Inter-SemiBold.woff", weight: "600", style: "normal" },
+    { path: "./fonts/Inter-Bold.woff", weight: "700", style: "normal" },
+  ],
   variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata = {
