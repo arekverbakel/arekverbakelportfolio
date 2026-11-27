@@ -127,4 +127,8 @@
   .grid {
     grid-template-columns: 1fr;
   }
+
+  .desktopOnly {
+    display: none;
+  }
 }

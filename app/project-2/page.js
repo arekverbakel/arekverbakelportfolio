@@ -13,6 +13,8 @@ const GALLERY = [
   { src: "/images/herman-schets-3.png", alt: "Herman — schets 3" },
   { src: "/images/herman-schets-4.png", alt: "Herman — schets 4" },
   { src: "/images/herman-schets-5.png", alt: "Herman — schets 5" },
+  // desktopOnly: alleen zichtbaar op desktop, verborgen op mobiel
+  { src: "/images/herman-schets-6.png", alt: "Herman — schets 6", desktopOnly: true },
   { src: "/images/herman-schets-8.png", alt: "Herman — schets 8" },
 ];
 
@@ -62,7 +64,10 @@ export default function HermanProject() {
 
             <div className={styles.grid}>
               {GALLERY.map((img) => (
-                <div className={styles.imageBlock} key={img.src}>
+                <div
+                  className={`${styles.imageBlock} ${img.desktopOnly ? styles.desktopOnly : ""}`}
+                  key={img.src}
+                >
                   <img src={img.src} alt={img.alt} />
                 </div>
               ))}
