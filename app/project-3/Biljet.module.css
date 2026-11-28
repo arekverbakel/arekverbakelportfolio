@@ -146,6 +146,8 @@
   .meta {
     grid-template-columns: 1fr;
     gap: var(--gap);
+    /* zelfde ruimte tussen samenvatting en eerste foto als bij de tekstblokken */
+    padding-bottom: var(--gap);
   }
 
   .metaLabel {
