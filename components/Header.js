@@ -56,7 +56,7 @@ export default function Header() {
         </div>
         <div className={`${styles.textBlock} ${styles.availability}`}>
           <p className={styles.label}>Beschikbaar als freelancer</p>
-          <p className={styles.value}>vanaf september 2026</p>
+          <p className={styles.value}>vanaf december 2026</p>
         </div>
         <MagneticButton
           href="mailto:arekverbakelbusiness@gmail.com"

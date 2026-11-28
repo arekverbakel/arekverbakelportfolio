@@ -1,0 +1,71 @@
+.wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1500 / 844;
+  background: #000;
+  cursor: none;
+  touch-action: pan-y; /* verticaal scrollen blijft werken op telefoon */
+  user-select: none;
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+}
+
+.wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Foto in het donker: nog zichtbaar, maar gedimd */
+.dark {
+  filter: brightness(0.22) saturate(0.6);
+}
+
+/* Felle UV-foto, alleen binnen de zachte lichtcirkel */
+.lit {
+  filter: brightness(1.15) saturate(1.2);
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.35) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.35) 70%,
+    transparent 100%
+  );
+}
+
+/* Desktop: groot in het midden van de foto */
+.hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-light);
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Telefoon: blijft klein onderaan, zoals het was */
+@media (max-width: 640px) {
+  .hint {
+    top: auto;
+    bottom: var(--gap);
+    transform: translateX(-50%);
+    font-size: 14px;
+  }
+}

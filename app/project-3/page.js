@@ -78,6 +78,11 @@ export default function BiljetProject() {
               <img src="/images/200-voorkant.png" alt="€200 bankbiljet — voorkant" />
             </div>
 
+            {/* Achterkant (AK) */}
+            <div className={`${styles.imageBlock} ${styles.bill}`}>
+              <img src="/images/200-achterkant.png" alt="€200 bankbiljet — achterkant" />
+            </div>
+
             {/* Tekst 2 */}
             <div className={styles.textRow}>
               <SplitReveal as="p" className={styles.textLabel}>
@@ -92,11 +97,6 @@ export default function BiljetProject() {
                 project laat mijn werk in Photoshop en Illustrator en mijn oog
                 voor precisie van hun beste kant zien.
               </SplitReveal>
-            </div>
-
-            {/* Achterkant (AK) */}
-            <div className={`${styles.imageBlock} ${styles.bill}`}>
-              <img src="/images/200-achterkant.png" alt="€200 bankbiljet — achterkant" />
             </div>
 
             {/* UV-foto met zaklamp-effect */}

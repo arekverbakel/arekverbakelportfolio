@@ -23,7 +23,9 @@ export default function UvReveal({ src, alt, radius = 220 }) {
     const xTo = gsap.quickTo(el, "--x", { duration: 0.35, ease: "power3.out", unit: "px" });
     const yTo = gsap.quickTo(el, "--y", { duration: 0.35, ease: "power3.out", unit: "px" });
 
-    let hintHidden = false;
+    // Op telefoon is de lamp een klein beetje kleiner
+    const getRadius = () =>
+      window.matchMedia("(max-width: 640px)").matches ? radius * 0.85 : radius;
 
     const move = (e) => {
       const rect = el.getBoundingClientRect();
@@ -35,15 +37,15 @@ export default function UvReveal({ src, alt, radius = 220 }) {
       const rect = el.getBoundingClientRect();
       // Lamp direct op de juiste plek laten beginnen
       gsap.set(el, { "--x": `${e.clientX - rect.left}px`, "--y": `${e.clientY - rect.top}px` });
-      gsap.to(el, { "--r": `${radius}px`, duration: 0.6, ease: "power3.out" });
-      if (!hintHidden && hintRef.current) {
-        hintHidden = true;
-        gsap.to(hintRef.current, { autoAlpha: 0, duration: 0.4 });
-      }
+      gsap.to(el, { "--r": `${getRadius()}px`, duration: 0.6, ease: "power3.out" });
+      // Hint weg zolang de lamp aan is
+      if (hintRef.current) gsap.to(hintRef.current, { autoAlpha: 0, duration: 0.4, overwrite: true });
     };
 
     const leave = () => {
       gsap.to(el, { "--r": "0px", duration: 0.6, ease: "power3.inOut" });
+      // Hint komt terug, zodat je weet dat je hem opnieuw kunt gebruiken
+      if (hintRef.current) gsap.to(hintRef.current, { autoAlpha: 1, duration: 0.5, delay: 0.3, overwrite: true });
     };
 
     el.addEventListener("pointerenter", enter);
