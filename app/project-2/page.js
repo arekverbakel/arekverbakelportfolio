@@ -120,7 +120,7 @@ export default function HermanProject() {
 
             <div className={styles.imageBlock}>
               <img
-                src="/images/herman-museum.png"
+                src="/images/herman-museum-v2.png"
                 alt="Herman — eindresultaat"
               />
             </div>
