@@ -88,6 +88,14 @@
 /* Voorkant / achterkant: hele biljet zichtbaar, niks bijgesneden */
 .panel > .bill {
   aspect-ratio: 2400 / 1286;
+  border-radius: 0; /* alleen voorkant en achterkant: geen afgeronde hoeken */
+}
+
+/* Desktop: dubbele afstand tussen voorkant en achterkant (20px → 40px) */
+@media (min-width: 641px) {
+  .panel > .bill + .bill {
+    margin-top: var(--gap);
+  }
 }
 
 /* Tekstblok tussen de foto's — lijnt uit met de kolommen van het metablok */

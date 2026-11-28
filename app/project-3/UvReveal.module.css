@@ -60,12 +60,9 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
-/* Telefoon: blijft klein onderaan, zoals het was */
+/* Telefoon: kleiner, maar ook in het midden */
 @media (max-width: 640px) {
   .hint {
-    top: auto;
-    bottom: var(--gap);
-    transform: translateX(-50%);
-    font-size: 14px;
+    font-size: 16px;
   }
 }
