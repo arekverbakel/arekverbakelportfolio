@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import styles from "./Biljet.module.css";
+import UvReveal from "./UvReveal";
 
 export const metadata = {
   title: "€200 — Arek Verbakel",
@@ -40,11 +41,11 @@ export default function BiljetProject() {
                   Samenvatting
                 </SplitReveal>
                 <SplitReveal as="p" className={styles.metaSummary}>
-                  Een volledig zelf ontworpen bankbiljet van 200 euro,
-                  geïnspireerd op de complexe opbouw van moderne
-                  eurobiljetten. Vol persoonlijke details, van mijn Nissan
-                  Micra tot verwijzingen naar Uden, laat dit ontwerp zien hoe
-                  technische precisie en betekenis samenkomen in één beeld.
+                  Een zelf ontworpen bankbiljet van 200 euro, geïnspireerd door
+                  de complexe opbouw van bankbiljetten. Vol persoonlijke
+                  details, van mijn toenmalige Nissan Micra tot verwijzingen
+                  naar Uden, laat dit ontwerp zien hoe technische precisie en
+                  betekenis samenkomen in één beeld.
                 </SplitReveal>
               </div>
             </div>
@@ -97,6 +98,9 @@ export default function BiljetProject() {
             <div className={`${styles.imageBlock} ${styles.bill}`}>
               <img src="/images/200-achterkant.png" alt="€200 bankbiljet — achterkant" />
             </div>
+
+            {/* UV-foto met zaklamp-effect */}
+            <UvReveal src="/images/200-uv.png" alt="€200 bankbiljet onder UV-licht" />
           </div>
         </div>
       </article>

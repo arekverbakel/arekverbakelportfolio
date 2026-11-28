@@ -91,27 +91,26 @@
 }
 
 /* Tekstblok tussen de foto's — lijnt uit met de kolommen van het metablok */
+/* Drie gelijke ruimtes: fotorand → subtitel → tekst → fotorand */
 .textRow {
+  --text-space: clamp(40px, 12vw, 170px);
   display: grid;
-  grid-template-columns: 150px 300px 1fr;
-  gap: var(--gap);
-  padding: calc(var(--gap) * 2) 0;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--text-space);
+  padding: calc(var(--gap) * 2) var(--text-space);
 }
 
 .textLabel {
-  grid-column: 2;
   color: var(--color-white);
   font-size: 20px;
   font-weight: 600;
 }
 
 .text {
-  grid-column: 3;
   color: #d9d9d9;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
-  max-width: 640px;
 }
 
 .imageBlock img {
@@ -158,11 +157,6 @@
     grid-template-columns: 1fr;
     gap: 8px;
     padding: var(--gap) 0;
-  }
-
-  .textLabel,
-  .text {
-    grid-column: 1;
   }
 
   .textLabel {
