@@ -63,7 +63,7 @@ export default function HermanProject() {
                   Samenvatting
                 </SplitReveal>
                 <SplitReveal as="p" className={styles.metaSummary}>
-                  Voor dit persoonlijke project ontwikkelde ik een groot
+                  Voor dit stageproject bij Studio Giftig ontwikkelde ik een groot
                   wandwerk rond een anatomisch skelet als uitgangspunt. Met
                   behulp van een grid-transfertechniek werd de compositie
                   stap voor stap opgebouwd: van ruwe schets tot volledig
@@ -120,7 +120,7 @@ export default function HermanProject() {
 
             <div className={styles.imageBlock}>
               <img
-                src="/images/herman-laatste-foto.png"
+                src="/images/herman-museum.png"
                 alt="Herman — eindresultaat"
               />
             </div>
