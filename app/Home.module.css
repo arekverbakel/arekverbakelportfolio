@@ -147,7 +147,7 @@
 .viewMore {
   display: block;
   text-align: center;
-  margin-top: var(--gap);
+  margin-top: var(--section-padding-y); /* zelfde afstand als op projectpagina's */
   margin-bottom: var(--gap);
   font-size: clamp(16px, calc(12.69px + 0.884vw), 24px);
   font-weight: 600;

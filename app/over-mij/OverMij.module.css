@@ -173,7 +173,7 @@
 
 /* ================= PORTFOLIO PREVIEW ================= */
 .portfolio {
-  padding-bottom: var(--section-padding-y);
+  padding-bottom: 0; /* ruimte onder de link = zelfde als projectpagina's */
 }
 
 .range {
@@ -211,7 +211,7 @@
 .back {
   display: block;
   text-align: center;
-  margin-top: var(--gap);
+  margin-top: var(--section-padding-y); /* zelfde afstand als op projectpagina's */
   margin-bottom: var(--gap);
   font-size: 24px;
   font-weight: 600;
