@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
+import HeroTitle from "@/components/HeroTitle";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 
@@ -21,10 +22,10 @@ export default function Home() {
           <span>GOEDE</span>
         </div>
 
-        <h1 className={styles.heroTitle}>
-          <span className={styles.heroMedia}>MEDIA</span>
-          <span>VORMGEVER</span>
-        </h1>
+        <HeroTitle
+          className={styles.heroTitle}
+          mediaClassName={styles.heroMedia}
+        />
       </section>
 
       {/* ---------- NAAST HET ONTWERPEN ---------- */}
