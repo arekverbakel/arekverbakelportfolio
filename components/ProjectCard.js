@@ -1,4 +1,5 @@
 import TransitionLink from "./TransitionLink";
+import Marquee from "./Marquee";
 import styles from "./ProjectCard.module.css";
 
 export default function ProjectCard({ project }) {
@@ -11,7 +12,7 @@ export default function ProjectCard({ project }) {
         <span>{project.title}</span>
         <span>{project.label}</span>
       </div>
-      <p className={styles.cardTag}>{project.tag}</p>
+      <Marquee text={project.tag} className={styles.cardTag} />
     </TransitionLink>
   );
 }

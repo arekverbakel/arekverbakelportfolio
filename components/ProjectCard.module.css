@@ -33,8 +33,10 @@
 }
 
 .cardTag {
-  padding-left: var(--gap);
-  padding-right: var(--gap);
+  /* margin i.p.v. padding: de lopende tekst verdwijnt dan precies
+     op dezelfde lijn als de titel erboven */
+  margin-left: var(--gap);
+  margin-right: var(--gap);
   color: var(--color-light);
   font-size: clamp(14px, calc(11.51px + 0.663vw), 20px);
   font-weight: 400;
