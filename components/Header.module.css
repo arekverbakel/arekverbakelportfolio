@@ -32,6 +32,7 @@
 
 .value {
   color: #d9d9d9;
+  font-weight: 400; /* grijze regel niet dikgedrukt */
 }
 
 .cta {

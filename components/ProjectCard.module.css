@@ -3,6 +3,7 @@
   border-radius: var(--radius);
   background: var(--color-darkest);
   padding: var(--gap);
+  min-width: 0; /* kaart volgt de kolombreedte, niet de lengte van de lopende tekst */
 }
 
 .cardImage {
