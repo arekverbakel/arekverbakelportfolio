@@ -42,7 +42,7 @@ export default function Home() {
         </div>
         <div className={styles.aboutPhoto}>
           {/* Vervang public/images/profile.png door je eigen foto in kleur —
-              wordt hier automatisch zwart-wit via CSS grayscale. */}
+              wordt in kleur getoond. */}
           <img src="/images/profile.png" alt="Arek Verbakel" />
         </div>
       </section>
