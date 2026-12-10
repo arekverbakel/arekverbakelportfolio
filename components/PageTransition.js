@@ -1,88 +1,85 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import gsap from "gsap";
+import { buildSnapshot, tearTransition, slideTransition } from "./pageTransitions";
+
+// ▼ Kies hier de pagina-overgang:
+//   "tear"  = pagina wordt afgescheurd (hoofdkeuze)
+//   "slide" = nieuwe pagina schuift van onder naar boven (backup, zoals itsjay.us)
+const TRANSITION = "tear";
+const SPEED = 1; // hoger = sneller
 
 const TransitionContext = createContext(() => {});
 export const usePageTransition = () => useContext(TransitionContext);
 
-// Bouwt de "d" van een vol-scherm paneel met een golvende rand op hoogte edgeY
-// (0 = boven, 100 = onder, in een 0-100 viewBox). curve = sterkte van de bocht.
-function buildPath(edgeY, curve) {
-  return `M0,100 L0,${edgeY + curve} Q50,${edgeY - curve} 100,${edgeY + curve} L100,100 Z`;
-}
-
 export default function PageTransition({ children }) {
-  const pathRef = useRef(null);
   const router = useRouter();
   const pathname = usePathname();
-  const state = useRef({ edgeY: 100, pendingHref: null });
+  const busy = useRef(false);
+  const current = useRef(null); // lopende overgang ({ ready })
+  const safety = useRef(null);
   const isFirstRender = useRef(true);
 
-  const navigate = (href) => {
-    if (state.current.pendingHref) return; // animatie al bezig
-    state.current.pendingHref = href;
-
-    gsap.to(state.current, {
-      edgeY: 0,
-      duration: 0.7,
-      ease: "power3.inOut",
-      onUpdate: () => {
-        const progress = 1 - state.current.edgeY / 100;
-        const curve = 18 * Math.sin(progress * Math.PI);
-        pathRef.current?.setAttribute(
-          "d",
-          buildPath(state.current.edgeY, curve)
-        );
-      },
-      onComplete: () => {
-        router.push(href);
-      },
-    });
+  const markReady = () => {
+    clearTimeout(safety.current);
+    const wrapper = document.getElementById("smooth-wrapper");
+    if (wrapper) wrapper.style.visibility = "";
+    const t = current.current;
+    current.current = null;
+    t?.ready();
   };
 
-  // Zodra de nieuwe pagina gemount is (pathname veranderd), het paneel weer weghalen.
+  const navigate = (href, clickX) => {
+    if (busy.current) return; // overgang al bezig
+
+    const url = new URL(href, window.location.href);
+    // zelfde pagina (bijv. alleen een #anker): geen overgang
+    if (url.pathname === window.location.pathname) {
+      router.push(href);
+      return;
+    }
+
+    const snap = buildSnapshot();
+    if (!snap) {
+      router.push(href);
+      return;
+    }
+
+    busy.current = true;
+    const onDone = () => {
+      busy.current = false;
+    };
+
+    if (TRANSITION === "slide") {
+      current.current = slideTransition(snap, { speed: SPEED, onDone });
+    } else {
+      const x = typeof clickX === "number" ? clickX : window.innerWidth;
+      const side = x >= window.innerWidth / 2 ? 1 : -1;
+      current.current = tearTransition(snap, { side, speed: SPEED, onDone });
+      // oude pagina onder het blaadje verbergen, zodat je bij het scheuren
+      // niet nog een keer de oude pagina ziet
+      const wrapper = document.getElementById("smooth-wrapper");
+      if (wrapper) wrapper.style.visibility = "hidden";
+    }
+
+    router.push(href);
+    // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
+    safety.current = setTimeout(markReady, 4000);
+  };
+
+  // Nieuwe pagina staat er (pathname veranderd) → overgang afmaken
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    if (!state.current.pendingHref) return;
-    state.current.pendingHref = null;
-
-    gsap.to(state.current, {
-      edgeY: 100,
-      duration: 0.7,
-      ease: "power3.inOut",
-      onUpdate: () => {
-        const progress = state.current.edgeY / 100;
-        const curve = 18 * Math.sin(progress * Math.PI);
-        pathRef.current?.setAttribute(
-          "d",
-          buildPath(state.current.edgeY, curve)
-        );
-      },
-    });
+    if (current.current) markReady();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
     <TransitionContext.Provider value={navigate}>
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        style={{
-          position: "fixed",
-          inset: 0,
-          width: "100vw",
-          height: "100vh",
-          zIndex: 999,
-          pointerEvents: "none",
-        }}
-        aria-hidden="true"
-      >
-        <path ref={pathRef} d={buildPath(100, 0)} fill="#171717" />
-      </svg>
       {children}
     </TransitionContext.Provider>
   );
