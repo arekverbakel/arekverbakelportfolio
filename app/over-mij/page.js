@@ -4,6 +4,7 @@ import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./OverMij.module.css";
+import Img from "@/components/Img";
 
 export const metadata = {
   title: "Over mij — Arek Verbakel",
@@ -57,7 +58,7 @@ export default function OverMijPage() {
           </WordReveal>
         </div>
         <div className={styles.aboutPhoto}>
-          <img src="/images/profile.png" alt="Arek Verbakel" />
+          <Img src="/images/profile.png" alt="Arek Verbakel" />
         </div>
       </section>
 

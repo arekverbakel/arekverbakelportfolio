@@ -1,0 +1,179 @@
+.wrap {
+  padding-top: 8px;
+  padding-bottom: var(--section-padding-y);
+}
+
+/* ---------- Donker paneel: titel + grijs paneel ---------- */
+.dark {
+  background: #171717;
+  border-radius: var(--radius);
+  padding: 32px var(--gap) var(--gap);
+}
+
+.title {
+  text-align: center;
+  color: var(--color-white);
+  font-size: 92px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  margin-bottom: var(--gap);
+}
+
+/* ---------- Grijs paneel: metablok + fotogrid + eindfoto ---------- */
+.panel {
+  background: #262626;
+  border-radius: var(--radius);
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 150px 300px 1fr;
+  gap: var(--gap);
+}
+
+.metaLabel {
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.metaYear {
+  color: var(--color-white);
+  font-size: 55px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.metaValue {
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.metaSummary {
+  color: #d9d9d9;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+.imageBlock {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 571 / 761;
+}
+
+.grid .imageBlock {
+  aspect-ratio: 571 / 761;
+}
+
+/* Eerste foto (de reep), zelfde verhouding als de afbeelding */
+.panel > .hero {
+  aspect-ratio: 4 / 3;
+}
+
+/* Voorkant / achterkant: hele biljet zichtbaar, niks bijgesneden */
+.panel > .bill {
+  aspect-ratio: 2400 / 1286;
+  border-radius: 0; /* alleen voorkant en achterkant: geen afgeronde hoeken */
+}
+
+/* Desktop: dubbele afstand tussen voorkant en achterkant (20px → 40px) */
+@media (min-width: 641px) {
+  .panel > .bill + .bill {
+    margin-top: var(--gap);
+  }
+}
+
+/* Tekstblok tussen de foto's — lijnt uit met de kolommen van het metablok */
+/* Drie gelijke ruimtes: fotorand → subtitel → tekst → fotorand */
+.textRow {
+  --text-space: clamp(40px, 12vw, 170px);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--text-space);
+  padding: calc(var(--gap) * 2) var(--text-space);
+}
+
+.textLabel {
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.text {
+  color: #d9d9d9;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.imageBlock img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+  margin-top: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 40px;
+    margin-bottom: calc(var(--gap) / 1.5);
+  }
+
+  .meta {
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+    /* zelfde ruimte tussen samenvatting en eerste foto als bij de tekstblokken */
+    padding-bottom: var(--gap);
+  }
+
+  .metaLabel {
+    font-size: 16px;
+  }
+
+  .metaYear {
+    font-size: 40px;
+  }
+
+  .metaValue,
+  .metaSummary {
+    font-size: 14px;
+  }
+
+  .textRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: var(--gap) 0;
+  }
+
+  .textLabel {
+    font-size: 16px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+}

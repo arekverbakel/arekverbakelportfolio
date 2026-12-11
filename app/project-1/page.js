@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import styles from "./Smart.module.css";
+import Img from "@/components/Img";
 
 export const metadata = {
   title: "SMART — Arek Verbakel",
@@ -54,31 +55,31 @@ export default function SmartProject() {
             </div>
 
             <div className={styles.imageBlock}>
-              <img src="/images/smart-poster.png" alt="SMART campagneposter" />
+              <Img src="/images/smart-poster.png" alt="SMART campagneposter" />
             </div>
             <div className={styles.imageBlock}>
-              <img
+              <Img
                 src="/images/smart-logo-guide.png"
                 alt="SMART logo-richtlijnen"
               />
             </div>
             <div className={styles.imageBlock}>
-              <img src="/images/smart-colors.png" alt="SMART kleurenpalet" />
+              <Img src="/images/smart-colors.png" alt="SMART kleurenpalet" />
             </div>
             <div className={styles.imageBlock}>
-              <img
+              <Img
                 src="/images/smart-typography.png"
                 alt="SMART lettertypes"
               />
             </div>
             <div className={styles.imageBlock}>
-              <img
+              <Img
                 src="/images/smart-moodboard.png"
                 alt="SMART moodboard en symbolen"
               />
             </div>
             <div className={styles.imageBlock}>
-              <img
+              <Img
                 src="/images/smart-iphone-template.png"
                 alt="SMART iPhone template mockups"
               />

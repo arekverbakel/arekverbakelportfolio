@@ -53,6 +53,30 @@ export function buildSnapshot() {
 
   const pageClone = wrapper.cloneNode(true);
   stripIds(pageClone);
+
+  // Lichter maken: foto's die nu niet in beeld zijn, hoeven in de kopie niet
+  // opnieuw geladen/getekend te worden (scheelt veel op de telefoon).
+  const realImgs = wrapper.querySelectorAll("img");
+  const cloneImgs = pageClone.querySelectorAll("img");
+  const vh = window.innerHeight;
+  realImgs.forEach((img, i) => {
+    const c = cloneImgs[i];
+    if (!c) return;
+    const r = img.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > vh + 50) {
+      c.style.width = `${r.width}px`;
+      c.style.height = `${r.height}px`;
+      c.style.visibility = "hidden";
+      c.removeAttribute("srcset");
+      c.removeAttribute("src");
+    } else {
+      // zichtbare foto: dezelfde versie gebruiken die al geladen is
+      if (img.currentSrc) {
+        c.removeAttribute("srcset");
+        c.src = img.currentSrc;
+      }
+    }
+  });
   pageClone.style.cssText = "position:absolute;inset:0;overflow:hidden;";
   const content = pageClone.firstElementChild;
   if (content) {

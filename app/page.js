@@ -5,6 +5,7 @@ import HeroTitle from "@/components/HeroTitle";
 import WordReveal from "@/components/WordReveal";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
+import Img from "@/components/Img";
 
 // Homepage toont alleen de eerste 2 projecten (zo staat het in Figma) —
 // de volledige lijst (incl. "meer binnenkort") staat op /portfolio.
@@ -43,7 +44,7 @@ export default function Home() {
         <div className={styles.aboutPhoto}>
           {/* Vervang public/images/profile.png door je eigen foto in kleur —
               wordt in kleur getoond. */}
-          <img src="/images/profile.png" alt="Arek Verbakel" />
+          <Img src="/images/profile.png" alt="Arek Verbakel" />
         </div>
       </section>
 

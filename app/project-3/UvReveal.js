@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import styles from "./UvReveal.module.css";
+import Img from "@/components/Img";
 
 /**
  * UV-zaklamp: de foto is standaard donker. Waar je met je muis (of vinger)
@@ -64,9 +65,9 @@ export default function UvReveal({ src, alt, radius = 220 }) {
   return (
     <div ref={wrapRef} className={styles.wrap}>
       {/* Donkere basis: altijd zichtbaar */}
-      <img src={src} alt={alt} className={styles.dark} draggable="false" />
+      <Img src={src} alt={alt} className={styles.dark} draggable="false" />
       {/* Felle UV-laag: alleen zichtbaar binnen de lichtcirkel */}
-      <img src={src} alt="" aria-hidden="true" className={styles.lit} draggable="false" />
+      <Img src={src} alt="" aria-hidden="true" className={styles.lit} draggable="false" />
       <span ref={hintRef} className={styles.hint}>
         Beweeg eroverheen met de UV-lamp
       </span>

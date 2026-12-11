@@ -2,6 +2,7 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import styles from "./Biljet.module.css";
 import UvReveal from "./UvReveal";
+import Img from "@/components/Img";
 
 export const metadata = {
   title: "€200 — Arek Verbakel",
@@ -52,7 +53,7 @@ export default function BiljetProject() {
 
             {/* Eerste foto: het biljet op tafel */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <img src="/images/project-200.png" alt="€200 — bankbiljet ontwerp" />
+              <Img src="/images/project-200.png" alt="€200 — bankbiljet ontwerp" />
             </div>
 
             {/* Tekst 1 */}
@@ -75,12 +76,12 @@ export default function BiljetProject() {
 
             {/* Voorkant (VK) */}
             <div className={`${styles.imageBlock} ${styles.bill}`}>
-              <img src="/images/200-voorkant.png" alt="€200 bankbiljet — voorkant" />
+              <Img src="/images/200-voorkant.png" alt="€200 bankbiljet — voorkant" />
             </div>
 
             {/* Achterkant (AK) */}
             <div className={`${styles.imageBlock} ${styles.bill}`}>
-              <img src="/images/200-achterkant.png" alt="€200 bankbiljet — achterkant" />
+              <Img src="/images/200-achterkant.png" alt="€200 bankbiljet — achterkant" />
             </div>
 
             {/* Tekst 2 */}

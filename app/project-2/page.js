@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import styles from "./Herman.module.css";
+import Img from "@/components/Img";
 
 export const metadata = {
   title: "Herman — Arek Verbakel",
@@ -24,7 +25,7 @@ function renderImage(img) {
       className={`${styles.imageBlock} ${img.desktopOnly ? styles.desktopOnly : ""}`}
       key={img.src}
     >
-      <img src={img.src} alt={img.alt} />
+      <Img src={img.src} alt={img.alt} />
     </div>
   );
 }
@@ -119,7 +120,7 @@ export default function HermanProject() {
             </div>
 
             <div className={styles.imageBlock}>
-              <img
+              <Img
                 src="/images/herman-museum-v2.png"
                 alt="Herman — eindresultaat"
               />
