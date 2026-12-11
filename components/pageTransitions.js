@@ -97,8 +97,20 @@ export function buildSnapshot() {
   sheet.appendChild(curl);
 
   root.append(shade, sheet);
+  // Eerst onzichtbaar klaarzetten: de telefoon moet de foto's in de kopie nog
+  // even tekenen. Pas als dat klaar is wordt de kopie getoond (geen witte flits).
+  root.style.visibility = "hidden";
   document.body.appendChild(root);
-  return { root, shade, sheet, curl };
+
+  const decodes = [...pageClone.querySelectorAll("img")]
+    .filter((img) => img.getAttribute("src"))
+    .map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+  const maxWait = new Promise((r) => setTimeout(r, 300)); // nooit langer wachten dan dit
+  const whenReady = Promise.race([Promise.all(decodes), maxWait]).then(
+    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+  );
+
+  return { root, shade, sheet, curl, whenReady };
 }
 
 /** Rafelige scheurlijn: lijst met [x in %, y in px]. */

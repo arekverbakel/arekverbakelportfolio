@@ -51,21 +51,26 @@ export default function PageTransition({ children }) {
       busy.current = false;
     };
 
-    if (TRANSITION === "slide") {
-      current.current = slideTransition(snap, { speed: SPEED, onDone });
-    } else {
-      const x = typeof clickX === "number" ? clickX : window.innerWidth;
-      const side = x >= window.innerWidth / 2 ? 1 : -1;
-      current.current = tearTransition(snap, { side, speed: SPEED, onDone });
-      // oude pagina onder het blaadje verbergen, zodat je bij het scheuren
-      // niet nog een keer de oude pagina ziet
-      const wrapper = document.getElementById("smooth-wrapper");
-      if (wrapper) wrapper.style.visibility = "hidden";
-    }
+    // Wachten tot de kopie helemaal klaar is, dan in één keer wisselen
+    snap.whenReady.then(() => {
+      snap.root.style.visibility = "";
 
-    router.push(href);
-    // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
-    safety.current = setTimeout(markReady, 4000);
+      if (TRANSITION === "slide") {
+        current.current = slideTransition(snap, { speed: SPEED, onDone });
+      } else {
+        const x = typeof clickX === "number" ? clickX : window.innerWidth;
+        const side = x >= window.innerWidth / 2 ? 1 : -1;
+        current.current = tearTransition(snap, { side, speed: SPEED, onDone });
+        // oude pagina onder het blaadje verbergen, zodat je bij het scheuren
+        // niet nog een keer de oude pagina ziet
+        const wrapper = document.getElementById("smooth-wrapper");
+        if (wrapper) wrapper.style.visibility = "hidden";
+      }
+
+      router.push(href);
+      // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
+      safety.current = setTimeout(markReady, 4000);
+    });
   };
 
   // Nieuwe pagina staat er (pathname veranderd) → overgang afmaken
