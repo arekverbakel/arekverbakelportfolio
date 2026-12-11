@@ -45,11 +45,20 @@ export function buildSnapshot() {
     "position:absolute;inset:0;background:#fff;overflow:hidden;will-change:transform;"
   );
 
+  // Waar staat de pagina NU echt op het scherm? Op desktop verschuift
+  // ScrollSmoother de inhoud zelf, op de telefoon scrolt de browser gewoon.
+  // Door de echte positie te meten klopt de kopie in beide gevallen.
+  const realContent = wrapper.firstElementChild;
+  const top = realContent ? realContent.getBoundingClientRect().top : 0;
+
   const pageClone = wrapper.cloneNode(true);
   stripIds(pageClone);
   pageClone.style.cssText = "position:absolute;inset:0;overflow:hidden;";
   const content = pageClone.firstElementChild;
-  if (content) content.style.width = "100%";
+  if (content) {
+    content.style.width = "100%";
+    content.style.transform = `translate3d(0px, ${top}px, 0px)`;
+  }
   sheet.appendChild(pageClone);
 
   if (header) {
