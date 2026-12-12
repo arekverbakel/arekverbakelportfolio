@@ -1,5 +1,6 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
+import ProjectIntro from "@/components/ProjectIntro";
 import styles from "./Biljet.module.css";
 import UvReveal from "./UvReveal";
 import Img from "@/components/Img";
@@ -12,42 +13,43 @@ export default function BiljetProject() {
   return (
     <>
       <article className={`container ${styles.wrap}`}>
-        <div className={styles.dark}>
-          <SplitReveal as="h1" className={styles.title}>
+        <ProjectIntro />
+        <div className={styles.dark} data-intro="block">
+          <h1 className={styles.title} data-intro="title">
             €200
-          </SplitReveal>
+          </h1>
 
-          <div className={styles.panel}>
+          <div className={styles.panel} data-intro="panel">
             <div className={styles.meta}>
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Jaar
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaYear}>
+                </p>
+                <p className={styles.metaYear} data-intro="value">
                   2025
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Diensten
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaValue}>
+                </p>
+                <p className={styles.metaValue} data-intro="value">
                   Kunst, bankbiljet
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Samenvatting
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaSummary}>
+                </p>
+                <p className={styles.metaSummary} data-intro="value">
                   Een zelf ontworpen bankbiljet van 200 euro, geïnspireerd door
                   de complexe opbouw van bankbiljetten. Vol persoonlijke
                   details, van mijn toenmalige Nissan Micra tot verwijzingen
                   naar Uden, laat dit ontwerp zien hoe technische precisie en
                   betekenis samenkomen in één beeld.
-                </SplitReveal>
+                </p>
               </div>
             </div>
 

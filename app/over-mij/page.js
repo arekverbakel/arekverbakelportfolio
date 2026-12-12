@@ -1,5 +1,4 @@
 import SplitReveal from "@/components/SplitReveal";
-import WordReveal from "@/components/WordReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS } from "@/lib/projects";
@@ -50,12 +49,12 @@ export default function OverMijPage() {
       <section className={`container ${styles.about}`}>
         <div className={styles.aboutText}>
           <SplitReveal as="h2">Naast het ontwerpen</SplitReveal>
-          <WordReveal as="p">
+          <SplitReveal as="p">
             Buiten het ontwerpen om vind je me vaak in de sportschool.
             Daarnaast ben ik altijd wel aan het creëren, of dat nu digitaal is
             of op papier. Ik ben altijd op zoek naar nieuwe vormen en ideeën
             om mijn werk sterker te maken.
-          </WordReveal>
+          </SplitReveal>
         </div>
         <div className={styles.aboutPhoto}>
           <Img src="/images/profile.png" alt="Arek Verbakel" />

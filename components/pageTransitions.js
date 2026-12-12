@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import { signalPageReveal } from "@/lib/pageReveal";
 
 /**
  * PAGINA-OVERGANGEN
@@ -206,6 +207,7 @@ export function tearTransition(snap, { side = 1, speed = 1, onDone } = {}) {
 
   const fall = () => {
     sway?.kill();
+    signalPageReveal(); // nieuwe pagina komt nu tevoorschijn → animaties mogen starten
     gsap
       .timeline({ onComplete: finish })
       .timeScale(speed)
@@ -265,6 +267,7 @@ export function slideTransition(snap, { speed = 1, onDone } = {}) {
 
   return {
     ready() {
+      signalPageReveal();
       const wrapper = document.getElementById("smooth-wrapper");
       const H = window.innerHeight;
       if (!wrapper) {

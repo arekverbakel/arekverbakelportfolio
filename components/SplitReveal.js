@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { whenPageVisible } from "@/lib/pageReveal";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -36,22 +37,30 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
       return wrapper;
     });
 
-    const anim = gsap.from(split.lines, {
-      yPercent: 110,
-      opacity: 0,
-      duration: 1.6,
-      ease: "power3.out",
-      stagger: 0.18,
-      scrollTrigger: {
-        trigger: el,
-        start: "top 85%",
-        once: true,
-      },
+    // Beginstand meteen (verstopt), maar pas animeren als de pagina echt
+    // zichtbaar is (na de afscheur-overgang).
+    gsap.set(split.lines, { yPercent: 110, opacity: 0 });
+    let anim;
+    const cancel = whenPageVisible(() => {
+      anim = gsap.to(split.lines, {
+        yPercent: 0,
+        opacity: 1,
+        duration: 1.6,
+        ease: "power3.out",
+        stagger: 0.18,
+        delay: 0.15,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          once: true,
+        },
+      });
     });
 
     return () => {
-      anim.scrollTrigger?.kill();
-      anim.kill();
+      cancel();
+      anim?.scrollTrigger?.kill();
+      anim?.kill();
       split.revert();
       wrappers.forEach((w) => w.remove());
     };

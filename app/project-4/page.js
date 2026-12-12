@@ -1,5 +1,6 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
+import ProjectIntro from "@/components/ProjectIntro";
 import Img from "@/components/Img";
 import styles from "./BanditBars.module.css";
 
@@ -12,42 +13,43 @@ export default function BanditBarsProject() {
   return (
     <>
       <article className={`container ${styles.wrap}`}>
-        <div className={styles.dark}>
-          <SplitReveal as="h1" className={styles.title}>
+        <ProjectIntro />
+        <div className={styles.dark} data-intro="block">
+          <h1 className={styles.title} data-intro="title">
             BANDIT BARS
-          </SplitReveal>
+          </h1>
 
-          <div className={styles.panel}>
+          <div className={styles.panel} data-intro="panel">
             <div className={styles.meta}>
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Jaar
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaYear}>
+                </p>
+                <p className={styles.metaYear} data-intro="value">
                   2026
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Diensten
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaValue}>
+                </p>
+                <p className={styles.metaValue} data-intro="value">
                   Verpakkingsontwerp, branding, mock-up
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Samenvatting
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaSummary}>
+                </p>
+                <p className={styles.metaSummary} data-intro="value">
                   Bandit Bars is een zelf bedacht merk voor een vitamine- en
                   proteïnereep. Met de slogan &ldquo;Steelt je honger&rdquo; en
                   een warm verloop van dieprood naar oranje laat de verpakking
                   in één oogopslag zien waar de reep voor staat: veel smaak en
                   veel energie.
-                </SplitReveal>
+                </p>
               </div>
             </div>
 

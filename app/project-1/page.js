@@ -1,5 +1,6 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
+import ProjectIntro from "@/components/ProjectIntro";
 import styles from "./Smart.module.css";
 import Img from "@/components/Img";
 
@@ -11,38 +12,39 @@ export default function SmartProject() {
   return (
     <>
       <article className={`container ${styles.wrap}`}>
-        <div className={styles.dark}>
-          <SplitReveal as="h1" className={styles.title}>
+        <ProjectIntro />
+        <div className={styles.dark} data-intro="block">
+          <h1 className={styles.title} data-intro="title">
             SMART
-          </SplitReveal>
+          </h1>
 
           {/* Grijs paneel: bevat zowel het metablok als alle afbeeldingen,
               zo staat het ook in Figma (niet los ervan). */}
-          <div className={styles.panel}>
+          <div className={styles.panel} data-intro="panel">
             <div className={styles.meta}>
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Jaar
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaYear}>
+                </p>
+                <p className={styles.metaYear} data-intro="value">
                   2026
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Diensten
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaValue}>
+                </p>
+                <p className={styles.metaValue} data-intro="value">
                   Logo, huisstijl, social content
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Samenvatting
-                </SplitReveal>
-              <SplitReveal as="p" className={styles.metaSummary}>
+                </p>
+              <p className={styles.metaSummary} data-intro="value">
                   Smart is een marketing consultant die ondernemers helpt om
                   op een slimme, authentieke en effectieve manier zichtbaar
                   te worden op social media. Voor dit merk ontwikkelde ik een
@@ -50,7 +52,7 @@ export default function SmartProject() {
                   uitstraalt zonder afstandelijk te worden. Het ontwerp is
                   helder, modern en vriendelijk precies zoals Smart zelf
                   opereert: strategisch sterk, maar altijd persoonlijk.
-                </SplitReveal>
+                </p>
               </div>
             </div>
 

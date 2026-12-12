@@ -1,5 +1,6 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
+import ProjectIntro from "@/components/ProjectIntro";
 import styles from "./Herman.module.css";
 import Img from "@/components/Img";
 
@@ -34,43 +35,44 @@ export default function HermanProject() {
   return (
     <>
       <article className={`container ${styles.wrap}`}>
-        <div className={styles.dark}>
-          <SplitReveal as="h1" className={styles.title}>
+        <ProjectIntro />
+        <div className={styles.dark} data-intro="block">
+          <h1 className={styles.title} data-intro="title">
             Herman
-          </SplitReveal>
+          </h1>
 
-          <div className={styles.panel}>
+          <div className={styles.panel} data-intro="panel">
             <div className={styles.meta}>
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Jaar
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaYear}>
+                </p>
+                <p className={styles.metaYear} data-intro="value">
                   2025
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Diensten
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaValue}>
+                </p>
+                <p className={styles.metaValue} data-intro="value">
                   Muurschildering, concept, artdirection
-                </SplitReveal>
+                </p>
               </div>
 
               <div className={styles.metaCol}>
-                <SplitReveal as="p" className={styles.metaLabel}>
+                <p className={styles.metaLabel} data-intro="label">
                   Samenvatting
-                </SplitReveal>
-                <SplitReveal as="p" className={styles.metaSummary}>
+                </p>
+                <p className={styles.metaSummary} data-intro="value">
                   Voor dit stageproject bij Studio Giftig ontwikkelde ik een groot
                   wandwerk rond een anatomisch skelet als uitgangspunt. Met
                   behulp van een grid-transfertechniek werd de compositie
                   stap voor stap opgebouwd: van ruwe schets tot volledig
                   spraygeschilderde schedel. Het proces stond centraal net
                   zoveel als het eindresultaat.
-                </SplitReveal>
+                </p>
               </div>
             </div>
 

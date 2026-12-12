@@ -2,7 +2,6 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import HeroTitle from "@/components/HeroTitle";
-import WordReveal from "@/components/WordReveal";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 import Img from "@/components/Img";
@@ -34,12 +33,12 @@ export default function Home() {
       <section className={`container ${styles.about}`}>
         <div className={styles.aboutText}>
           <SplitReveal as="h2">Naast het ontwerpen</SplitReveal>
-          <WordReveal as="p">
+          <SplitReveal as="p">
             Buiten het ontwerpen om vind je me vaak in de sportschool.
             Daarnaast ben ik altijd wel aan het creëren, of dat nu digitaal is
             of op papier. Ik ben altijd op zoek naar nieuwe vormen en ideeën
             om mijn werk sterker te maken.
-          </WordReveal>
+          </SplitReveal>
         </div>
         <div className={styles.aboutPhoto}>
           {/* Vervang public/images/profile.png door je eigen foto in kleur —

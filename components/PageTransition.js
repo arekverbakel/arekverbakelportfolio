@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { buildSnapshot, tearTransition, slideTransition } from "./pageTransitions";
+import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 
 // ▼ Kies hier de pagina-overgang:
 //   "tear"  = pagina wordt afgescheurd (hoofdkeuze)
@@ -27,7 +28,8 @@ export default function PageTransition({ children }) {
     if (wrapper) wrapper.style.visibility = "";
     const t = current.current;
     current.current = null;
-    t?.ready();
+    if (t) t.ready();
+    else signalPageReveal();
   };
 
   const navigate = (href, clickX) => {
@@ -65,6 +67,7 @@ export default function PageTransition({ children }) {
         if (wrapper) wrapper.style.visibility = "hidden";
       }
 
+      startPageTransition(); // animaties op de nieuwe pagina wachten tot het blaadje valt
       router.push(href);
       // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
       safety.current = setTimeout(markReady, 4000);

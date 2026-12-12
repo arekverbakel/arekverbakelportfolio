@@ -91,9 +91,18 @@
   min-width: 0;
 }
 
+/* Telefoon: ook naast elkaar, maar allebei precies even groot (vierkant).
+   De visitekaartjes worden aan de zijkanten iets bijgesneden. */
 @media (max-width: 640px) {
-  .duo {
-    flex-direction: column;
+  .duoSquare,
+  .duoWide {
+    flex: 1 1 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .duo .imageBlock img {
+    height: 100%;
+    object-fit: cover;
   }
 }
 

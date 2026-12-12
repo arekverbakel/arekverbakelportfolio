@@ -120,3 +120,15 @@ main {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Projectpagina-binnenkomst (ProjectIntro): beginstand vóór de animatie,
+   zodat je niks ziet "flitsen" voordat de animatie start. */
+[data-intro="block"],
+[data-intro="panel"] {
+  opacity: 0;
+}
+[data-intro="title"],
+[data-intro="label"],
+[data-intro="value"] {
+  transform: translateY(105%);
+}
