@@ -78,11 +78,22 @@ export default function SmartProject() {
                 alt="SMART moodboard en symbolen"
               />
             </div>
-            <div className={styles.imageBlock}>
-              <Img
-                src="/images/smart-iphone-template.png"
-                alt="SMART iPhone template mockups"
-              />
+            {/* Laatste rij: telefoons links, visitekaartjes rechts (even hoog) */}
+            <div className={styles.duo}>
+              <div className={`${styles.imageBlock} ${styles.duoSquare}`}>
+                <Img
+                  src="/images/smart-telefoons-mockup.png"
+                  alt="SMART social media mockups op telefoons"
+                  sizes="(max-width: 640px) 100vw, 45vw"
+                />
+              </div>
+              <div className={`${styles.imageBlock} ${styles.duoWide}`}>
+                <Img
+                  src="/images/smart-visitekaartjes-mockup.png"
+                  alt="SMART visitekaartjes"
+                  sizes="(max-width: 640px) 100vw, 55vw"
+                />
+              </div>
             </div>
           </div>
         </div>

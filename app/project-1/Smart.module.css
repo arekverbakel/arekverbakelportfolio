@@ -74,6 +74,29 @@
   display: block;
 }
 
+/* Twee foto's naast elkaar, even hoog: breedte verdeeld naar verhouding
+   (telefoons 1:1, visitekaartjes 4:3) */
+.duo {
+  display: flex;
+  gap: var(--gap);
+}
+
+.duoSquare {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.duoWide {
+  flex: 1.3333 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .duo {
+    flex-direction: column;
+  }
+}
+
 .back {
   display: block;
   text-align: center;

@@ -16,6 +16,13 @@ import gsap from "gsap";
 
 export const TEAR_OFFSET = 16; // hoogte van het afgescheurde randje (px)
 
+// Voorbereidingstijd na een klik (ms). De telefoon tekent dan alvast de kopie.
+// Op desktop is dit korter, want daar is het nooit een probleem geweest.
+const isTouch = () =>
+  typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+const PREPARE_MIN_TOUCH = 250;
+const PREPARE_MAX_TOUCH = 400;
+
 function el(css) {
   const d = document.createElement("div");
   d.style.cssText = css;
@@ -54,34 +61,62 @@ export function buildSnapshot() {
   const pageClone = wrapper.cloneNode(true);
   stripIds(pageClone);
 
-  // Lichter maken: foto's die nu niet in beeld zijn, hoeven in de kopie niet
-  // opnieuw geladen/getekend te worden (scheelt veel op de telefoon).
-  const realImgs = wrapper.querySelectorAll("img");
-  const cloneImgs = pageClone.querySelectorAll("img");
+  // LICHTER MAKEN — alles wat nu niet in beeld is, wordt in de kopie
+  // verborgen (de ruimte blijft wel bestaan). Dan hoeft de telefoon alleen
+  // het stukje te tekenen dat je echt ziet.
   const vh = window.innerHeight;
-  realImgs.forEach((img, i) => {
-    const c = cloneImgs[i];
-    if (!c) return;
-    const r = img.getBoundingClientRect();
-    if (r.bottom < -50 || r.top > vh + 50) {
-      c.style.width = `${r.width}px`;
-      c.style.height = `${r.height}px`;
-      c.style.visibility = "hidden";
-      c.removeAttribute("srcset");
-      c.removeAttribute("src");
-    } else {
-      // zichtbare foto: dezelfde versie gebruiken die al geladen is
-      if (img.currentSrc) {
-        c.removeAttribute("srcset");
-        c.src = img.currentSrc;
+  const vw = window.innerWidth;
+  const prune = (real, copy) => {
+    const realKids = real.children;
+    const copyKids = copy.children;
+    for (let i = 0; i < realKids.length; i++) {
+      const r = realKids[i];
+      const c = copyKids[i];
+      if (!c) continue;
+      const b = r.getBoundingClientRect();
+      const offscreen =
+        b.bottom < -40 || b.top > vh + 40 || b.right < -40 || b.left > vw + 40;
+      if (offscreen && b.height > 0) {
+        c.style.visibility = "hidden";
+        if (c.tagName === "IMG") {
+          c.style.width = `${b.width}px`;
+          c.style.height = `${b.height}px`;
+          c.removeAttribute("srcset");
+          c.removeAttribute("src");
+        }
+        c.querySelectorAll("img").forEach((img) => {
+          img.removeAttribute("srcset");
+          img.removeAttribute("src");
+        });
+        continue; // niet verder kijken binnen iets dat toch verborgen is
       }
+      if (c.tagName === "IMG" && r.currentSrc) {
+        // zichtbare foto: precies de versie die al geladen is
+        c.removeAttribute("srcset");
+        c.src = r.currentSrc;
+      }
+      prune(r, c);
     }
+  };
+  prune(wrapper, pageClone);
+
+  // Geen losse "lagen" in de kopie (will-change maakt de telefoon trager)
+  pageClone.querySelectorAll('[style*="will-change"]').forEach((n) => {
+    n.style.willChange = "auto";
   });
+
   pageClone.style.cssText = "position:absolute;inset:0;overflow:hidden;";
   const content = pageClone.firstElementChild;
   if (content) {
+    // Gewoon neerzetten op de juiste hoogte, zonder transform. Met een
+    // transform werd de HELE pagina (van boven tot onder) één grote laag
+    // die de telefoon eerst helemaal moest tekenen → witte flits.
+    content.style.transform = "none";
+    content.style.willChange = "auto";
+    content.style.position = "absolute";
+    content.style.left = "0px";
+    content.style.top = `${top}px`;
     content.style.width = "100%";
-    content.style.transform = `translate3d(0px, ${top}px, 0px)`;
   }
   sheet.appendChild(pageClone);
 
@@ -97,18 +132,23 @@ export function buildSnapshot() {
   sheet.appendChild(curl);
 
   root.append(shade, sheet);
-  // Eerst onzichtbaar klaarzetten: de telefoon moet de foto's in de kopie nog
-  // even tekenen. Pas als dat klaar is wordt de kopie getoond (geen witte flits).
-  root.style.visibility = "hidden";
+
+  // VOORBEREIDEN — de kopie ligt al bovenop, maar bijna onzichtbaar
+  // (opacity 0.01). Zo tekent de telefoon hem alvast, terwijl je nog de echte
+  // pagina ziet. Na een korte pauze wordt hij in één keer getoond.
+  root.style.opacity = "0.01";
   document.body.appendChild(root);
 
-  const decodes = [...pageClone.querySelectorAll("img")]
+  const decodes = [...sheet.querySelectorAll("img")]
     .filter((img) => img.getAttribute("src"))
     .map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
-  const maxWait = new Promise((r) => setTimeout(r, 300)); // nooit langer wachten dan dit
-  const whenReady = Promise.race([Promise.all(decodes), maxWait]).then(
-    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-  );
+  const minWait = new Promise((r) => setTimeout(r, isTouch() ? PREPARE_MIN_TOUCH : 0));
+  const maxWait = new Promise((r) => setTimeout(r, isTouch() ? PREPARE_MAX_TOUCH : 150));
+  const whenReady = Promise.race([Promise.all([...decodes, minWait]), maxWait])
+    .then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+    .then(() => {
+      root.style.opacity = "";
+    });
 
   return { root, shade, sheet, curl, whenReady };
 }

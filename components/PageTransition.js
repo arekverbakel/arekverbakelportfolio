@@ -53,8 +53,6 @@ export default function PageTransition({ children }) {
 
     // Wachten tot de kopie helemaal klaar is, dan in één keer wisselen
     snap.whenReady.then(() => {
-      snap.root.style.visibility = "";
-
       if (TRANSITION === "slide") {
         current.current = slideTransition(snap, { speed: SPEED, onDone });
       } else {
