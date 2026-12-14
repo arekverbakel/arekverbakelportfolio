@@ -139,3 +139,41 @@
     font-size: 14px;
   }
 }
+
+/* Tekstblok tussen de foto's (zelfde als de andere projectpagina's) */
+.textRow {
+  --text-space: clamp(40px, 12vw, 170px);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--text-space);
+  padding: calc(var(--gap) * 2) var(--text-space);
+}
+
+.textLabel {
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.text {
+  color: #d9d9d9;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .textRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: var(--gap) 0;
+  }
+
+  .textLabel {
+    font-size: 16px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+}

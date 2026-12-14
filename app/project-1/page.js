@@ -59,6 +59,21 @@ export default function SmartProject() {
             <div className={styles.imageBlock}>
               <Img src="/images/smart-poster.png" alt="SMART campagneposter" />
             </div>
+
+            <div className={styles.textRow}>
+              <SplitReveal as="p" className={styles.textLabel}>
+                Concept
+              </SplitReveal>
+              <SplitReveal as="p" className={styles.text}>
+                Smart wil opvallen in een wereld vol standaard
+                marketingpraatjes. Daarom draait de huisstijl om één
+                belofte: &ldquo;Stand Out. Be Smart.&rdquo; Het logo is een S
+                die tegelijk een tekstballon is, met drie puntjes alsof er
+                net iets slims gezegd gaat worden. Zo vertelt het logo meteen
+                waar Smart voor staat: communicatie, maar dan slimmer.
+              </SplitReveal>
+            </div>
+
             <div className={styles.imageBlock}>
               <Img
                 src="/images/smart-logo-guide.png"
@@ -80,6 +95,28 @@ export default function SmartProject() {
                 alt="SMART moodboard en symbolen"
               />
             </div>
+            <div className={styles.textRow}>
+              <SplitReveal as="p" className={styles.textLabel}>
+                Details
+              </SplitReveal>
+              <SplitReveal as="p" className={styles.text}>
+                Uit de vorm van de S ontstond een patroon dat terugkomt op
+                visitekaartjes, posters en social media. Het donkergroen
+                zorgt voor rust en vertrouwen, het felroze en lichtgroen voor
+                energie. Een typemachine-letter geeft de teksten een eerlijk,
+                persoonlijk gevoel. Alles is gemaakt om op elk formaat te
+                werken: van een klein profielplaatje tot een complete
+                website met de diensten van Smart.
+              </SplitReveal>
+            </div>
+
+            <div className={styles.imageBlock}>
+              <Img
+                src="/images/smart-website-diensten.png"
+                alt="SMART website — diensten: video's en shorts, fotografie, social media beheer"
+              />
+            </div>
+
             {/* Laatste rij: telefoons links, visitekaartjes rechts (even hoog) */}
             <div className={styles.duo}>
               <div className={`${styles.imageBlock} ${styles.duoSquare}`}>
