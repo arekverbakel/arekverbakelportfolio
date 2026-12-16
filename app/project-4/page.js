@@ -44,18 +44,19 @@ export default function BanditBarsProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Bandit Bars is een zelf bedacht merk voor een vitamine- en
-                  proteïnereep. Met de slogan &ldquo;Steelt je honger&rdquo; en
-                  een warm verloop van dieprood naar oranje laat de verpakking
-                  in één oogopslag zien waar de reep voor staat: veel smaak en
-                  veel energie.
+                  Bandit Bars is een zelf bedacht merk voor een proteïnereep
+                  van beef jerky. De naam, de dollar in het logo en het
+                  woestijnlandschap bij zonsondergang geven de verpakking een
+                  stoer wildwestgevoel. De voedingswaarden staan groot en
+                  duidelijk in beeld, zodat je in één oogopslag ziet wat je
+                  krijgt: veel eiwit, weinig suiker.
                 </p>
               </div>
             </div>
 
             {/* Eerste foto: de reep */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <Img src="/images/project-bandit-bars.png" alt="Bandit Bars — verpakking van de aardbeienreep" />
+              <Img src="/images/project-bandit-bars-v2.png" alt="Bandit Bars — verpakking van de beef jerky proteïnereep" />
             </div>
 
             {/* Tekst 1 */}
