@@ -56,19 +56,25 @@ export default function BanditBarsProject() {
 
             {/* Eerste foto: de reep */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <Img src="/images/project-bandit-bars-v2.png" alt="Bandit Bars — verpakking van de beef jerky proteïnereep" />
+              <Img src="/images/project-bandit-bars-v3.png" alt="Bandit Bars — reep liggend op een berg beef jerky" />
             </div>
 
-            {/* Tekst 1 */}
-            <div className={styles.textRow}>
-              <SplitReveal as="p" className={styles.textLabel}>
-                Concept
-              </SplitReveal>
-              <SplitReveal as="p" className={styles.text}>
-                Hier komt het verhaal achter Bandit Bars: waarom je dit merk
-                hebt bedacht, voor wie de reep is en hoe je op de naam en de
-                slogan bent gekomen.
-              </SplitReveal>
+            {/* Twee foto's naast elkaar, allebei even groot */}
+            <div className={styles.duo}>
+              <div className={`${styles.imageBlock} ${styles.duoItem}`}>
+                <Img
+                  src="/images/bandit-bars-insta-post.png"
+                  alt="Bandit Bars — Instagram-post met de voedingswaarden"
+                  sizes="(max-width: 640px) 50vw, 45vw"
+                />
+              </div>
+              <div className={`${styles.imageBlock} ${styles.duoItem}`}>
+                <Img
+                  src="/images/bandit-bars-man-met-reep.png"
+                  alt="Bandit Bars — man houdt een aangebeten reep vast"
+                  sizes="(max-width: 640px) 50vw, 45vw"
+                />
+              </div>
             </div>
           </div>
         </div>

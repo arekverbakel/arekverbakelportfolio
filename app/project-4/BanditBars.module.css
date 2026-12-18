@@ -177,3 +177,20 @@
     font-size: 14px;
   }
 }
+
+/* Twee vierkante foto's naast elkaar, even groot (ook op de telefoon) */
+.duo {
+  display: flex;
+  gap: var(--gap);
+}
+
+.duoItem {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.duoItem img {
+  height: 100%;
+  object-fit: cover;
+}
