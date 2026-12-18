@@ -80,9 +80,9 @@
   aspect-ratio: 571 / 761;
 }
 
-/* Eerste foto (de reep), zelfde verhouding als de afbeelding */
+/* Eerste foto (de reep): boven en onder een beetje ingekort (foto zelf is 4:3) */
 .panel > .hero {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
 }
 
 /* Voorkant / achterkant: hele biljet zichtbaar, niks bijgesneden */

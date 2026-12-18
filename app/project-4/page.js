@@ -56,7 +56,7 @@ export default function BanditBarsProject() {
 
             {/* Eerste foto: de reep */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <Img src="/images/project-bandit-bars-v3.png" alt="Bandit Bars — reep liggend op een berg beef jerky" />
+              <Img src="/images/bandit-bars-reep-voorkant.png" alt="Bandit Bars — voorkant van de verpakking op een bordeauxrode achtergrond" />
             </div>
 
             {/* Twee foto's naast elkaar, allebei even groot */}
