@@ -107,6 +107,14 @@ export default function BanditBarsProject() {
               </SplitReveal>
             </div>
 
+            {/* Het hele verpakkingsontwerp, plat */}
+            <div className={`${styles.imageBlock} ${styles.design}`}>
+              <Img
+                src="/images/bandit-bars-ontwerp-original.png"
+                alt="Bandit Bars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
+              />
+            </div>
+
             {/* Laatste foto, met het knopje naar het drukbestand (DTP) */}
             <div className={`${styles.imageBlock} ${styles.last}`}>
               <Img

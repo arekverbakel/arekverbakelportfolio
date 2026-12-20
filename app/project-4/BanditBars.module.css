@@ -85,6 +85,11 @@
   aspect-ratio: 16 / 10;
 }
 
+/* Het platte ontwerp: zelfde verhouding als de afbeelding, niks bijgesneden */
+.panel > .design {
+  aspect-ratio: 2400 / 2321;
+}
+
 /* Laatste foto (verpakkingsmachine), met het DTP-knopje erop */
 .panel > .last {
   position: relative;
