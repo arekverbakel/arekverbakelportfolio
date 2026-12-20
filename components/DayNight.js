@@ -1,108 +1,154 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 import Img from "./Img";
 import styles from "./DayNight.module.css";
 
 /**
  * Dag/nacht-wissel voor de Bandit Bars-pagina.
  * - <DayNight>        om de hele pagina heen, onthoudt of het dag of nacht is
- * - <DayNightImg>     twee foto's op elkaar: dag (src) en nacht (nightSrc)
- * - <DayNightButton>  het knopje dat alle foto's tegelijk wisselt
+ * - <DayNightImg>     dagfoto (src) en nachtfoto (nightSrc) op dezelfde plek
+ * - <DayNightButton>  het knopje dat alles wisselt
+ *
+ * Wat je ziet na een klik:
+ * 1. alles verdwijnt → alleen de lege achtergrond (wit)
+ * 2. de achtergrond verkleurt (wit → lichtgrijs, of andersom)
+ * 3. je staat bovenaan en de pagina komt opnieuw binnen, met precies dezelfde
+ *    animatie als wanneer je het project voor het eerst opent (ProjectIntro)
  */
-const WIPE = 1.3; // seconden: hoe lang de foto's erover doen (ook in de CSS)
-const SCROLL = 2.4; // seconden: daarna terug naar het begin van de pagina
+
+// ▼ Instellingen (seconden)
+const FADE_OUT = 0.5; // alles verdwijnt
+const HOLD = 0.15; // even helemaal leeg
+const COLOR = 0.7; // achtergrond verkleurt
+const HEADER_IN = 0.8; // header komt terug, samen met de blokken
 
 const Context = createContext(null);
+const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
+
+// Wacht tot foto's echt klaar zijn om te tonen (met een maximum)
+const decoded = (imgs, max) =>
+  Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => {}))), sleep(max)]);
 
 export default function DayNight({ children }) {
   const rootRef = useRef(null);
+  const busy = useRef(false);
+  const cleanup = useRef(null);
   const [night, setNight] = useState(false);
+  const [round, setRound] = useState(0); // nieuwe ronde = pagina begint opnieuw
   const [ready, setReady] = useState(false); // nachtfoto's pas laden als het nodig is
   const [waiting, setWaiting] = useState(false);
-  const stopRef = useRef(null);
 
   const preload = useCallback(() => setReady(true), []);
 
-  useEffect(() => () => stopRef.current?.(), []);
-
   // Kleuren van de pagina (achtergrond, blokken): zie .nacht in globals.css.
   // Ga je weg van deze pagina, dan is de rest van de site gewoon weer normaal.
-  useEffect(() => {
-    const html = document.documentElement;
-    html.classList.add("dagnacht");
-    return () => html.classList.remove("dagnacht", "nacht");
-  }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle("nacht", night);
-  }, [night]);
+  useEffect(
+    () => () => {
+      cleanup.current?.();
+      document.documentElement.classList.remove("nacht");
+    },
+    []
+  );
 
   const toggle = async () => {
-    if (waiting) return;
-    stopRef.current?.();
+    if (busy.current) return;
+    busy.current = true;
+    const next = !night;
+    const header = document.querySelector("header");
+
+    // Leeg vel over de hele pagina, in de kleur van de achtergrond.
+    // Houdt ook klikken en scrollen tegen zolang de wissel bezig is.
+    const sheet = document.createElement("div");
+    sheet.className = styles.sheet;
+    sheet.style.transitionDuration = `${COLOR}s`;
+    document.body.appendChild(sheet);
+    const block = (e) => e.preventDefault();
+    const events = ["wheel", "touchmove", "keydown"];
+    events.forEach((e) => window.addEventListener(e, block, { passive: false }));
+
+    let gone = false; // pagina ondertussen verlaten?
+    const finish = () => {
+      events.forEach((e) => window.removeEventListener(e, block));
+      sheet.remove();
+      busy.current = false;
+      cleanup.current = null;
+    };
+    cleanup.current = () => {
+      gone = true;
+      finish();
+      signalPageReveal();
+    };
+
     setReady(true);
     setWaiting(true);
 
-    // Wacht tot de nachtfoto's echt klaar zijn (max 4 s), anders zie je gaten
-    await new Promise((r) => setTimeout(r, 50));
-    const imgs = [...(rootRef.current?.querySelectorAll("[data-night] img") ?? [])];
-    await Promise.race([
-      Promise.all(imgs.map((i) => i.decode().catch(() => {}))),
-      new Promise((r) => setTimeout(r, 4000)),
-    ]);
-    if (!rootRef.current) return; // pagina ondertussen verlaten
+    // 1. Alles verdwijnt; ondertussen laden de andere foto's (max 4 s)
+    gsap.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: FADE_OUT, ease: "power2.inOut" });
+    await sleep(0.05);
+    const others = [
+      ...(rootRef.current?.querySelectorAll(next ? "[data-night] img" : "[data-day] img") ?? []),
+    ];
+    await Promise.all([sleep(FADE_OUT + HOLD), decoded(others, 4)]);
+    if (gone) return;
 
-    setNight((n) => !n);
-    setWaiting(false);
-    stopRef.current = scrollToTop();
+    // 2. Onder het lege vel: naar boven, en de pagina opnieuw opbouwen.
+    //    De animaties wachten tot signalPageReveal().
+    startPageTransition();
+    toTop();
+    flushSync(() => {
+      setNight(next);
+      setRound((n) => n + 1);
+      setWaiting(false);
+    });
+    document.documentElement.classList.toggle("nacht", next); // achtergrond verkleurt
+    const hero = rootRef.current?.querySelector(next ? "[data-night] img" : "[data-day] img");
+    await Promise.all([sleep(COLOR), decoded(hero ? [hero] : [], 2)]);
+    if (gone) return;
+    toTop();
+    ScrollTrigger.refresh();
+
+    // 3. Vel weg → blokken, titel en teksten komen binnen zoals de eerste keer
+    if (header) {
+      gsap.fromTo(
+        header,
+        { opacity: 0 },
+        { opacity: 1, duration: HEADER_IN, ease: "power2.out", clearProps: "opacity" }
+      );
+    }
+    finish();
+    signalPageReveal();
   };
 
   return (
     <Context.Provider value={{ night, ready, waiting, preload, toggle }}>
-      <div ref={rootRef}>{children}</div>
+      <div key={round} ref={rootRef}>
+        {children}
+      </div>
     </Context.Provider>
   );
 }
 
-// Eerst de wissel laten zien, dan rustig omhoog langs alle foto's.
-// Scrollt of tikt de bezoeker zelf, dan stopt het meteen.
-function scrollToTop() {
+function toTop() {
   const smoother = ScrollSmoother.get();
-  if (!smoother) return null;
-
-  const pos = { y: 0 };
-  let tween;
-  const events = ["wheel", "touchstart", "keydown", "pointerdown"];
-  const stop = () => {
-    wait.kill();
-    tween?.kill();
-    events.forEach((e) => window.removeEventListener(e, stop));
-  };
-  const wait = gsap.delayedCall(WIPE + 0.2, () => {
-    pos.y = smoother.scrollTop();
-    tween = gsap.to(pos, {
-      y: 0,
-      duration: SCROLL,
-      ease: "power2.inOut",
-      onUpdate: () => smoother.scrollTop(pos.y),
-      onComplete: stop,
-    });
-  });
-  events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
-  return stop;
+  if (smoother) smoother.scrollTo(0, false);
+  else window.scrollTo(0, 0);
 }
 
 export function DayNightImg({ src, nightSrc, alt, nightAlt, sizes }) {
   const { night, ready } = useContext(Context);
   return (
     <div className={styles.stack}>
-      <div className={styles.layer} aria-hidden={night}>
+      <div className={`${styles.layer} ${night ? styles.off : ""}`} aria-hidden={night} data-day>
         <Img src={src} alt={alt} sizes={sizes} />
       </div>
       <div
-        className={`${styles.layer} ${styles.night} ${night ? styles.on : ""}`}
+        className={`${styles.layer} ${night ? "" : styles.off}`}
         aria-hidden={!night}
         data-night
       >

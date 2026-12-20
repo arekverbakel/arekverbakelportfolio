@@ -17,14 +17,20 @@
   object-fit: cover;
 }
 
-/* De nacht komt als een maan van onderen op, en zakt weer weg */
-.night {
-  clip-path: circle(0% at 50% 110%);
-  transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1);
+/* De foto die nu niet aan de beurt is (dag of nacht) */
+.off {
+  visibility: hidden;
 }
 
-.on {
-  clip-path: circle(160% at 50% 110%);
+/* Leeg vel dat tijdens de wissel over de hele pagina ligt */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--page-bg);
+  opacity: 0;
+  touch-action: none;
+  transition: background-color 0.7s ease-in-out;
 }
 
 /* ---------- Knopje: kleuren van de verpakkingen zelf ---------- */
@@ -79,9 +85,16 @@
   flex: none;
 }
 
+/* Telefoon: net zo breed als de foto's, met dezelfde ruimte eromheen */
 @media (max-width: 640px) {
+  .buttonRow {
+    padding: 0;
+  }
+
   .button {
-    padding: 15px 20px;
+    width: 100%;
+    justify-content: center;
+    padding: 18px 20px;
     font-size: 16px;
   }
 
