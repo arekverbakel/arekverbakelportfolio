@@ -1,0 +1,138 @@
+/* ---------- Knopje op de foto ---------- */
+.button {
+  position: absolute;
+  right: var(--gap);
+  bottom: var(--gap);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--color-darkest);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--color-light);
+  outline-offset: 3px;
+}
+
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Drukbestand over het hele scherm ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* boven de header */
+  background: var(--color-darkest);
+  animation: fade 0.3s ease-out;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: 72px var(--gap);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.sheet {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+  animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zoomed {
+  display: block;
+  padding: 0;
+  overflow: auto;
+}
+
+.zoomed .sheet {
+  width: max(220vw, 2400px);
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  cursor: zoom-out;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--gap);
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  top: var(--gap);
+  right: var(--gap);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--color-darkest);
+  cursor: pointer;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+
+@media (max-width: 640px) {
+  .button {
+    right: 10px;
+    bottom: 10px;
+    padding: 10px;
+  }
+
+  /* telefoon: alleen het icoon, anders valt de foto te veel weg */
+  .button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

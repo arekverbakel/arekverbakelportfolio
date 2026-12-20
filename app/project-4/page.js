@@ -2,6 +2,7 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
 import Img from "@/components/Img";
+import DtpViewer from "@/components/DtpViewer";
 import styles from "./BanditBars.module.css";
 
 export const metadata = {
@@ -59,6 +60,20 @@ export default function BanditBarsProject() {
               <Img src="/images/bandit-bars-reep-voorkant.png" alt="Bandit Bars — voorkant van de verpakking op een bordeauxrode achtergrond" />
             </div>
 
+            <div className={styles.textRow}>
+              <SplitReveal as="p" className={styles.textLabel}>
+                Concept
+              </SplitReveal>
+              <SplitReveal as="p" className={styles.text}>
+                Bandit Bars ziet eruit als een stel bandieten, maar neemt zijn
+                ingrediënten serieus. Dat idee zit in alles: &ldquo;We steal
+                your hunger, not your health.&rdquo; Waar andere repen hun
+                kleine lettertjes liever verstoppen, vertelt deze verpakking
+                gewoon eerlijk wat erin zit. Een boef die niets te verbergen
+                heeft.
+              </SplitReveal>
+            </div>
+
             {/* Twee foto's naast elkaar, allebei even groot */}
             <div className={styles.duo}>
               <div className={`${styles.imageBlock} ${styles.duoItem}`}>
@@ -75,6 +90,33 @@ export default function BanditBarsProject() {
                   sizes="(max-width: 640px) 50vw, 45vw"
                 />
               </div>
+            </div>
+
+            <div className={styles.textRow}>
+              <SplitReveal as="p" className={styles.textLabel}>
+                Details
+              </SplitReveal>
+              <SplitReveal as="p" className={styles.text}>
+                Er zijn twee smaken, met hetzelfde landschap op een ander
+                moment van de dag: Original in de warme woestijnzon en Hot
+                Pepper in het paars van de nacht. Zo herken je de smaak
+                meteen, maar blijft het duidelijk één merk. De verpakking is
+                helemaal uitgewerkt, met voor- en achterkant, snijlijnen,
+                vouwlijnen en afloop. Klik op de printer om het drukbestand
+                te bekijken.
+              </SplitReveal>
+            </div>
+
+            {/* Laatste foto, met het knopje naar het drukbestand (DTP) */}
+            <div className={`${styles.imageBlock} ${styles.last}`}>
+              <Img
+                src="/images/bandit-bars-verpakkingsmachine.png"
+                alt="Bandit Bars — bedrukte folie op een verpakkingsmachine, met twee repen ervoor"
+              />
+              <DtpViewer
+                src="/images/bandit-bars-dtp.png"
+                alt="Bandit Bars — drukbestand van Hot Pepper en Original met snij-, vouw- en aflooplijnen"
+              />
             </div>
           </div>
         </div>

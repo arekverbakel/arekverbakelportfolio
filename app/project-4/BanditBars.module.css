@@ -85,6 +85,12 @@
   aspect-ratio: 16 / 10;
 }
 
+/* Laatste foto (verpakkingsmachine), met het DTP-knopje erop */
+.panel > .last {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
 /* Voorkant / achterkant: hele biljet zichtbaar, niks bijgesneden */
 .panel > .bill {
   aspect-ratio: 2400 / 1286;
@@ -121,7 +127,7 @@
   line-height: 1.4;
 }
 
-.imageBlock img {
+.imageBlock > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
