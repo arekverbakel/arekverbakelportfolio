@@ -88,6 +88,7 @@
 /* Het platte ontwerp: zelfde verhouding als de afbeelding, niks bijgesneden */
 .panel > .design {
   aspect-ratio: 2400 / 2321;
+  border-radius: 0; /* alleen het platte ontwerp: geen afgeronde hoeken */
 }
 
 /* Laatste foto (verpakkingsmachine), met het DTP-knopje erop */

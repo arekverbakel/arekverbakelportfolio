@@ -9,10 +9,16 @@ import styles from "./DtpViewer.module.css";
  * Knopje met printer-icoon. Klik = drukbestand groot over het hele scherm.
  * Klik of tik op het drukbestand = inzoomen op die plek (en weer terug).
  * Sluiten: kruisje, Escape of naast de afbeelding klikken.
+ *
+ * Telefoon: de eerste keer staat de tekst erbij. Heb je het drukbestand één keer
+ * bekeken, dan blijft alleen het icoon over (onthouden op dat toestel).
  */
+const SEEN_KEY = "drukbestand-bekeken";
+
 export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(null); // null = passend, anders {x, y} (0 t/m 1)
+  const [seen, setSeen] = useState(false);
   const stageRef = useRef(null);
   const closeRef = useRef(null);
   const buttonRef = useRef(null);
@@ -20,8 +26,22 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
   // next/image-adres: de grote versie (3840px) zodat de kleine letters leesbaar zijn
   const big = `/_next/image?url=${encodeURIComponent(src)}&w=3840&q=80`;
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(SEEN_KEY)) setSeen(true);
+    } catch {}
+  }, []);
+
+  const show = () => {
+    setOpen(true);
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {}
+  };
+
   const close = () => {
     setOpen(false);
+    setSeen(true); // pas bij het sluiten, zo zie je de knop kleiner worden
     setZoom(null);
   };
 
@@ -73,8 +93,9 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
       <button
         ref={buttonRef}
         type="button"
-        className={styles.button}
-        onClick={() => setOpen(true)}
+        className={`${styles.button} ${seen ? styles.seen : ""}`}
+        onClick={show}
+        aria-label={label}
         aria-haspopup="dialog"
       >
         <img src="/images/icoon-printer.png" alt="" className={styles.icon} />
