@@ -1,7 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
-import Img from "@/components/Img";
+import DayNight, { DayNightImg, DayNightButton } from "@/components/DayNight";
 import DtpViewer from "@/components/DtpViewer";
 import styles from "./BanditBars.module.css";
 
@@ -12,7 +12,7 @@ export const metadata = {
 // BEGINNETJE — teksten zijn een eerste opzet, pas ze gerust aan.
 export default function BanditBarsProject() {
   return (
-    <>
+    <DayNight>
       <article className={`container ${styles.wrap}`}>
         <ProjectIntro />
         <div className={styles.dark} data-intro="block">
@@ -57,7 +57,12 @@ export default function BanditBarsProject() {
 
             {/* Eerste foto: de reep */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <Img src="/images/bandit-bars-reep-voorkant.png" alt="Bandit Bars — voorkant van de verpakking op een bordeauxrode achtergrond" />
+              <DayNightImg
+                src="/images/bandit-bars-reep-voorkant.png"
+                nightSrc="/images/bandit-bars-reep-voorkant-nacht.png"
+                alt="Bandit Bars — voorkant van de verpakking op een bordeauxrode achtergrond"
+                nightAlt="Bandit Bars Hot Pepper — voorkant van de paarse verpakking op een lila achtergrond"
+              />
             </div>
 
             <div className={styles.textRow}>
@@ -77,16 +82,20 @@ export default function BanditBarsProject() {
             {/* Twee foto's naast elkaar, allebei even groot */}
             <div className={styles.duo}>
               <div className={`${styles.imageBlock} ${styles.duoItem}`}>
-                <Img
+                <DayNightImg
                   src="/images/bandit-bars-insta-post.png"
+                  nightSrc="/images/bandit-bars-insta-post-nacht.png"
                   alt="Bandit Bars — Instagram-post met de voedingswaarden"
+                  nightAlt="Bandit Bars Hot Pepper — Instagram-post met de voedingswaarden in nachtkleuren"
                   sizes="(max-width: 640px) 50vw, 45vw"
                 />
               </div>
               <div className={`${styles.imageBlock} ${styles.duoItem}`}>
-                <Img
+                <DayNightImg
                   src="/images/bandit-bars-man-met-reep.png"
+                  nightSrc="/images/bandit-bars-man-met-reep-nacht.png"
                   alt="Bandit Bars — man houdt een aangebeten reep vast"
+                  nightAlt="Bandit Bars Hot Pepper — man houdt een aangebeten reep vast"
                   sizes="(max-width: 640px) 50vw, 45vw"
                 />
               </div>
@@ -109,23 +118,30 @@ export default function BanditBarsProject() {
 
             {/* Het hele verpakkingsontwerp, plat */}
             <div className={`${styles.imageBlock} ${styles.design}`}>
-              <Img
+              <DayNightImg
                 src="/images/bandit-bars-ontwerp-original.png"
+                nightSrc="/images/bandit-bars-ontwerp-hot-pepper.png"
                 alt="Bandit Bars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
+                nightAlt="Bandit Bars — volledig verpakkingsontwerp van de smaak Hot Pepper, met voor- en achterkant"
               />
             </div>
 
             {/* Laatste foto, met het knopje naar het drukbestand (DTP) */}
             <div className={`${styles.imageBlock} ${styles.last}`}>
-              <Img
+              <DayNightImg
                 src="/images/bandit-bars-verpakkingsmachine.png"
+                nightSrc="/images/bandit-bars-verpakkingsmachine-nacht.png"
                 alt="Bandit Bars — bedrukte folie op een verpakkingsmachine, met twee repen ervoor"
+                nightAlt="Bandit Bars Hot Pepper — bedrukte paarse folie op een verpakkingsmachine, met twee repen ervoor"
               />
               <DtpViewer
                 src="/images/bandit-bars-dtp.png"
                 alt="Bandit Bars — drukbestand van Hot Pepper en Original met snij-, vouw- en aflooplijnen"
               />
             </div>
+
+            {/* Wisselt alle foto's tussen Original (dag) en Hot Pepper (nacht) */}
+            <DayNightButton toNight="Probeer de nachtversie" toDay="Terug naar de dagversie" />
           </div>
         </div>
       </article>
@@ -133,6 +149,6 @@ export default function BanditBarsProject() {
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>
       </TransitionLink>
-    </>
+    </DayNight>
   );
 }
