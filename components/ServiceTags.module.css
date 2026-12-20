@@ -6,14 +6,14 @@
 }
 
 .tag {
-  padding: 8px 10px;
+  padding: 7px 10px 9px; /* 1px omhoog: zo staan de letters precies in het midden */
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.1); /* iets lichter dan het blok, ook in de nacht */
   color: #d9d9d9; /* zelfde als de samenvatting */
   /* BD Terminal komt van Adobe Fonts, zie ADOBE_FONTS_ID in app/layout.js */
   font-family: "bd-terminal-vf", var(--font-inter), Arial, sans-serif;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.05em;
   text-transform: uppercase;
