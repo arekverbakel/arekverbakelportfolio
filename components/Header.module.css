@@ -31,7 +31,7 @@
 }
 
 .value {
-  color: #d9d9d9;
+  color: var(--header-soft);
 }
 
 .cta {

@@ -8,6 +8,13 @@
   --color-dark: #262626;    /* donkere vlakken / secundaire tekst */
   --color-darkest: #171717; /* primaire tekst, donkerste vlakken */
 
+  /* Deze veranderen alleen in de nachtversie van Bandit Bars (zie .nacht) */
+  --page-bg: #ffffff;       /* achtergrond van de pagina en footer */
+  --block: #171717;         /* zwarte blok op de Bandit Bars-pagina */
+  --panel: #262626;         /* donkergrijze blok daarin */
+  --header-soft: #d9d9d9;   /* lichte tekstregels in de header */
+  --glass: rgba(217, 217, 217, 0.22); /* blokken in de footer */
+
   --radius: 12.5px;         /* corner radius op alle afgeronde hoeken */
 
   --gap: 20px;              /* tussenruimte op desktop */
@@ -27,6 +34,26 @@
   }
 }
 
+/* NACHT — alleen op de Bandit Bars-pagina, via het nachtknopje */
+.nacht {
+  --page-bg: #d9d9d9;
+  --block: #000000;
+  --panel: #141414;
+  --header-soft: #8c8c8c;
+  --glass: rgba(0, 0, 0, 0.07);
+}
+
+/* Vloeiend verkleuren, even snel als de foto's */
+.dagnacht,
+.dagnacht body,
+.dagnacht footer,
+.dagnacht footer a,
+.dagnacht header p,
+.dagnacht [data-intro="block"],
+.dagnacht [data-intro="panel"] {
+  transition: background-color 1.3s ease-in-out, color 1.3s ease-in-out;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -35,7 +62,7 @@
 
 html,
 body {
-  background: var(--color-white);
+  background: var(--page-bg);
   color: var(--color-darkest);
   height: 100%;
   -webkit-font-smoothing: antialiased;

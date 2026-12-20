@@ -1,5 +1,5 @@
 .footer {
-  background: var(--color-white);
+  background: var(--page-bg);
   margin-top: var(--gap);
 }
 
@@ -61,7 +61,7 @@
   align-items: flex-end;
   padding: var(--gap);
   border-radius: var(--radius);
-  background: rgba(217, 217, 217, 0.22);
+  background: var(--glass);
   backdrop-filter: blur(6px) saturate(140%);
   -webkit-backdrop-filter: blur(6px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.35);

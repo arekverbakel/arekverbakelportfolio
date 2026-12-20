@@ -5,7 +5,7 @@
 
 /* ---------- Donker paneel: titel + grijs paneel ---------- */
 .dark {
-  background: #171717;
+  background: var(--block);
   border-radius: var(--radius);
   padding: 32px var(--gap) var(--gap);
 }
@@ -22,7 +22,7 @@
 
 /* ---------- Grijs paneel: metablok + fotogrid + eindfoto ---------- */
 .panel {
-  background: #262626;
+  background: var(--panel);
   border-radius: var(--radius);
   padding: var(--gap);
   display: flex;

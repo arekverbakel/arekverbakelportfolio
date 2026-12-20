@@ -45,12 +45,14 @@ export function buildSnapshot() {
     "position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden;"
   );
   root.setAttribute("aria-hidden", "true");
+  // Nachtversie (Bandit Bars)? Dan blijft het blaadje ook in nachtkleuren.
+  if (document.documentElement.classList.contains("nacht")) root.classList.add("nacht");
 
   // donkere waas op de nieuwe pagina eronder (schaduw van het blaadje)
   const shade = el("position:absolute;inset:0;background:rgba(0,0,0,0.18);opacity:0;");
 
   const sheet = el(
-    "position:absolute;inset:0;background:#fff;overflow:hidden;will-change:transform;"
+    "position:absolute;inset:0;background:var(--page-bg);overflow:hidden;will-change:transform;"
   );
 
   // Waar staat de pagina NU echt op het scherm? Op desktop verschuift
@@ -189,7 +191,7 @@ export function tearTransition(snap, { side = 1, speed = 1, onDone } = {}) {
 
   // randje dat even aan het blok blijft hangen (zelfde rafelrand, gespiegeld)
   const stub = el(
-    `position:absolute;left:0;top:0;width:100%;height:${off + 6}px;background:#fff;` +
+    `position:absolute;left:0;top:0;width:100%;height:${off + 6}px;background:var(--page-bg);` +
       `clip-path:polygon(0% 0px, 100% 0px, ${[...pts]
         .reverse()
         .map(([x, y]) => `${x}% ${y}px`)

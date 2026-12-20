@@ -13,7 +13,7 @@ import styles from "./DayNight.module.css";
  * - <DayNightButton>  het knopje dat alle foto's tegelijk wisselt
  */
 const WIPE = 1.3; // seconden: hoe lang de foto's erover doen (ook in de CSS)
-const SCROLL = 2.4; // seconden: daarna terug naar de eerste foto
+const SCROLL = 2.4; // seconden: daarna terug naar het begin van de pagina
 
 const Context = createContext(null);
 
@@ -27,6 +27,17 @@ export default function DayNight({ children }) {
   const preload = useCallback(() => setReady(true), []);
 
   useEffect(() => () => stopRef.current?.(), []);
+
+  // Kleuren van de pagina (achtergrond, blokken): zie .nacht in globals.css.
+  // Ga je weg van deze pagina, dan is de rest van de site gewoon weer normaal.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("dagnacht");
+    return () => html.classList.remove("dagnacht", "nacht");
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("nacht", night);
+  }, [night]);
 
   const toggle = async () => {
     if (waiting) return;
@@ -45,7 +56,7 @@ export default function DayNight({ children }) {
 
     setNight((n) => !n);
     setWaiting(false);
-    stopRef.current = scrollToFirst(rootRef.current);
+    stopRef.current = scrollToTop();
   };
 
   return (
@@ -57,10 +68,9 @@ export default function DayNight({ children }) {
 
 // Eerst de wissel laten zien, dan rustig omhoog langs alle foto's.
 // Scrollt of tikt de bezoeker zelf, dan stopt het meteen.
-function scrollToFirst(root) {
+function scrollToTop() {
   const smoother = ScrollSmoother.get();
-  const first = root.querySelector("[data-daynight]");
-  if (!smoother || !first) return null;
+  if (!smoother) return null;
 
   const pos = { y: 0 };
   let tween;
@@ -72,9 +82,8 @@ function scrollToFirst(root) {
   };
   const wait = gsap.delayedCall(WIPE + 0.2, () => {
     pos.y = smoother.scrollTop();
-    const target = Math.max(0, pos.y + first.getBoundingClientRect().top - 110);
     tween = gsap.to(pos, {
-      y: target,
+      y: 0,
       duration: SCROLL,
       ease: "power2.inOut",
       onUpdate: () => smoother.scrollTop(pos.y),
@@ -88,7 +97,7 @@ function scrollToFirst(root) {
 export function DayNightImg({ src, nightSrc, alt, nightAlt, sizes }) {
   const { night, ready } = useContext(Context);
   return (
-    <div className={styles.stack} data-daynight>
+    <div className={styles.stack}>
       <div className={styles.layer} aria-hidden={night}>
         <Img src={src} alt={alt} sizes={sizes} />
       </div>
