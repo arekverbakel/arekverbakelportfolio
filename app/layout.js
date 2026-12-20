@@ -18,6 +18,10 @@ const inter = localFont({
   display: "swap",
 });
 
+// Webproject van Adobe Fonts (voor BD Terminal in de diensten-blokjes).
+// Laadt het niet, dan worden de blokjes gewoon in Inter getoond.
+const ADOBE_FONTS_ID = "sjc2ukc";
+
 export const metadata = {
   title: "Arek Verbakel — Mediavormgever",
   description:
@@ -28,6 +32,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="nl" className={inter.variable}>
       <body>
+        {ADOBE_FONTS_ID ? (
+          <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_ID}.css`} />
+        ) : null}
         <PageTransition>
           <Header />
           <SmoothScroll>

@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import ServiceTags from "@/components/ServiceTags";
 import styles from "./Smart.module.css";
 import Img from "@/components/Img";
 
@@ -35,9 +36,7 @@ export default function SmartProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <p className={styles.metaValue} data-intro="value">
-                  Logo, huisstijl, social content
-                </p>
+                <ServiceTags items={["Logo", "Huisstijl", "Social content"]} />
               </div>
 
               <div className={styles.metaCol}>

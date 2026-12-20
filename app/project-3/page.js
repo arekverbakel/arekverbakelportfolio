@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import ServiceTags from "@/components/ServiceTags";
 import styles from "./Biljet.module.css";
 import UvReveal from "./UvReveal";
 import Img from "@/components/Img";
@@ -34,9 +35,7 @@ export default function BiljetProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <p className={styles.metaValue} data-intro="value">
-                  Kunst, bankbiljet
-                </p>
+                <ServiceTags items={["Kunst", "Bankbiljet"]} />
               </div>
 
               <div className={styles.metaCol}>

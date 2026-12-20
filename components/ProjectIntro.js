@@ -39,6 +39,10 @@ export default function ProjectIntro() {
     const masks = texts.map((t) => {
       const m = document.createElement("div");
       m.style.overflow = "hidden";
+      // Iets extra ruimte rechts: door de krappe letter-spacing (-5%) steekt de
+      // laatste letter uit en werd daar een randje van afgesneden.
+      m.style.paddingRight = "0.1em";
+      m.style.marginRight = "-0.1em";
       t.parentNode.insertBefore(m, t);
       m.appendChild(t);
       return m;

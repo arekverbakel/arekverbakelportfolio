@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import ServiceTags from "@/components/ServiceTags";
 import DayNight, { DayNightImg, DayNightButton } from "@/components/DayNight";
 import DtpViewer from "@/components/DtpViewer";
 import styles from "./BanditBars.module.css";
@@ -35,9 +36,7 @@ export default function BanditBarsProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <p className={styles.metaValue} data-intro="value">
-                  Verpakkingsontwerp, branding, mock-up
-                </p>
+                <ServiceTags items={["Verpakkingsontwerp", "Branding", "Mock-up", "DTP"]} />
               </div>
 
               <div className={styles.metaCol}>

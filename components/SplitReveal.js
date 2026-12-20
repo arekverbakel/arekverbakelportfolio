@@ -32,6 +32,10 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
     const wrappers = split.lines.map((line) => {
       const wrapper = document.createElement("div");
       wrapper.style.overflow = "hidden";
+      // Iets extra ruimte rechts: door de krappe letter-spacing (-5%) steekt de
+      // laatste letter uit en werd daar een randje van afgesneden.
+      wrapper.style.paddingRight = "0.1em";
+      wrapper.style.marginRight = "-0.1em";
       line.parentNode.insertBefore(wrapper, line);
       wrapper.appendChild(line);
       return wrapper;

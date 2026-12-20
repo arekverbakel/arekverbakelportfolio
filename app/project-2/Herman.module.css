@@ -44,17 +44,10 @@
 }
 
 .metaYear {
-  color: var(--color-white);
+  color: #d9d9d9;
   font-size: 55px;
   font-weight: 600;
   letter-spacing: -0.05em;
-}
-
-.metaValue {
-  color: var(--color-white);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
 }
 
 .metaSummary {
@@ -142,7 +135,6 @@
     font-size: 40px;
   }
 
-  .metaValue,
   .metaSummary {
     font-size: 14px;
   }
