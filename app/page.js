@@ -4,7 +4,7 @@ import ProjectCard from "@/components/ProjectCard";
 import HeroTitle from "@/components/HeroTitle";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
-import Img from "@/components/Img";
+import SkillGrid from "@/components/SkillGrid";
 
 // Homepage toont alleen de eerste 2 projecten (zo staat het in Figma) —
 // de volledige lijst (incl. "meer binnenkort") staat op /portfolio.
@@ -29,22 +29,9 @@ export default function Home() {
         />
       </section>
 
-      {/* ---------- NAAST HET ONTWERPEN ---------- */}
-      <section className={`container ${styles.about}`}>
-        <div className={styles.aboutText}>
-          <SplitReveal as="h2">Naast het ontwerpen</SplitReveal>
-          <SplitReveal as="p">
-            Buiten het ontwerpen om vind je me vaak in de sportschool.
-            Daarnaast ben ik altijd wel aan het creëren, of dat nu digitaal is
-            of op papier. Ik ben altijd op zoek naar nieuwe vormen en ideeën
-            om mijn werk sterker te maken.
-          </SplitReveal>
-        </div>
-        <div className={styles.aboutPhoto}>
-          {/* Vervang public/images/profile.png door je eigen foto in kleur —
-              wordt in kleur getoond. */}
-          <Img src="/images/profile.png" alt="Arek Verbakel" />
-        </div>
+      {/* ---------- PROFESSIONEEL IN ---------- */}
+      <section className={`container ${styles.skills}`}>
+        <SkillGrid />
       </section>
 
       {/* ---------- PORTFOLIO PREVIEW ---------- */}

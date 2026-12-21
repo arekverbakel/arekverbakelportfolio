@@ -1,0 +1,94 @@
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: var(--gap);
+}
+
+/* 6 kolommen: groot blok = 2 kolommen, klein blok = 1.
+   De dunne lijnen zijn de 1px-tussenruimte met de lijnkleur erachter. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--color-light);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.1;
+  background: var(--page-bg);
+  color: var(--color-darkest);
+  overflow: hidden;
+  container-type: inline-size;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.big {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}
+
+/* Zwarte vulling: komt van onder op, gaat er bij weggaan aan de bovenkant uit */
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-darkest);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.logo {
+  position: relative; /* boven de zwarte vulling */
+  width: calc(var(--w) * 22cqw);
+  aspect-ratio: var(--ratio);
+  background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.big .logo {
+  width: calc(var(--w) * 20cqw);
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    color: var(--color-white);
+  }
+
+  .cell:hover::before {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  .cell:hover .logo {
+    transform: scale(1.08);
+  }
+}
+
+/* Telefoon: 3 per rij, grote en kleine blokken even breed,
+   de Adobe-logo's wel groter */
+@media (max-width: 640px) {
+  .title {
+    font-size: 16px;
+  }
+
+  .cell,
+  .big {
+    grid-column: span 2;
+    aspect-ratio: 1 / 1;
+  }
+
+  .logo {
+    width: calc(var(--w) * 28cqw);
+  }
+
+  .big .logo {
+    width: calc(var(--w) * 42cqw);
+  }
+}
