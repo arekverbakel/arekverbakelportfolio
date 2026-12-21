@@ -6,11 +6,11 @@ import styles from "./SkillGrid.module.css";
 
 /**
  * "Professioneel in": blokken met de logo's van programma's die ik goed beheers.
- * Bovenaan 3 grote (Adobe), daaronder 6 kleine.
+ * Bovenaan 3 grote (Adobe), daaronder 7 kleine. Telefoon: 2 per rij.
  * Hover (precies zoals itsjay.us): één zwart blok schuift met de muis mee
  * naar het vak waar je bent (0,3 s), het logo daar wordt wit. Het blok blijft
  * staan op het laatste vak; bij het laden staat het op het eerste vak.
- * Telefoon: geen zwart blok.
+ * Telefoon: geen zwart blok, alles 2 bij 2.
  *
  * Logo's staan in /public/images/iconen. Ze worden als "masker" gebruikt,
  * zodat de kleur met CSS kan wisselen (zwart ↔ wit).
@@ -27,6 +27,7 @@ const SMALL = [
   { name: "Premiere Pro", src: "premiere-pro.svg", ratio: 1 },
   { name: "GSAP", src: "gsap.png", ratio: 801 / 300 },
   { name: "Claude", src: "claude.png", ratio: 396 / 400 },
+  { name: "ChatGPT", src: "chatgpt.png", ratio: 400 / 405 },
   { name: "GitHub", src: "github.png", ratio: 409 / 400 },
   { name: "Vercel", src: "vercel.svg", ratio: 2048 / 407 },
 ];

@@ -5,13 +5,14 @@
   margin-bottom: var(--gap);
 }
 
-/* 6 kolommen: groot blok = 2 kolommen, klein blok = 1.
+/* 21 kolommen: groot blok = 7 kolommen (3 naast elkaar), klein blok = 3 (7 naast elkaar).
+   minmax(0, 1fr): kolommen worden nooit breder dan het scherm (iPhone werd te breed).
    De lijnen zijn randjes (border) aan de rechter- en onderkant van de blokken:
    die tekent de browser altijd precies even dik, ook bij 125% schermschaal. */
 .grid {
   --line: 1px solid var(--color-light);
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(21, minmax(0, 1fr));
 }
 
 .cell {
@@ -22,18 +23,20 @@
   background: var(--page-bg);
   color: var(--color-darkest);
   container-type: inline-size;
+  min-width: 0;
+  grid-column: span 3;
 }
 
 .big {
-  grid-column: span 2;
+  grid-column: span 7;
   aspect-ratio: 16 / 10;
 }
 
-/* Desktop: 3 groot boven, 6 klein onder; geen lijnen aan de buitenkant */
+/* Desktop: 3 groot boven, 7 klein onder; geen lijnen aan de buitenkant */
 .cell:nth-child(-n + 3) {
   border-bottom: var(--line);
 }
-.cell:not(:nth-child(3)):not(:nth-child(9)) {
+.cell:not(:nth-child(3)):not(:nth-child(10)) {
   border-right: var(--line);
 }
 
@@ -41,6 +44,7 @@
    0,3 s, cubic-bezier(0.4, 0, 0.2, 1)). Ligt boven de vakken, onder de logo's. */
 .box {
   position: relative;
+  overflow: hidden; /* veiligheid: het raster kan nooit breder worden dan het scherm */
 }
 
 .mark {
@@ -59,6 +63,7 @@
   position: relative;
   z-index: 2; /* boven het zwarte blok */
   width: calc(var(--w) * 22cqw);
+  max-width: 80%;
   aspect-ratio: var(--ratio);
   background: currentColor;
   -webkit-mask: var(--src) center / contain no-repeat;
@@ -75,8 +80,7 @@
   width: calc(var(--w) * 20cqw);
 }
 
-/* Telefoon: 2 per rij. Photoshop over de hele breedte bovenaan,
-   zodat er geen blok alleen overblijft (9 logo's). */
+/* Telefoon: 2 per rij, alle vakken vierkant en even groot (10 logo's = 5 rijen) */
 @media (max-width: 640px) {
   .title {
     font-size: 16px;
@@ -92,7 +96,7 @@
   }
 
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cell,
@@ -102,15 +106,11 @@
     border: 0 !important;
   }
 
-  .cell:first-child {
-    grid-column: span 2;
-    aspect-ratio: 2 / 1;
-  }
-
-  .cell:nth-child(-n + 7) {
+  /* lijnen: onder alle vakken behalve de laatste rij, rechts bij de linker kolom */
+  .cell:nth-child(-n + 8) {
     border-bottom: var(--line) !important;
   }
-  .cell:nth-child(2n):not(:first-child) {
+  .cell:nth-child(2n + 1) {
     border-right: var(--line) !important;
   }
 
@@ -120,9 +120,5 @@
 
   .big .logo {
     width: calc(var(--w) * 34cqw);
-  }
-
-  .cell:first-child .logo {
-    width: calc(var(--w) * 17cqw);
   }
 }

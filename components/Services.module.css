@@ -20,7 +20,7 @@
 /* ---------- Intro ---------- */
 .intro {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
 }
 
@@ -52,7 +52,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
   padding: 40px 0;
 }
