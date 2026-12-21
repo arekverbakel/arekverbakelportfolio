@@ -5,6 +5,7 @@ import HeroTitle from "@/components/HeroTitle";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 import SkillGrid from "@/components/SkillGrid";
+import Services from "@/components/Services";
 
 // Homepage toont alleen de eerste 2 projecten (zo staat het in Figma) —
 // de volledige lijst (incl. "meer binnenkort") staat op /portfolio.
@@ -33,6 +34,9 @@ export default function Home() {
       <section className={`container ${styles.skills}`}>
         <SkillGrid />
       </section>
+
+      {/* ---------- DIENSTEN (zoals itsjay.us) ---------- */}
+      <Services />
 
       {/* ---------- PORTFOLIO PREVIEW ---------- */}
       <section className={`container ${styles.portfolio}`}>

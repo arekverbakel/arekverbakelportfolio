@@ -1,0 +1,163 @@
+/* Zwart blok, bijna schermbreed (zoals itsjay.us), met ronde hoeken.
+   Buitenhoek = radius + 7,5px, zodat hij mooi om het grijze vak heen loopt. */
+.block {
+  margin: 0 var(--gap);
+  padding: var(--section-padding-y) var(--gap) var(--gap);
+  background: var(--color-darkest);
+  border-radius: calc(var(--radius) + 7.5px);
+  color: var(--color-white);
+}
+
+.inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-padding-y);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 32px;
+}
+
+.intro > * {
+  grid-column: 3 / span 10;
+}
+
+.label {
+  font-size: clamp(14px, 0.8vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #8c8c8c;
+  margin-bottom: 12px;
+}
+
+.statement {
+  font-size: clamp(24px, 3.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+/* ---------- Grijs vak met diensten ---------- */
+.panel {
+  background: var(--color-dark);
+  border-radius: var(--radius);
+  padding: 0 20px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 32px;
+  padding: 40px 0;
+}
+
+.row:not(:last-child) {
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.number {
+  grid-column: span 2;
+  font-size: clamp(14px, 0.8vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-light);
+}
+
+.title {
+  grid-column: span 4;
+  font-size: clamp(24px, 3.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-top: -0.25em; /* bovenkant gelijk met nummer en tekst, zoals bij Jay */
+}
+
+.body {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.text {
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tags {
+  padding-top: 0;
+}
+
+.tag {
+  font-size: 13px;
+}
+
+/* Foto: vak met ronde hoeken, foto erin is 120% hoog voor de parallax */
+.media {
+  grid-column: span 3;
+  position: relative;
+  height: clamp(220px, 15vw, 360px);
+  border-radius: calc(var(--radius) * 0.65);
+  overflow: hidden;
+}
+
+.mediaInner {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 120%;
+}
+
+.mediaInner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center; /* placeholder-foto: tekst staat links */
+}
+
+/* Tablet/telefoon: alles onder elkaar */
+@media (max-width: 900px) {
+  .intro > * {
+    grid-column: 1 / -1;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0;
+  }
+
+  .number {
+    margin-bottom: 12px;
+  }
+
+  .title {
+    margin: 0 0 16px;
+  }
+
+  .body {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .media {
+    height: clamp(220px, 55vw, 450px);
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 0 15px;
+  }
+
+  .tag {
+    font-size: 12px;
+  }
+}

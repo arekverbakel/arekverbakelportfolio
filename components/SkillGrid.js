@@ -34,7 +34,10 @@ const SMALL = [
 function Cell({ item, big }) {
   // Brede logo's (GSAP, Vercel) iets breder, smalle (Figma) iets smaller,
   // zodat ze ongeveer even "zwaar" ogen.
-  const w = (big ? 1 : 1.25) * Math.pow(item.ratio, 0.35);
+  let w = (big ? 1 : 1.25) * Math.pow(item.ratio, 0.35);
+  // Hoge, smalle logo's (Figma) mogen niet hoger worden dan een vierkant logo,
+  // anders ogen ze groter dan de rest. Breedte = hoogte van een vierkant × ratio.
+  if (item.ratio < 1) w = (big ? 1 : 1.25) * item.ratio;
   return (
     <li className={`${styles.cell} ${big ? styles.big : ""}`} data-cell>
       <span

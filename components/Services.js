@@ -1,0 +1,132 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitReveal from "./SplitReveal";
+import Img from "./Img";
+import tagStyles from "./ServiceTags.module.css";
+import styles from "./Services.module.css";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+/**
+ * "Diensten" op de homepagina — nagebouwd van het Services-blok op itsjay.us:
+ * zwart blok met een korte intro, daaronder een donkergrijs vak met
+ * genummerde diensten (nummer · titel · uitleg + blokjes · foto).
+ * De foto schuift iets mee bij scrollen (parallax), net als bij Jay.
+ *
+ * Teksten/foto's aanpassen? Gewoon hieronder in INTRO en SERVICES.
+ * Foto's zijn voorlopig de "binnenkort"-foto van de projectkaarten.
+ */
+const INTRO =
+  "Van eerste schets tot drukklaar bestand: ik ontwerp merken, verpakkingen en websites die opvallen, met oog voor detail en altijd een beetje beweging.";
+
+const SERVICES = [
+  {
+    title: "Branding & huisstijl",
+    text: "Een logo en huisstijl die laten zien waar een merk voor staat, en die overal hetzelfde verhaal vertellen.",
+    tags: ["LOGO", "HUISSTIJL", "BRAND IDENTITY", "SOCIAL CONTENT"],
+    image: "/images/project-coming-soon.png",
+  },
+  {
+    title: "Verpakking & print",
+    text: "Van verpakking tot poster: ontwerpen die in het schap en op straat opvallen, drukklaar aangeleverd.",
+    tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS"],
+    image: "/images/project-coming-soon.png",
+  },
+  {
+    title: "Illustratie & animatie",
+    text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
+    tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
+    image: "/images/project-coming-soon.png",
+  },
+  {
+    title: "Webdesign",
+    text: "Websites die goed werken en fijn aanvoelen, van ontwerp in Figma tot een site die echt online staat.",
+    tags: ["WEBDESIGN", "UI", "UX", "ANIMATIE"],
+    image: "/images/project-coming-soon.png",
+  },
+];
+
+function Parallax({ src, alt }) {
+  const wrapRef = useRef(null);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    // Foto is 120% hoog en schuift 20% omhoog terwijl je langs scrolt
+    const tween = gsap.fromTo(
+      imgRef.current,
+      { yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
+
+  return (
+    <div ref={wrapRef} className={styles.media}>
+      <div ref={imgRef} className={styles.mediaInner}>
+        <Img src={src} alt={alt} sizes="(max-width: 900px) 100vw, 25vw" />
+      </div>
+    </div>
+  );
+}
+
+export default function Services() {
+  return (
+    <section className={styles.block}>
+      <div className={styles.inner}>
+        <div className={styles.intro}>
+          <SplitReveal as="h2" className={styles.label}>
+            Diensten
+          </SplitReveal>
+          <SplitReveal as="p" className={styles.statement}>
+            {INTRO}
+          </SplitReveal>
+        </div>
+
+        <div className={styles.panel}>
+          <ul className={styles.list}>
+            {SERVICES.map((s, i) => (
+              <li key={s.title} className={styles.row}>
+                <SplitReveal as="p" className={styles.number}>
+                  {String(i + 1).padStart(2, "0")}
+                </SplitReveal>
+                <SplitReveal as="h3" className={styles.title}>
+                  {s.title}
+                </SplitReveal>
+                <div className={styles.body}>
+                  <SplitReveal as="p" className={styles.text}>
+                    {s.text}
+                  </SplitReveal>
+                  <ul className={`${tagStyles.tags} ${styles.tags}`}>
+                    {s.tags.map((t) => (
+                      <li key={t} className={`${tagStyles.tag} ${styles.tag}`}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Parallax src={s.image} alt={s.title} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
