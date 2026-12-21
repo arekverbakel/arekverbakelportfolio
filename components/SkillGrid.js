@@ -1,10 +1,16 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import SplitReveal from "./SplitReveal";
 import styles from "./SkillGrid.module.css";
 
 /**
  * "Professioneel in": blokken met de logo's van programma's die ik goed beheers.
  * Bovenaan 3 grote (Adobe), daaronder 6 kleine.
- * Hover: het blok loopt van onder naar boven zwart vol en het logo wordt wit.
+ * Hover (precies zoals itsjay.us): één zwart blok schuift met de muis mee
+ * naar het vak waar je bent (0,3 s), het logo daar wordt wit. Het blok blijft
+ * staan op het laatste vak; bij het laden staat het op het eerste vak.
+ * Telefoon: geen zwart blok.
  *
  * Logo's staan in /public/images/iconen. Ze worden als "masker" gebruikt,
  * zodat de kleur met CSS kan wisselen (zwart ↔ wit).
@@ -30,7 +36,7 @@ function Cell({ item, big }) {
   // zodat ze ongeveer even "zwaar" ogen.
   const w = (big ? 1 : 1.25) * Math.pow(item.ratio, 0.35);
   return (
-    <li className={`${styles.cell} ${big ? styles.big : ""}`}>
+    <li className={`${styles.cell} ${big ? styles.big : ""}`} data-cell>
       <span
         className={styles.logo}
         style={{
@@ -46,19 +52,59 @@ function Cell({ item, big }) {
 }
 
 export default function SkillGrid({ title = "Professioneel in" }) {
+  const boxRef = useRef(null);
+  const markRef = useRef(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const mark = markRef.current;
+    if (!box || !mark) return;
+    let current = box.querySelector("[data-cell]");
+
+    const moveTo = (cell) => {
+      if (!cell) return;
+      const c = cell.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      mark.style.transform = `translate(${c.left - b.left}px, ${c.top - b.top}px)`;
+      mark.style.width = `${c.width}px`;
+      mark.style.height = `${c.height}px`;
+      box.querySelectorAll("[data-cell]").forEach((el) => el.classList.remove(styles.active));
+      cell.classList.add(styles.active);
+      current = cell;
+    };
+
+    const onMove = (e) => {
+      const cell = e.target.closest?.("[data-cell]");
+      if (cell && cell !== current) moveTo(cell);
+    };
+    // Bij een ander schermformaat: zwart blok weer precies op zijn vak
+    const onResize = () => moveTo(current);
+
+    moveTo(current);
+    box.addEventListener("mousemove", onMove);
+    window.addEventListener("resize", onResize);
+    return () => {
+      box.removeEventListener("mousemove", onMove);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   return (
     <div className={styles.wrap}>
       <SplitReveal as="h2" className={styles.title}>
         {title}
       </SplitReveal>
-      <ul className={styles.grid}>
-        {BIG.map((item) => (
-          <Cell key={item.name} item={item} big />
-        ))}
-        {SMALL.map((item) => (
-          <Cell key={item.name} item={item} />
-        ))}
-      </ul>
+      <div ref={boxRef} className={styles.box}>
+        <ul className={styles.grid}>
+          {BIG.map((item) => (
+            <Cell key={item.name} item={item} big />
+          ))}
+          {SMALL.map((item) => (
+            <Cell key={item.name} item={item} />
+          ))}
+        </ul>
+        <div ref={markRef} className={styles.mark} aria-hidden="true" />
+      </div>
     </div>
   );
 }

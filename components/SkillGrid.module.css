@@ -21,7 +21,6 @@
   aspect-ratio: 1 / 1.1;
   background: var(--page-bg);
   color: var(--color-darkest);
-  overflow: hidden;
   container-type: inline-size;
 }
 
@@ -38,47 +37,42 @@
   border-right: var(--line);
 }
 
-/* Zwarte vulling */
-.cell::before {
-  content: "";
+/* Het zwarte blok dat met de muis meeschuift (zelfde als itsjay.us:
+   0,3 s, cubic-bezier(0.4, 0, 0.2, 1)). Ligt boven de vakken, onder de logo's. */
+.box {
+  position: relative;
+}
+
+.mark {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 1;
   background: var(--color-darkest);
-  transform: scaleY(0);
-  transform-origin: bottom;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logo {
-  position: relative; /* boven de zwarte vulling */
+  position: relative;
+  z-index: 2; /* boven het zwarte blok */
   width: calc(var(--w) * 22cqw);
   aspect-ratio: var(--ratio);
   background: currentColor;
   -webkit-mask: var(--src) center / contain no-repeat;
   mask: var(--src) center / contain no-repeat;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Vak waar het zwarte blok nu op staat: logo wit */
+.active .logo {
+  background: var(--color-white);
 }
 
 .big .logo {
   width: calc(var(--w) * 20cqw);
-}
-
-/* Muis erop: zwart vult van onder op, logo wordt wit.
-   Muis eraf: meteen terug, zonder animatie (daarom staat de transition
-   alleen hier, bij :hover). */
-@media (hover: hover) {
-  .cell:hover {
-    color: var(--color-white);
-    transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .cell:hover::before {
-    transform: scaleY(1);
-    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .cell:hover .logo {
-    transform: scale(1.08);
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
 }
 
 /* Telefoon: 2 per rij. Photoshop over de hele breedte bovenaan,
@@ -86,6 +80,15 @@
 @media (max-width: 640px) {
   .title {
     font-size: 16px;
+  }
+
+  /* Telefoon: geen zwart blok, alle logo's zwart */
+  .mark {
+    display: none;
+  }
+
+  .active .logo {
+    background: currentColor;
   }
 
   .grid {
