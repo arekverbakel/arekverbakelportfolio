@@ -6,12 +6,12 @@
 }
 
 /* 6 kolommen: groot blok = 2 kolommen, klein blok = 1.
-   De dunne lijnen zijn de 1px-tussenruimte met de lijnkleur erachter. */
+   De lijnen zijn randjes (border) aan de rechter- en onderkant van de blokken:
+   die tekent de browser altijd precies even dik, ook bij 125% schermschaal. */
 .grid {
+  --line: 1px solid var(--color-light);
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 1px;
-  background: var(--color-light);
 }
 
 .cell {
@@ -23,7 +23,6 @@
   color: var(--color-darkest);
   overflow: hidden;
   container-type: inline-size;
-  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .big {
@@ -31,15 +30,22 @@
   aspect-ratio: 16 / 10;
 }
 
-/* Zwarte vulling: komt van onder op, gaat er bij weggaan aan de bovenkant uit */
+/* Desktop: 3 groot boven, 6 klein onder; geen lijnen aan de buitenkant */
+.cell:nth-child(-n + 3) {
+  border-bottom: var(--line);
+}
+.cell:not(:nth-child(3)):not(:nth-child(9)) {
+  border-right: var(--line);
+}
+
+/* Zwarte vulling */
 .cell::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--color-darkest);
   transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  transform-origin: bottom;
 }
 
 .logo {
@@ -49,46 +55,71 @@
   background: currentColor;
   -webkit-mask: var(--src) center / contain no-repeat;
   mask: var(--src) center / contain no-repeat;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .big .logo {
   width: calc(var(--w) * 20cqw);
 }
 
+/* Muis erop: zwart vult van onder op, logo wordt wit.
+   Muis eraf: meteen terug, zonder animatie (daarom staat de transition
+   alleen hier, bij :hover). */
 @media (hover: hover) {
   .cell:hover {
     color: var(--color-white);
+    transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .cell:hover::before {
     transform: scaleY(1);
-    transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .cell:hover .logo {
     transform: scale(1.08);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
-/* Telefoon: 3 per rij, grote en kleine blokken even breed,
-   de Adobe-logo's wel groter */
+/* Telefoon: 2 per rij. Photoshop over de hele breedte bovenaan,
+   zodat er geen blok alleen overblijft (9 logo's). */
 @media (max-width: 640px) {
   .title {
     font-size: 16px;
   }
 
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .cell,
   .big {
-    grid-column: span 2;
+    grid-column: span 1;
     aspect-ratio: 1 / 1;
+    border: 0 !important;
+  }
+
+  .cell:first-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+
+  .cell:nth-child(-n + 7) {
+    border-bottom: var(--line) !important;
+  }
+  .cell:nth-child(2n):not(:first-child) {
+    border-right: var(--line) !important;
   }
 
   .logo {
-    width: calc(var(--w) * 28cqw);
+    width: calc(var(--w) * 26cqw);
   }
 
   .big .logo {
-    width: calc(var(--w) * 42cqw);
+    width: calc(var(--w) * 34cqw);
+  }
+
+  .cell:first-child .logo {
+    width: calc(var(--w) * 17cqw);
   }
 }
