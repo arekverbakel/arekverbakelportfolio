@@ -30,13 +30,13 @@ export default function Home() {
         />
       </section>
 
+      {/* ---------- DIENSTEN (zoals itsjay.us) ---------- */}
+      <Services />
+
       {/* ---------- PROFESSIONEEL IN ---------- */}
       <section className={`container ${styles.skills}`}>
         <SkillGrid />
       </section>
-
-      {/* ---------- DIENSTEN (zoals itsjay.us) ---------- */}
-      <Services />
 
       {/* ---------- PORTFOLIO PREVIEW ---------- */}
       <section className={`container ${styles.portfolio}`}>

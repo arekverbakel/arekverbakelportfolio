@@ -1,7 +1,10 @@
 /* Zwart blok, bijna schermbreed (zoals itsjay.us), met ronde hoeken.
    Buitenhoek = radius + 7,5px, zodat hij mooi om het grijze vak heen loopt. */
+/* Desktop: even breed als de rest van de site (container zonder padding) */
 .block {
-  margin: 0 var(--gap);
+  width: calc(100% - 2 * var(--section-padding-x));
+  max-width: calc(var(--max-width) - 2 * var(--section-padding-x));
+  margin: calc(var(--section-padding-y) * 0.5) auto 0;
   padding: var(--section-padding-y) var(--gap) var(--gap);
   background: var(--color-darkest);
   border-radius: calc(var(--radius) + 7.5px);
@@ -9,8 +12,6 @@
 }
 
 .inner {
-  max-width: 1600px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: var(--section-padding-y);
@@ -20,11 +21,11 @@
 .intro {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: 32px;
+  column-gap: var(--gap);
 }
 
 .intro > * {
-  grid-column: 3 / span 10;
+  grid-column: 3 / span 8;
 }
 
 .label {
@@ -37,7 +38,7 @@
 }
 
 .statement {
-  font-size: clamp(24px, 3.3vw, 56px);
+  font-size: clamp(24px, 2.5vw, 40px);
   font-weight: 600;
   line-height: 1.05;
 }
@@ -52,7 +53,7 @@
 .row {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: 32px;
+  column-gap: var(--gap);
   padding: 40px 0;
 }
 
@@ -70,7 +71,7 @@
 
 .title {
   grid-column: span 4;
-  font-size: clamp(24px, 3.3vw, 56px);
+  font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 600;
   line-height: 1.1;
   margin-top: -0.25em; /* bovenkant gelijk met nummer en tekst, zoals bij Jay */
@@ -122,41 +123,66 @@
   object-position: left center; /* placeholder-foto: tekst staat links */
 }
 
-/* Tablet/telefoon: alles onder elkaar */
+/* Tablet/telefoon: alles onder elkaar, afstanden zoals itsjay.us op de telefoon */
 @media (max-width: 900px) {
+  .block {
+    width: calc(100% - 16px);
+    padding: 64px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .inner {
+    gap: 64px;
+  }
+
   .intro > * {
     grid-column: 1 / -1;
+  }
+
+  .label {
+    font-size: 12px;
+  }
+
+  .panel {
+    padding: 0 16px;
   }
 
   .row {
     display: flex;
     flex-direction: column;
-    padding: 32px 0;
+    padding: 40px 0;
+  }
+
+  .row:last-child {
+    padding-bottom: 16px; /* foto → rand grijs vak = 16px, net als bij Jay */
   }
 
   .number {
-    margin-bottom: 12px;
+    font-size: 12px;
+    margin-bottom: 8px;
   }
 
   .title {
-    margin: 0 0 16px;
+    font-size: 24px;
+    margin: 0 0 24px;
+  }
+
+  .text {
+    font-size: 16px;
   }
 
   .body {
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
   }
 
   .media {
-    height: clamp(220px, 55vw, 450px);
+    height: 220px;
+    border-radius: 8px;
   }
 }
 
 @media (max-width: 640px) {
-  .panel {
-    padding: 0 15px;
-  }
-
   .tag {
     font-size: 12px;
   }
