@@ -23,8 +23,8 @@ const BIG = [
 ];
 
 const SMALL = [
-  { name: "Figma", src: "figma.png", ratio: 280 / 400 },
   { name: "Premiere Pro", src: "premiere-pro.svg", ratio: 1 },
+  { name: "Figma", src: "figma.png", ratio: 280 / 400 },
   { name: "GSAP", src: "gsap.png", ratio: 801 / 300 },
   { name: "Claude", src: "claude.png", ratio: 396 / 400 },
   { name: "ChatGPT", src: "chatgpt.png", ratio: 400 / 405 },
