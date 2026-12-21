@@ -55,8 +55,16 @@
 /* ================= PROFESSIONEEL IN ================= */
 /* Dubbele afstand: boven = naar het dienstenblok, onder = naar portfolio */
 .skills {
-  padding-top: calc(var(--section-padding-y) * 2);
-  padding-bottom: calc(var(--section-padding-y) * 2);
+  padding-top: calc(var(--section-padding-y) * 1.5); /* desktop 1,5× */
+  padding-bottom: calc(var(--section-padding-y) * 1.5);
+}
+
+/* Telefoon: 2× (zo is hij goed) */
+@media (max-width: 640px) {
+  .skills {
+    padding-top: calc(var(--section-padding-y) * 2);
+    padding-bottom: calc(var(--section-padding-y) * 2);
+  }
 }
 
 /* ================= PORTFOLIO PREVIEW ================= */
