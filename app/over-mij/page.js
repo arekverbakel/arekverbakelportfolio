@@ -2,6 +2,7 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS } from "@/lib/projects";
+import tagStyles from "@/components/ServiceTags.module.css";
 import styles from "./OverMij.module.css";
 import Img from "@/components/Img";
 
@@ -45,15 +46,15 @@ const PREVIEW_PROJECTS = PROJECTS.slice(0, 2);
 export default function OverMijPage() {
   return (
     <>
-      {/* ---------- NAAST HET ONTWERPEN ---------- */}
+      {/* ---------- OVER MIJ ---------- */}
       <section className={`container ${styles.about}`}>
         <div className={styles.aboutText}>
-          <SplitReveal as="h2">Naast het ontwerpen</SplitReveal>
+          <SplitReveal as="h2">Over mij</SplitReveal>
           <SplitReveal as="p">
-            Buiten het ontwerpen om vind je me vaak in de sportschool.
-            Daarnaast ben ik altijd wel aan het creëren, of dat nu digitaal is
-            of op papier. Ik ben altijd op zoek naar nieuwe vormen en ideeën
-            om mijn werk sterker te maken.
+            Ontwerpen is echt mijn passie. Ik word enthousiast van het
+            bedenken en creëren van nieuwe ideeën, zowel digitaal als op
+            papier. Ik vind het geweldig om te experimenteren met vormen en
+            stijlen. In mijn vrije tijd sport ik ook graag.
           </SplitReveal>
         </div>
         <div className={styles.aboutPhoto}>
@@ -61,42 +62,46 @@ export default function OverMijPage() {
         </div>
       </section>
 
-      {/* ---------- ERVARINGEN ---------- */}
-      <section className={`container ${styles.experienceWrap}`}>
-        <div className={styles.dark}>
-          <div className={styles.titleBand}>
-            <SplitReveal as="h2" className={styles.ervaringenTitle}>
-              ERVARINGEN
-            </SplitReveal>
-          </div>
+      {/* ---------- ERVARINGEN (zelfde stijl als het dienstenblok op home) ---------- */}
+      <section className={styles.block}>
+        <div className={styles.intro}>
+          <SplitReveal as="h2" className={styles.blockTitle}>
+            Ervaringen
+          </SplitReveal>
+        </div>
 
-          <div className={styles.panel}>
-            {TIMELINE.map((item) => (
-              <div className={styles.row} key={item.title}>
-                <div className={styles.rowGrid}>
-                  <div className={styles.rowLeft}>
-                    <SplitReveal as="h3" className={styles.rowTitle}>
-                      {item.title}
-                    </SplitReveal>
-                    <p className={styles.rowRole}>{item.role}</p>
-                  </div>
-                  <SplitReveal as="span" className={styles.rowPeriod}>
-                    {item.period}
-                  </SplitReveal>
-                </div>
-                <SplitReveal as="p" className={styles.rowDescription}>
+        <ul className={styles.panel}>
+          {TIMELINE.map((item, i) => (
+            <li className={styles.row} key={item.title}>
+              <SplitReveal as="p" className={styles.number}>
+                {String(i + 1).padStart(2, "0")}
+              </SplitReveal>
+              <SplitReveal as="h3" className={styles.rowTitle}>
+                {item.title}
+              </SplitReveal>
+              <div className={styles.rowBody}>
+                <SplitReveal as="p" className={styles.rowText}>
                   {item.description}
                 </SplitReveal>
+                <ul className={`${tagStyles.tags} ${styles.tags}`}>
+                  <li className={`${tagStyles.tag} ${styles.tag}`}>{item.role}</li>
+                </ul>
               </div>
-            ))}
-          </div>
-        </div>
+              <SplitReveal as="p" className={styles.period}>
+                {item.period}
+              </SplitReveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---------- PORTFOLIO PREVIEW ---------- */}
       <section className={`container ${styles.portfolio}`}>
         <div className={styles.portfolioHeader}>
           <SplitReveal as="h2">PORTFOLIO</SplitReveal>
+          <SplitReveal as="span" className={styles.year}>
+            &apos;26
+          </SplitReveal>
         </div>
 
         <div className={styles.grid}>

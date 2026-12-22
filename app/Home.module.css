@@ -81,7 +81,7 @@
 
 .portfolioHeader h2,
 .year {
-  font-size: 131px;
+  font-size: min(131px, 12vw); /* kleiner op tablet, anders past het niet */
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.05em;

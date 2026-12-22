@@ -53,120 +53,156 @@
 }
 
 /* ================= ERVARINGEN ================= */
-.experienceWrap {
-  padding-bottom: var(--section-padding-y);
-}
-
-.dark {
-  background: #171717;
-  border-radius: var(--radius);
-  padding: 32px var(--gap) var(--gap);
-}
-
-.titleBand {
-  display: flex;
-  align-items: center;
-  min-height: 90px;
-  padding-left: var(--gap);
-  padding-right: var(--gap);
-}
-
-.ervaringenTitle {
+/* Zelfde stijl als het dienstenblok op home (components/Services.module.css) */
+.block {
+  width: calc(100% - 2 * var(--section-padding-x));
+  max-width: calc(var(--max-width) - 2 * var(--section-padding-x));
+  margin: 0 auto calc(var(--section-padding-y) * 1.5);
+  padding: 64px var(--gap) var(--gap);
+  background: var(--color-darkest);
+  border-radius: calc(var(--radius) + 7.5px);
   color: var(--color-white);
-  font-size: 80px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.05em;
-  margin-top: -0.15em; /* iets hoger dan precies gecentreerd */
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 0 20px; /* titel recht boven de titels in het grijze vak */
+  margin-bottom: 64px;
+}
+
+.blockTitle {
+  grid-column: 3 / -1;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1.25; /* ruimte voor de staart van de g */
 }
 
 .panel {
-  background: #262626;
+  background: var(--color-dark);
   border-radius: var(--radius);
-  padding: var(--gap);
+  padding: 0 20px;
+  list-style: none;
 }
 
 .row {
-  padding: var(--gap) 0;
-  border-bottom: 3px solid #d9d9d9;
-}
-
-.row:first-child {
-  border-top: 3px solid #d9d9d9;
-}
-
-.rowGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: var(--gap);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 40px 0;
 }
 
-.rowLeft {
-  display: flex;
-  flex-direction: column;
+.row:not(:last-child) {
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.number,
+.period {
+  grid-column: span 2;
+  font-size: clamp(14px, 0.8vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-light);
+}
+
+.period {
+  text-align: right;
+  white-space: nowrap;
 }
 
 .rowTitle {
-  color: var(--color-white);
-  font-size: 32px;
+  grid-column: span 4;
+  font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 600;
+  line-height: 1.25;
+  margin-top: -0.32em; /* bovenkant gelijk met nummer en tekst */
 }
 
-.rowPeriod {
-  color: var(--color-white);
-  font-size: 32px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-align: center;
+.rowBody {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.rowRole {
-  color: #d9d9d9;
-  font-size: 20px;
+.rowText {
+  font-size: clamp(16px, 1.2vw, 20px);
   font-weight: 600;
-  margin-bottom: 8px;
+  line-height: 1.3;
 }
 
-.rowDescription {
-  color: #d9d9d9;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  max-width: 480px;
+.tags {
+  padding-top: 0;
+  list-style: none;
+}
+
+.tag {
+  font-size: 13px;
+}
+
+/* Tablet/telefoon: onder elkaar, nummer links en periode rechts erboven */
+@media (max-width: 900px) {
+  .block {
+    width: calc(100% - 16px);
+    padding: 48px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .intro {
+    padding: 0;
+    margin-bottom: 40px;
+  }
+
+  .blockTitle {
+    grid-column: 1 / -1;
+    font-size: 40px;
+  }
+
+  .panel {
+    padding: 0 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    padding: 32px 0;
+  }
+
+  .number,
+  .period {
+    grid-column: auto;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .period {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .rowTitle {
+    grid-column: 1 / -1;
+    font-size: 24px;
+    margin: 0 0 20px;
+  }
+
+  .rowBody {
+    grid-column: 1 / -1;
+    gap: 16px;
+  }
+
+  .rowText {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 640px) {
-  .dark {
-    padding-top: 20px;
+  .block {
+    margin-bottom: calc(var(--section-padding-y) * 2); /* zelfde afstand als op home */
   }
-  .titleBand {
-    min-height: 56px;
-  }
-  .ervaringenTitle {
-    font-size: 40px;
-  }
-  .rowTitle,
-  .rowPeriod {
-    font-size: 16px;
-  }
-  .rowRole {
+
+  .tag {
     font-size: 12px;
-  }
-  .rowDescription {
-    display: none;
-  }
-  .rowGrid {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .rowPeriod {
-    text-align: right;
-  }
-  .row,
-  .row:first-child {
-    border-width: 2px;
   }
 }
 
@@ -175,24 +211,16 @@
   padding-bottom: 0; /* ruimte onder de link = zelfde als projectpagina's */
 }
 
-.range {
-  display: block;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--color-darkest);
-}
-
 .portfolioHeader {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-top: -0.1em;
   margin-bottom: var(--gap);
 }
 
 .portfolioHeader h2,
 .year {
-  font-size: 80px;
+  font-size: min(131px, 12vw); /* zelfde als op home, kleiner op tablet */
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.05em;
@@ -218,9 +246,6 @@
 }
 
 @media (max-width: 640px) {
-  .range {
-    font-size: 16px;
-  }
   .portfolioHeader h2,
   .year {
     font-size: 40px;
