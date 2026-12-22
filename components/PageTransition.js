@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { buildSnapshot, tearTransition, slideTransition } from "./pageTransitions";
 import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 
@@ -38,7 +40,10 @@ export default function PageTransition({ children }) {
     const url = new URL(href, window.location.href);
     // zelfde pagina (bijv. alleen een #anker): geen overgang
     if (url.pathname === window.location.pathname) {
-      router.push(href);
+      const smoother = ScrollSmoother.get();
+      // je bent al op deze pagina (bijv. Home in de footer): rustig naar boven
+      if (!url.hash && smoother) gsap.to(smoother, { scrollTop: 0, duration: 1.2, ease: "power3.inOut" });
+      else router.push(href);
       return;
     }
 

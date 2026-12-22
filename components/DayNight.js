@@ -126,7 +126,7 @@ export default function DayNight({ children }) {
   };
 
   return (
-    <Context.Provider value={{ night, ready, waiting, preload, toggle }}>
+    <Context.Provider value={{ night, used: round > 0, ready, waiting, preload, toggle }}>
       <div key={round} ref={rootRef}>
         {children}
       </div>
@@ -159,7 +159,7 @@ export function DayNightImg({ src, nightSrc, alt, nightAlt, sizes }) {
 }
 
 export function DayNightButton({ toNight, toDay }) {
-  const { night, waiting, preload, toggle } = useContext(Context);
+  const { night, used, waiting, preload, toggle } = useContext(Context);
   const ref = useRef(null);
 
   // Nachtfoto's alvast laden als je in de buurt van het knopje komt
@@ -185,7 +185,12 @@ export function DayNightButton({ toNight, toDay }) {
         onClick={toggle}
         aria-busy={waiting}
       >
-        <svg viewBox="0 0 24 24" className={styles.icon} aria-hidden="true">
+        {/* Nog niet gedrukt? Dan springt het maantje om aandacht te trekken */}
+        <svg
+          viewBox="0 0 24 24"
+          className={`${styles.icon} ${used || waiting ? "" : styles.jump}`}
+          aria-hidden="true"
+        >
           {night ? (
             <g stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
               <circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none" />

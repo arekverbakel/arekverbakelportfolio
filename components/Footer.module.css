@@ -26,6 +26,11 @@
   white-space: nowrap;
 }
 
+/* Deze laag schuift mee bij het scrollen (FooterWordmark.js) */
+.wordmarkInner {
+  display: block;
+}
+
 .wordmarkLine {
   display: inline;
 }
@@ -37,13 +42,13 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: clamp(150px, 13vw, 175px) clamp(150px, 13vw, 175px);
   grid-template-areas:
-    "contact portfolio portfolio"
-    "contact overmij   linkedin";
+    "home portfolio portfolio"
+    "home overmij   contact";
   gap: var(--gap);
 }
 
-.contact {
-  grid-area: contact;
+.home {
+  grid-area: home;
 }
 .portfolio {
   grid-area: portfolio;
@@ -51,8 +56,8 @@
 .overMij {
   grid-area: overmij;
 }
-.linkedin {
-  grid-area: linkedin;
+.contact {
+  grid-area: contact;
 }
 
 /* Bevroren glas-effect: subtiele waas + lichte tint, watermerk blijft zichtbaar */
@@ -82,9 +87,6 @@
     top: 56%; /* midden van het Portfolio-blok */
     transform: translate(-50%, -50%);
     font-size: 85px; /* exacte waarde uit Figma */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     white-space: normal;
   }
 
@@ -97,9 +99,9 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 200px 200px 150px;
     grid-template-areas:
-      "contact contact"
+      "home home"
       "portfolio portfolio"
-      "overmij linkedin";
+      "overmij contact";
   }
 
   .glass span {

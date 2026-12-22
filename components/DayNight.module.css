@@ -85,6 +85,41 @@
   flex: none;
 }
 
+/* Maantje springt twee keer, wacht even, en begint opnieuw (tot je drukt) */
+.jump {
+  transform-origin: 50% 100%;
+  animation: maan-spring 2.2s infinite;
+}
+
+@keyframes maan-spring {
+  0%,
+  62%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: ease-out;
+  }
+  6% {
+    transform: translateY(0) scale(1.25, 0.72); /* inzakken */
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  19% {
+    transform: translateY(-20px) scale(0.94, 1.08) rotate(-16deg); /* grote sprong */
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  32% {
+    transform: translateY(0) scale(1.22, 0.76);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  42% {
+    transform: translateY(-11px) scale(0.97, 1.04) rotate(12deg); /* kleine sprong */
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  52% {
+    transform: translateY(0) scale(1.12, 0.87);
+    animation-timing-function: ease-out;
+  }
+}
+
 /* Telefoon: net zo breed als de foto's, met dezelfde ruimte eromheen */
 @media (max-width: 640px) {
   .buttonRow {
