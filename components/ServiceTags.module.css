@@ -12,7 +12,7 @@
   color: #d9d9d9; /* zelfde als de samenvatting */
   /* Lores 15 komt van Adobe Fonts, zie ADOBE_FONTS_ID in app/layout.js */
   font-family: "lores-15", var(--font-inter), Arial, sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.02em;
@@ -21,6 +21,6 @@
 
 @media (max-width: 640px) {
   .tag {
-    font-size: 16px;
+    font-size: 14px;
   }
 }

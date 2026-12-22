@@ -25,18 +25,18 @@
    Verschijnt pas als het water klaar is om te gebruiken. */
 .hint {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--gap) * 1.25);
   display: none;
-  place-items: center;
-  padding: 0 5%;
   text-align: center;
   color: #fff;
   mix-blend-mode: difference;
   /* Lores 15 komt van Adobe Fonts, zie ADOBE_FONTS_ID in app/layout.js */
   font-family: "lores-15", var(--font-inter), Arial, sans-serif;
-  font-size: clamp(44px, 5.4vw, 72px);
+  font-size: clamp(22px, 2.6vw, 36px); /* zelfde grootte als bij de UV-lamp (€200) */
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: 0;
   pointer-events: none;
 }
@@ -46,5 +46,11 @@
 }
 
 .ready .hint {
-  display: grid;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hint {
+    font-size: 16px;
+  }
 }

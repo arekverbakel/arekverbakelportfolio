@@ -19,6 +19,10 @@ const SIZE_TOUCH = 0.36; // op de telefoon iets groter, want je vinger zit ervoo
 const TRAIL = 1.1; // hoe lang het waterspoor blijft hangen (sec)
 const FRAMES = [0.44, 0.24, 0.16]; // mond dicht, half open, open (sec, zelfde als de gif)
 
+// Eén keer geprobeerd? Dan blijft de tekst weg (onthouden op dat toestel),
+// zelfde idee als het printknopje bij Bandit Bars.
+const SEEN_KEY = "herman-water-geprobeerd";
+
 const MAX = 16; // druppel 0 = de grote onder je muis, de rest is spoor + spetters
 const LOOP = FRAMES.reduce((a, b) => a + b, 0);
 
@@ -169,6 +173,10 @@ export default function LiquidReveal({ src, alt, animation, children }) {
     const hint = hintRef.current;
     if (!el) return;
 
+    try {
+      if (localStorage.getItem(SEEN_KEY)) hint.style.display = "none";
+    } catch {}
+
     const canvas = document.createElement("canvas");
     canvas.className = styles.canvas;
     canvas.setAttribute("aria-hidden", "true");
@@ -265,6 +273,9 @@ export default function LiquidReveal({ src, alt, animation, children }) {
       }
       gsap.to(main, { r: radius, duration: 1.3, ease: "elastic.out(1, 0.55)" });
       gsap.to(hint, { autoAlpha: 0, duration: 0.3, overwrite: true });
+      try {
+        localStorage.setItem(SEEN_KEY, "1");
+      } catch {}
 
       if (!running) {
         running = true;
@@ -286,7 +297,6 @@ export default function LiquidReveal({ src, alt, animation, children }) {
       active = false;
       gsap.killTweensOf(drops[0]);
       gsap.to(drops[0], { r: 0, duration: 0.7, ease: "power2.inOut" });
-      gsap.to(hint, { autoAlpha: 1, duration: 0.5, delay: 0.5, overwrite: true });
     };
 
     // Telefoon: na een tikje blijft de druppel nog even staan
