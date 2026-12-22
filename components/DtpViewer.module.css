@@ -51,34 +51,36 @@
 .stage {
   position: absolute;
   inset: 0;
-  display: flex;
-  padding: 72px var(--gap);
   overflow: hidden;
-  overscroll-behavior: contain;
+  touch-action: none; /* vegen en knijpen regelt lib/panZoom.js */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .sheet {
-  display: block;
-  margin: auto;
-  max-width: 100%;
-  max-height: 100%;
-  border-radius: var(--radius);
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 0.3s;
   cursor: zoom-in;
-  animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-user-drag: none;
 }
 
-.zoomed {
-  display: block;
-  padding: 0;
-  overflow: auto;
+.loaded {
+  opacity: 1;
 }
 
 .zoomed .sheet {
-  width: max(220vw, 2400px);
-  max-width: none;
-  max-height: none;
-  border-radius: 0;
-  cursor: zoom-out;
+  cursor: grab;
+}
+
+.zoomed:active .sheet {
+  cursor: grabbing;
 }
 
 .hint {
@@ -113,10 +115,6 @@
 
 @keyframes fade {
   from { opacity: 0; }
-}
-
-@keyframes pop {
-  from { opacity: 0; transform: translateY(24px) scale(0.96); }
 }
 
 @media (max-width: 640px) {

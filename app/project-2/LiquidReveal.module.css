@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  touch-action: pan-y; /* verticaal scrollen blijft werken op telefoon */
+  touch-action: pan-y; /* zolang het effect nog niet klaar is; daarna lib/touchLock.js */
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;

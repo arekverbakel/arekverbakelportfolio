@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import styles from "./UvReveal.module.css";
 import Img from "@/components/Img";
+import { lockTouch } from "@/lib/touchLock";
 
 /**
  * UV-zaklamp: de foto is standaard donker. Waar je met je muis (of vinger)
@@ -49,12 +50,14 @@ export default function UvReveal({ src, alt, radius = 220 }) {
       if (hintRef.current) gsap.to(hintRef.current, { autoAlpha: 1, duration: 0.5, delay: 0.3, overwrite: true });
     };
 
+    const unlock = lockTouch(el); // telefoon: pagina staat stil terwijl je schijnt
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("pointercancel", leave);
 
     return () => {
+      unlock();
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);

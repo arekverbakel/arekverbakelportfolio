@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Img from "@/components/Img";
+import { lockTouch } from "@/lib/touchLock";
 import styles from "./LiquidReveal.module.css";
 
 /**
@@ -180,6 +181,7 @@ export default function LiquidReveal({ src, alt, animation, children }) {
     const mouse = { x: 0, y: 0 }; // plek op het scherm
     const last = { x: 0, y: 0 }; // plek van de laatste spoordruppel
     let water = null;
+    let unlock = null;
     let active = false;
     let running = false;
     let next = 1;
@@ -306,7 +308,9 @@ export default function LiquidReveal({ src, alt, animation, children }) {
     const image = new Image();
     image.onload = () => {
       water = createWater(canvas, image);
-      if (water) el.classList.add(styles.ready);
+      if (!water) return;
+      el.classList.add(styles.ready);
+      unlock = lockTouch(el); // telefoon: pagina staat stil terwijl je wrijft
     };
     image.src = animation;
 
@@ -317,6 +321,7 @@ export default function LiquidReveal({ src, alt, animation, children }) {
 
     return () => {
       image.onload = null;
+      unlock?.();
       el.removeEventListener("pointerenter", move);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);

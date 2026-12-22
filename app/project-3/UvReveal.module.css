@@ -5,7 +5,7 @@
   aspect-ratio: 1500 / 844;
   background: #000;
   cursor: none;
-  touch-action: pan-y; /* verticaal scrollen blijft werken op telefoon */
+  touch-action: pan-y; /* zolang het effect nog niet klaar is; daarna lib/touchLock.js */
   user-select: none;
   --x: 50%;
   --y: 50%;
