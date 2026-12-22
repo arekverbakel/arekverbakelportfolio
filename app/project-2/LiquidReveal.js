@@ -14,8 +14,8 @@ import styles from "./LiquidReveal.module.css";
  */
 
 // ▼ Instellingen
-const SIZE = 0.3; // grootte van de druppel (deel van de fotobreedte)
-const SIZE_TOUCH = 0.36; // op de telefoon iets groter, want je vinger zit ervoor
+const SIZE = 0.42; // grootte van de druppel (deel van de fotobreedte)
+const SIZE_TOUCH = 0.5; // op de telefoon iets groter, want je vinger zit ervoor
 const TRAIL = 1.1; // hoe lang het waterspoor blijft hangen (sec)
 const FRAMES = [0.44, 0.24, 0.16]; // mond dicht, half open, open (sec, zelfde als de gif)
 
