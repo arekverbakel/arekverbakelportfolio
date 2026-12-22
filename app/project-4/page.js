@@ -109,17 +109,17 @@ export default function BanditBarsProject() {
                 moment van de dag: Original in de warme woestijnzon en Hot
                 Pepper in het paars van de nacht. Zo herken je de smaak
                 meteen, maar blijft het duidelijk één merk. De verpakking is
-                helemaal uitgewerkt, met voor- en achterkant, snijlijnen,
-                vouwlijnen en afloop. Klik op de printer om het drukbestand
-                te bekijken.
+                helemaal uitgewerkt, met voor- en achterkant, snijtekens,
+                vouwlijnen, afloop en een kleurbalk. Klik op de printer om het
+                drukbestand te bekijken.
               </SplitReveal>
             </div>
 
             {/* Het hele verpakkingsontwerp, plat */}
             <div className={`${styles.imageBlock} ${styles.design}`}>
               <DayNightImg
-                src="/images/bandit-bars-ontwerp-original.png"
-                nightSrc="/images/bandit-bars-ontwerp-hot-pepper.png"
+                src="/images/bandit-bars-ontwerp-original-v2.png"
+                nightSrc="/images/bandit-bars-ontwerp-hot-pepper-v2.png"
                 alt="Bandit Bars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
                 nightAlt="Bandit Bars — volledig verpakkingsontwerp van de smaak Hot Pepper, met voor- en achterkant"
               />
@@ -134,8 +134,8 @@ export default function BanditBarsProject() {
                 nightAlt="Bandit Bars Hot Pepper — bedrukte paarse folie op een verpakkingsmachine, met twee repen ervoor"
               />
               <DtpViewer
-                src="/images/bandit-bars-dtp.png"
-                alt="Bandit Bars — drukbestand van Hot Pepper en Original met snij-, vouw- en aflooplijnen"
+                src="/images/bandit-bars-dtp-v2.png"
+                alt="Bandit Bars — drukbestand van Hot Pepper en Original met snijtekens, vouwlijnen, afloop en kleurbalk"
               />
             </div>
 
