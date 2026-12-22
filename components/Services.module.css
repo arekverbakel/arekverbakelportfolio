@@ -95,7 +95,7 @@
 }
 
 .tag {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* Foto: vak met ronde hoeken, foto erin is 120% hoog voor de parallax */
@@ -184,6 +184,6 @@
 
 @media (max-width: 640px) {
   .tag {
-    font-size: 12px;
+    font-size: 14px;
   }
 }

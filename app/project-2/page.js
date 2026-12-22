@@ -4,6 +4,7 @@ import ProjectIntro from "@/components/ProjectIntro";
 import ServiceTags from "@/components/ServiceTags";
 import styles from "./Herman.module.css";
 import Img from "@/components/Img";
+import LiquidReveal from "./LiquidReveal";
 
 export const metadata = {
   title: "Herman — Arek Verbakel",
@@ -77,7 +78,17 @@ export default function HermanProject() {
 
             {/* Foto 1 en 2 */}
             <div className={styles.grid}>
-              {GALLERY.slice(0, 2).map(renderImage)}
+              {/* Foto 1: waterdruppel onthult de pixelart-Herman */}
+              <div className={styles.imageBlock}>
+                <LiquidReveal
+                  src={GALLERY[0].src}
+                  alt={GALLERY[0].alt}
+                  animation="/images/herman-pixel-animatie.png"
+                >
+                  Beweeg hier overheen
+                </LiquidReveal>
+              </div>
+              {GALLERY.slice(1, 2).map(renderImage)}
             </div>
 
             {/* Tekst 1 */}

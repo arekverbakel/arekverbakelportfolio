@@ -1,0 +1,50 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate; /* de tekst keert alleen de kleuren van deze foto om */
+  touch-action: pan-y; /* verticaal scrollen blijft werken op telefoon */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.wrap img {
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Tekst in de tegengestelde kleuren van de foto erachter.
+   Verschijnt pas als het water klaar is om te gebruiken. */
+.hint {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 0 5%;
+  text-align: center;
+  color: #fff;
+  mix-blend-mode: difference;
+  /* Lores 15 komt van Adobe Fonts, zie ADOBE_FONTS_ID in app/layout.js */
+  font-family: "lores-15", var(--font-inter), Arial, sans-serif;
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+
+.ready {
+  cursor: none;
+}
+
+.ready .hint {
+  display: grid;
+}

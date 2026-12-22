@@ -18,7 +18,7 @@ const inter = localFont({
   display: "swap",
 });
 
-// Webproject van Adobe Fonts (voor BD Terminal in de diensten-blokjes).
+// Webproject van Adobe Fonts (voor Lores 15 in de diensten-blokjes en op de Herman-foto).
 // Laadt het niet, dan worden de blokjes gewoon in Inter getoond.
 const ADOBE_FONTS_ID = "sjc2ukc";
 
