@@ -70,6 +70,23 @@ body {
   width: 100%;
 }
 
+/* De pagina mag alleen omhoog/omlaag, nooit opzij. Steekt er iets ook maar
+   1px buiten het scherm, dan kon je op de iPhone de hele pagina opzij trekken. */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+header,
+main,
+footer {
+  overflow-x: clip;
+}
+
+#smooth-wrapper {
+  touch-action: pan-y pinch-zoom; /* vegen = alleen scrollen, inzoomen mag nog */
+}
+
 body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   /* alles op de site heeft -5% letter-spacing */

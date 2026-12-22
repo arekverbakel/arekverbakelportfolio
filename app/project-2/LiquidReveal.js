@@ -17,6 +17,7 @@ import styles from "./LiquidReveal.module.css";
 const SIZE = 0.42; // grootte van de druppel (deel van de fotobreedte)
 const SIZE_TOUCH = 0.5; // op de telefoon iets groter, want je vinger zit ervoor
 const TRAIL = 1.1; // hoe lang het waterspoor blijft hangen (sec)
+const HINT_TIMES = 2; // na zo vaak proberen blijft de tekst weg (tot je de pagina opnieuw opent)
 const FRAMES = [0.44, 0.24, 0.16]; // mond dicht, half open, open (sec, zelfde als de gif)
 
 const MAX = 16; // druppel 0 = de grote onder je muis, de rest is spoor + spetters
@@ -185,6 +186,7 @@ export default function LiquidReveal({ src, alt, animation, children }) {
     let radius = 0;
     let start = 0;
     let leaveCall = null;
+    let tries = 0;
 
     const nextDrop = () => {
       const drop = drops[next];
@@ -264,7 +266,8 @@ export default function LiquidReveal({ src, alt, animation, children }) {
         }
       }
       gsap.to(main, { r: radius, duration: 1.3, ease: "elastic.out(1, 0.55)" });
-      // Tekst weg zodra je het probeert; bij een nieuw bezoek aan de pagina is hij er weer
+      // Tekst weg zolang het water er is
+      tries++;
       gsap.to(hint, { autoAlpha: 0, duration: 0.3, overwrite: true });
 
       if (!running) {
@@ -287,6 +290,10 @@ export default function LiquidReveal({ src, alt, animation, children }) {
       active = false;
       gsap.killTweensOf(drops[0]);
       gsap.to(drops[0], { r: 0, duration: 0.7, ease: "power2.inOut" });
+      // Nog niet vaak genoeg geprobeerd? Dan komt de tekst terug
+      if (tries < HINT_TIMES) {
+        gsap.to(hint, { autoAlpha: 1, duration: 0.5, delay: 0.5, overwrite: true });
+      }
     };
 
     // Telefoon: na een tikje blijft de druppel nog even staan
