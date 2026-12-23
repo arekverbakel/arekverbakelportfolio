@@ -14,22 +14,23 @@ import styles from "./SkillGrid.module.css";
  *
  * Logo's staan in /public/images/iconen. Ze worden als "masker" gebruikt,
  * zodat de kleur met CSS kan wisselen (zwart ↔ wit).
+ * url = pagina over het programma, opent in een nieuw tabblad.
  * w = breedte van het logo t.o.v. het blokje, ratio = breedte / hoogte.
  */
 const BIG = [
-  { name: "Photoshop", src: "photoshop-v2.svg", ratio: 1 },
-  { name: "Illustrator", src: "illustrator-v2.svg", ratio: 1 },
-  { name: "InDesign", src: "indesign.svg", ratio: 1 },
+  { name: "Photoshop", src: "photoshop-v2.svg", ratio: 1, url: "https://www.adobe.com/nl/products/photoshop.html" },
+  { name: "Illustrator", src: "illustrator-v2.svg", ratio: 1, url: "https://www.adobe.com/nl/products/illustrator.html" },
+  { name: "InDesign", src: "indesign.svg", ratio: 1, url: "https://www.adobe.com/nl/products/indesign.html" },
 ];
 
 const SMALL = [
-  { name: "Premiere Pro", src: "premiere-pro-v2.svg", ratio: 1 },
-  { name: "Figma", src: "figma.png", ratio: 280 / 400 },
-  { name: "GSAP", src: "gsap.png", ratio: 801 / 300 },
-  { name: "Claude", src: "claude.png", ratio: 396 / 400 },
-  { name: "ChatGPT", src: "chatgpt.png", ratio: 400 / 405 },
-  { name: "GitHub", src: "github.png", ratio: 409 / 400 },
-  { name: "Vercel", src: "vercel.svg", ratio: 2048 / 407 },
+  { name: "Premiere Pro", src: "premiere-pro-v2.svg", ratio: 1, url: "https://www.adobe.com/nl/products/premiere.html" },
+  { name: "Figma", src: "figma.png", ratio: 280 / 400, url: "https://www.figma.com/design/" },
+  { name: "GSAP", src: "gsap.png", ratio: 801 / 300, url: "https://gsap.com/" },
+  { name: "Claude", src: "claude.png", ratio: 396 / 400, url: "https://claude.com/product/overview" },
+  { name: "ChatGPT", src: "chatgpt.png", ratio: 400 / 405, url: "https://chatgpt.com/nl-NL/overview/" },
+  { name: "GitHub", src: "github.png", ratio: 409 / 400, url: "https://github.com/about" },
+  { name: "Vercel", src: "vercel.svg", ratio: 2048 / 407, url: "https://vercel.com/about" },
 ];
 
 function Cell({ item, big }) {
@@ -41,16 +42,22 @@ function Cell({ item, big }) {
   if (item.ratio < 1) w = (big ? 1 : 1.25) * item.ratio;
   return (
     <li className={`${styles.cell} ${big ? styles.big : ""}`} data-cell>
-      <span
-        className={styles.logo}
-        style={{
-          "--w": w,
-          "--ratio": item.ratio,
-          "--src": `url(/images/iconen/${item.src})`,
-        }}
-        role="img"
-        aria-label={item.name}
-      />
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.link}
+        aria-label={`Over ${item.name} (opent in een nieuw tabblad)`}
+      >
+        <span
+          className={styles.logo}
+          style={{
+            "--w": w,
+            "--ratio": item.ratio,
+            "--src": `url(/images/iconen/${item.src})`,
+          }}
+        />
+      </a>
     </li>
   );
 }
@@ -86,9 +93,11 @@ export default function SkillGrid({ title = "Professioneel in" }) {
 
     moveTo(current);
     box.addEventListener("mousemove", onMove);
+    box.addEventListener("focusin", onMove); // met Tab erdoorheen
     window.addEventListener("resize", onResize);
     return () => {
       box.removeEventListener("mousemove", onMove);
+      box.removeEventListener("focusin", onMove);
       window.removeEventListener("resize", onResize);
     };
   }, []);

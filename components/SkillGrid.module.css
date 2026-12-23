@@ -27,6 +27,20 @@
   grid-column: span 3;
 }
 
+/* Het hele vak is de link, niet alleen het logo */
+.link {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* boven het zwarte blok */
+  display: grid;
+  place-items: center;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-light);
+  outline-offset: -6px;
+}
+
 .big {
   grid-column: span 7;
   aspect-ratio: 16 / 10;
@@ -60,8 +74,6 @@
 }
 
 .logo {
-  position: relative;
-  z-index: 2; /* boven het zwarte blok */
   width: calc(var(--w) * 22cqw);
   max-width: 80%;
   aspect-ratio: var(--ratio);
