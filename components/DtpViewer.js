@@ -55,9 +55,9 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
     if (!open) return;
     const opener = buttonRef.current;
     const smoother = ScrollSmoother.get();
-    const oldOverflow = document.body.style.overflow;
-    smoother?.paused(true); // pagina erachter staat stil
-    document.body.style.overflow = "hidden";
+    // Pagina erachter staat stil. NIET body overflow hidden gebruiken: dan
+    // verdwijnt de scrollbalk en verspringt de hele site.
+    smoother?.paused(true);
     closeRef.current?.focus({ preventScroll: true });
 
     const onKey = (e) => {
@@ -70,7 +70,6 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = oldOverflow;
       smoother?.paused(false);
       opener?.focus({ preventScroll: true });
     };

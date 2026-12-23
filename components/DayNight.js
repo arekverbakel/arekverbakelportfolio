@@ -28,6 +28,8 @@ const HOLD = 0.15; // even helemaal leeg
 const COLOR = 0.7; // achtergrond verkleurt
 const HEADER_IN = 0.8; // header komt terug, samen met de blokken
 
+const EXTRA = 150; // px dat het lege vel op de telefoon buiten het scherm uitsteekt
+
 const Context = createContext(null);
 const frames = () =>
   new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -74,6 +76,9 @@ export default function DayNight({ children }) {
     tint.className = styles.tint;
     tint.style.background = next ? "#d9d9d9" : "#ffffff"; // = --page-bg nacht / dag
     sheet.appendChild(tint);
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const startY = window.scrollY;
+    if (touch) attachToPage(sheet, startY - EXTRA, startY);
     document.body.appendChild(sheet);
     const block = (e) => e.preventDefault();
     const events = ["wheel", "touchmove", "keydown"];
@@ -120,6 +125,8 @@ export default function DayNight({ children }) {
     await frames(); // verkleuren loopt al, nu pas het zware werk
     if (gone) return;
     startPageTransition();
+    // Vel eerst doortrekken tot bovenaan, zodat je tijdens de sprong niks ziet
+    if (touch) attachToPage(sheet, 0, startY);
     toTop();
     flushSync(() => {
       setNight(next);
@@ -131,6 +138,7 @@ export default function DayNight({ children }) {
     await Promise.all([color.finished.catch(() => {}), decoded(hero ? [hero] : [], 2)]);
     if (gone) return;
     toTop();
+    if (touch) attachToPage(sheet, 0, 0); // alleen nog het bovenste stuk
     ScrollTrigger.refresh();
 
     // 3. Vel weg → blokken, titel en teksten komen binnen zoals de eerste keer
@@ -149,6 +157,24 @@ export default function DayNight({ children }) {
       </div>
     </Context.Provider>
   );
+}
+
+// Telefoon: het lege vel hoort bij de PAGINA (absolute) in plaats van vast aan het
+// scherm (fixed). Safari op de iPhone tekent een fixed vlak niet achter de
+// adresbalk, dan blijft daar een strook van de site zichtbaar (zie ContactMenu.js).
+// Loopt van `from` tot voorbij de onderkant van het scherm op scrollplek `y`.
+function attachToPage(sheet, from, y) {
+  const top = Math.max(0, from);
+  const bottom = Math.min(
+    document.documentElement.scrollHeight,
+    y + Math.max(window.innerHeight, window.screen.height) + EXTRA
+  );
+  Object.assign(sheet.style, {
+    position: "absolute",
+    top: `${top}px`,
+    bottom: "auto",
+    height: `${bottom - top}px`,
+  });
 }
 
 function toTop() {
