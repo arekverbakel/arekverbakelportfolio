@@ -6,6 +6,7 @@ import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 import SkillGrid from "@/components/SkillGrid";
 import Services from "@/components/Services";
+import About from "@/components/About";
 
 // Homepage toont alleen de eerste 2 projecten (zo staat het in Figma) —
 // de volledige lijst (incl. "meer binnenkort") staat op /portfolio.
@@ -29,6 +30,9 @@ export default function Home() {
           mediaClassName={styles.heroMedia}
         />
       </section>
+
+      {/* ---------- OVER DE MEDIAVORMGEVER ---------- */}
+      <About title="Over de mediavormgever" />
 
       {/* ---------- DIENSTEN (zoals itsjay.us) ---------- */}
       <Services />

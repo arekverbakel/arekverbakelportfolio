@@ -4,7 +4,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS } from "@/lib/projects";
 import tagStyles from "@/components/ServiceTags.module.css";
 import styles from "./OverMij.module.css";
-import Img from "@/components/Img";
+import About from "@/components/About";
 
 export const metadata = {
   title: "Over mij — Arek Verbakel",
@@ -47,20 +47,7 @@ export default function OverMijPage() {
   return (
     <>
       {/* ---------- OVER MIJ ---------- */}
-      <section className={`container ${styles.about}`}>
-        <div className={styles.aboutText}>
-          <SplitReveal as="h2">Over mij</SplitReveal>
-          <SplitReveal as="p">
-            Ontwerpen is echt mijn passie. Ik word enthousiast van het
-            bedenken en creëren van nieuwe ideeën, zowel digitaal als op
-            papier. Ik vind het geweldig om te experimenteren met vormen en
-            stijlen. In mijn vrije tijd sport ik ook graag.
-          </SplitReveal>
-        </div>
-        <div className={styles.aboutPhoto}>
-          <Img src="/images/profile.png" alt="Arek Verbakel" />
-        </div>
-      </section>
+      <About title="Over mij" />
 
       {/* ---------- ERVARINGEN (zelfde stijl als het dienstenblok op home) ---------- */}
       <section className={styles.block}>
