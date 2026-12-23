@@ -26,6 +26,8 @@ const CLOSE = {
   white: { delay: 600, duration: 400, easing: EASE_WHITE },
 };
 
+const EXTRA = 150; // px dat het wit op de telefoon boven en onder het scherm uitsteekt
+
 const SHOWN = { opacity: "1", transform: "none" };
 const HIDDEN = {
   white: { opacity: "0", transform: "none" },
@@ -107,6 +109,29 @@ export default function ContactMenu() {
       items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
     };
 
+    // Telefoon: het scherm hoort tijdelijk bij de PAGINA (absolute) in plaats van
+    // vast aan het scherm (fixed). Safari op de iPhone laat de pagina doorlopen
+    // achter de adresbalk, maar tekent een fixed vlak daar niet: dan bleef er
+    // onderin een strook van de site zichtbaar tot het wit helemaal dekkend was.
+    const isTouch = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const attachToPage = () => {
+      const y = window.scrollY;
+      const pageHeight = document.documentElement.scrollHeight;
+      const top = Math.max(0, y - EXTRA);
+      const bottom = Math.min(pageHeight, y + Math.max(window.innerHeight, window.screen.height) + EXTRA);
+      Object.assign(white.style, { position: "absolute", top: `${top}px`, height: `${bottom - top}px` });
+      Object.assign(root.style, {
+        position: "absolute",
+        top: `${y}px`,
+        bottom: "auto",
+        height: `${window.innerHeight}px`,
+      });
+    };
+    const detachFromPage = () =>
+      [white, root].forEach((el) =>
+        Object.assign(el.style, { position: "", top: "", bottom: "", height: "" })
+      );
+
     const show = () => {
       if (isOpen) return;
       isOpen = true;
@@ -115,6 +140,8 @@ export default function ContactMenu() {
       // Pagina erachter staat stil. NIET body overflow hidden gebruiken: dan
       // verdwijnt de scrollbalk en verspringt de hele site.
       ScrollSmoother.get()?.paused(true);
+      detachFromPage();
+      if (isTouch()) attachToPage();
       white.style.visibility = root.style.visibility = "visible";
       root.style.pointerEvents = "auto";
       root.scrollTop = 0;
@@ -130,9 +157,14 @@ export default function ContactMenu() {
       root.style.pointerEvents = "none";
       play(false);
       timers = [
-        setTimeout(() => ScrollSmoother.get()?.paused(false), CLOSE.white.delay),
+        // Telefoon: pas scrollen als het wit weg is, want dat zit aan de pagina vast
+        setTimeout(
+          () => ScrollSmoother.get()?.paused(false),
+          CLOSE.white.delay + (isTouch() ? CLOSE.white.duration : 0)
+        ),
         setTimeout(() => {
           white.style.visibility = root.style.visibility = "hidden";
+          detachFromPage();
           opener?.focus?.({ preventScroll: true });
         }, CLOSE.white.delay + CLOSE.white.duration),
       ];
@@ -152,9 +184,18 @@ export default function ContactMenu() {
       else hide();
     };
 
+    // Telefoon gedraaid of adresbalk in/uit terwijl het scherm open is
+    const onResize = () => {
+      if (!isOpen || !isTouch()) return;
+      detachFromPage();
+      attachToPage();
+    };
+
+    window.addEventListener("resize", onResize);
     window.addEventListener(OPEN_EVENT, onOpen);
     window.addEventListener("popstate", onPop);
     return () => {
+      window.removeEventListener("resize", onResize);
       window.removeEventListener(OPEN_EVENT, onOpen);
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
@@ -166,8 +207,7 @@ export default function ContactMenu() {
 
   return (
     <>
-      {/* Los wit vlak, groter dan het scherm: anders zie je op de iPhone onderin,
-          bij de adresbalk, nog een randje van de site */}
+      {/* Los wit vlak, op de telefoon groter dan het scherm (zie attachToPage) */}
       <div ref={whiteRef} className={styles.white} aria-hidden="true" />
       <div ref={rootRef} className={styles.overlay} role="dialog" aria-modal="true" aria-label="Contact">
       <div className={styles.closeWrap} data-block>
