@@ -10,13 +10,29 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--color-white);
-  animation: fade 0.3s ease-out;
-}
-
-.closing {
+  /* dicht: ContactMenu.js zet dit om en doet de animatie */
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease-out;
+}
+
+/* Beginstand van de blokken en van wat erin staat */
+.overlay [data-block] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.95);
+}
+
+.overlay [data-text] {
+  transform: translate3d(0, 105%, 0);
+}
+
+/* "Gleuf" waar tekst en logo's uit omhoog glijden. Rechts iets extra ruimte,
+   anders wordt de laatste letter afgesneden (-5% letter-spacing). */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-right: 0.1em;
+  margin-right: -0.1em;
 }
 
 /* margin auto = midden van het scherm, en scrollbaar als het scherm te laag is */
@@ -37,26 +53,24 @@
   border-radius: var(--radius);
   color: var(--color-white);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .mail {
   background: var(--mario);
-  animation-delay: 0.05s;
 }
 
 .linkedin {
   background: var(--linkedin);
-  animation-delay: 0.12s;
 }
 
-.logo {
+.mailLogo {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 44px;
 }
 
-.linkedin .logo {
+.linkedinLogo {
+  display: block;
   width: 48px;
   height: 48px;
 }
@@ -77,11 +91,14 @@
   font-size: clamp(16px, 1.4vw, 20px);
 }
 
-.close {
+.closeWrap {
   position: fixed;
   top: var(--gap);
   right: var(--gap);
   z-index: 1;
+}
+
+.close {
   display: grid;
   place-items: center;
   width: 44px;
@@ -89,6 +106,15 @@
   border-radius: var(--radius);
   background: var(--color-darkest);
   color: var(--color-white);
+}
+
+.close .mask {
+  padding: 0;
+  margin: 0;
+}
+
+.close svg {
+  display: block;
 }
 
 .block:focus-visible,
@@ -105,17 +131,4 @@
 
 .block:active {
   transform: scale(0.98);
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
 }
