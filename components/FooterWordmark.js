@@ -1,31 +1,49 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import styles from "./Footer.module.css";
 
-// Hoe ver de naam meeschuift, als deel van de hoogte van de footer (hoger = meer)
+// Hoe ver de naam meeschuift, als deel van de hoogte van de footer (hoger = meer).
+// Zelfde getal staat als --distance in Footer.module.css (telefoon).
 const DISTANCE = 0.4;
 
 /**
- * "Arek Verbakel" groot achter de glasblokken in de footer.
- * Schuift mee bij het scrollen (parallax), net als de foto's bij de diensten.
- * Helemaal onderaan de pagina staat de naam precies op zijn vaste plek.
+ * "Arek Verbakel" groot in de footer. Wordt 5x gebruikt:
+ * 1x scherp achter de blokken, en 1x wazig (blur) in elk blok. Die wazige
+ * versie is één keer getekend en wordt daarna alleen verschoven. Dat ziet
+ * eruit als matglas, maar kost de telefoon bijna niks.
  */
-export default function FooterWordmark() {
-  const wrapRef = useRef(null);
-  const innerRef = useRef(null);
+export function Wordmark({ blur = false }) {
+  return (
+    <span className={`${styles.wordmark} ${blur ? styles.blur : ""}`} aria-hidden="true">
+      <span className={styles.wordmarkInner} data-wordmark>
+        <span className={styles.wordmarkLine}>Arek</span><span className={styles.wordmarkLine}>Verbakel</span>
+      </span>
+    </span>
+  );
+}
 
+/**
+ * Laat de naam meeschuiven bij het scrollen (parallax) op de COMPUTER.
+ * Op de telefoon doet de browser dit zelf, met CSS (zie Footer.module.css):
+ * dan loopt het precies gelijk met je vinger.
+ */
+export default function FooterMotion() {
   useEffect(() => {
-    const box = wrapRef.current.parentElement;
-    const setY = gsap.quickSetter(innerRef.current, "y", "px");
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const items = [...document.querySelectorAll("#smooth-wrapper [data-wordmark]")];
+    const box = items[0]?.closest("footer");
+    if (!box) return;
+    let last = null;
 
-    // Meet elk beeldje waar de footer echt staat. Zo klopt de eindplek altijd,
-    // ook als de pagina tussendoor iets langer of korter wordt.
     const update = () => {
       const r = box.getBoundingClientRect();
       const progress = gsap.utils.clamp(0, 1, (window.innerHeight - r.top) / r.height);
-      setY((progress - 1) * r.height * DISTANCE);
+      const y = Math.round((progress - 1) * r.height * DISTANCE * 100) / 100;
+      if (y === last) return; // niks veranderd = niks doen
+      last = y;
+      items.forEach((el) => (el.style.transform = `translate3d(0, ${y}px, 0)`));
     };
 
     // Alleen rekenen als de footer in beeld is
@@ -44,11 +62,5 @@ export default function FooterWordmark() {
     };
   }, []);
 
-  return (
-    <span ref={wrapRef} className={styles.wordmark} aria-hidden="true">
-      <span ref={innerRef} className={styles.wordmarkInner}>
-        <span className={styles.wordmarkLine}>Arek</span><span className={styles.wordmarkLine}>Verbakel</span>
-      </span>
-    </span>
-  );
+  return null;
 }

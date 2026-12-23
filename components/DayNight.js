@@ -29,6 +29,8 @@ const COLOR = 0.7; // achtergrond verkleurt
 const HEADER_IN = 0.8; // header komt terug, samen met de blokken
 
 const Context = createContext(null);
+const frames = () =>
+  new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
 
 // Wacht tot foto's echt klaar zijn om te tonen (met een maximum)
@@ -66,7 +68,12 @@ export default function DayNight({ children }) {
     // Houdt ook klikken en scrollen tegen zolang de wissel bezig is.
     const sheet = document.createElement("div");
     sheet.className = styles.sheet;
-    sheet.style.transitionDuration = `${COLOR}s`;
+    sheet.style.background = getComputedStyle(document.documentElement).getPropertyValue("--page-bg");
+    // tweede laag in de nieuwe kleur, die straks over de eerste heen opkomt
+    const tint = document.createElement("div");
+    tint.className = styles.tint;
+    tint.style.background = next ? "#d9d9d9" : "#ffffff"; // = --page-bg nacht / dag
+    sheet.appendChild(tint);
     document.body.appendChild(sheet);
     const block = (e) => e.preventDefault();
     const events = ["wheel", "touchmove", "keydown"];
@@ -89,16 +96,29 @@ export default function DayNight({ children }) {
     setWaiting(true);
 
     // 1. Alles verdwijnt; ondertussen laden de andere foto's (max 4 s)
-    gsap.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: FADE_OUT, ease: "power2.inOut" });
+    //    Via element.animate(): loopt op de grafische chip, dus blijft soepel
+    //    terwijl de foto's laden en de pagina opnieuw wordt opgebouwd.
+    sheet.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: FADE_OUT * 1000,
+      easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+      fill: "both",
+    });
     await sleep(0.05);
-    const others = [
-      ...(rootRef.current?.querySelectorAll(next ? "[data-night] img" : "[data-day] img") ?? []),
-    ];
-    await Promise.all([sleep(FADE_OUT + HOLD), decoded(others, 4)]);
+    // Alleen de bovenste foto hoeft klaar te zijn: daar begin je straks. De rest
+    // laadt gewoon door (wachten op alle vijf duurde onnodig lang).
+    const first = rootRef.current?.querySelector(next ? "[data-night] img" : "[data-day] img");
+    await Promise.all([sleep(FADE_OUT + HOLD), decoded(first ? [first] : [], 4)]);
     if (gone) return;
 
     // 2. Onder het lege vel: naar boven, en de pagina opnieuw opbouwen.
     //    De animaties wachten tot signalPageReveal().
+    const color = tint.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: COLOR * 1000,
+      easing: "ease-in-out",
+      fill: "both",
+    });
+    await frames(); // verkleuren loopt al, nu pas het zware werk
+    if (gone) return;
     startPageTransition();
     toTop();
     flushSync(() => {
@@ -106,9 +126,9 @@ export default function DayNight({ children }) {
       setRound((n) => n + 1);
       setWaiting(false);
     });
-    document.documentElement.classList.toggle("nacht", next); // achtergrond verkleurt
+    document.documentElement.classList.toggle("nacht", next); // onder het vel, zie je niet
     const hero = rootRef.current?.querySelector(next ? "[data-night] img" : "[data-day] img");
-    await Promise.all([sleep(COLOR), decoded(hero ? [hero] : [], 2)]);
+    await Promise.all([color.finished.catch(() => {}), decoded(hero ? [hero] : [], 2)]);
     if (gone) return;
     toTop();
     ScrollTrigger.refresh();

@@ -27,10 +27,15 @@
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: var(--page-bg);
   opacity: 0;
   touch-action: none;
-  transition: background-color 0.7s ease-in-out;
+}
+
+/* Nieuwe achtergrondkleur, komt op over het lege vel (goedkoper dan verkleuren) */
+.tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
 /* ---------- Knopje: kleuren van de verpakkingen zelf ---------- */

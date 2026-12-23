@@ -13,7 +13,8 @@
   --block: #171717;         /* zwarte blok op de Bandit Bars-pagina */
   --panel: #262626;         /* donkergrijze blok daarin */
   --header-soft: #d9d9d9;   /* lichte tekstregels in de header */
-  --glass: rgba(217, 217, 217, 0.22); /* blokken in de footer */
+  --glass: #f7f7f7; /* blokken in de footer */
+  --glass-ink: #424242;     /* wazige naam in die blokken */
 
   --radius: 12.5px;         /* corner radius op alle afgeronde hoeken */
 
@@ -40,7 +41,8 @@
   --block: #000000;
   --panel: #141414;
   --header-soft: #8c8c8c;
-  --glass: rgba(0, 0, 0, 0.07);
+  --glass: #cacaca;
+  --glass-ink: #151515;
 }
 
 * {
@@ -164,4 +166,12 @@ main {
 [data-intro="label"],
 [data-intro="value"] {
   transform: translateY(105%);
+}
+
+/* Kopie van de pagina tijdens de afscheur-overgang: alles staat stil, zodat de
+   telefoon het blaadje maar één keer hoeft te tekenen (pageTransitions.js) */
+.snapshot * {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
 }

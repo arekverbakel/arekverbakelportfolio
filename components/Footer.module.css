@@ -1,6 +1,7 @@
 .footer {
   background: var(--page-bg);
   margin-top: var(--gap);
+  view-timeline: --footer block; /* voor het meeschuiven van de naam op de telefoon */
 }
 
 .wrap {
@@ -26,18 +27,49 @@
   white-space: nowrap;
 }
 
-/* Deze laag schuift mee bij het scrollen (FooterWordmark.js) */
+/* Deze laag schuift mee bij het scrollen (computer: FooterWordmark.js) */
 .wordmarkInner {
   display: block;
+  will-change: transform;
+}
+
+/* Telefoon: de browser schuift de naam zelf mee, precies gelijk met je vinger.
+   Kan een (oude) telefoon dit niet, dan staat de naam gewoon stil. */
+@supports (animation-timeline: view()) {
+  @media not all and (hover: hover) and (pointer: fine) {
+    .wordmarkInner {
+      animation: naam-schuift linear both;
+      animation-timeline: --footer;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* 266px = 0,4 (DISTANCE) x de hoogte van de footer op de telefoon */
+@keyframes naam-schuift {
+  from {
+    transform: translate3d(0, -266px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* De wazige naam in een blok. De blur is een schaduw van de letters: die wordt
+   één keer getekend. (backdrop-filter moest bij ELK beeldje opnieuw vervagen.) */
+.blur {
+  z-index: -1;
+  color: transparent;
+  text-shadow: 0 0 12px var(--glass-ink);
 }
 
 .wordmarkLine {
   display: inline;
 }
 
+/* Geen position/z-index hier: de wazige namen in de blokken moeten op precies
+   dezelfde plek staan als de scherpe naam, dus gemeten vanaf .wrap */
 .grid {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: clamp(150px, 13vw, 175px) clamp(150px, 13vw, 175px);
@@ -60,19 +92,19 @@
   grid-area: contact;
 }
 
-/* Bevroren glas-effect: subtiele waas + lichte tint, watermerk blijft zichtbaar */
+/* Bevroren glas-effect: ondoorzichtig blok met daarin de wazige naam.
+   clip-path knipt die naam af op de rand van het blok (met ronde hoeken). */
 .glass {
   display: flex;
   align-items: flex-end;
   padding: var(--gap);
   border-radius: var(--radius);
   background: var(--glass);
-  backdrop-filter: blur(6px) saturate(140%);
-  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  clip-path: inset(0 round var(--radius));
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.glass span {
+.label {
   font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 600;
   color: var(--color-darkest);
@@ -104,7 +136,7 @@
       "overmij contact";
   }
 
-  .glass span {
+  .label {
     font-size: 16px;
     font-weight: 600;
   }

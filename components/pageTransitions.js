@@ -24,6 +24,12 @@ const isTouch = () =>
 const PREPARE_MIN_TOUCH = 250;
 const PREPARE_MAX_TOUCH = 400;
 
+// Dezelfde bewegingen als GSAP's power1.in, power1.out, power2.in en power2.out
+const IN_2 = "cubic-bezier(0.3333, 0, 0.6667, 0.3333)";
+const OUT_2 = "cubic-bezier(0.3333, 0.6667, 0.6667, 1)";
+const IN_3 = "cubic-bezier(0.3333, 0, 0.6667, 0)";
+const OUT_3 = "cubic-bezier(0.3333, 1, 0.6667, 1)";
+
 function el(css) {
   const d = document.createElement("div");
   d.style.cssText = css;
@@ -55,6 +61,8 @@ export function buildSnapshot() {
     "position:absolute;inset:0;background:var(--page-bg);overflow:hidden;will-change:transform;"
   );
 
+  sheet.className = "snapshot"; // alles in de kopie staat stil (globals.css)
+
   // Waar staat de pagina NU echt op het scherm? Op desktop verschuift
   // ScrollSmoother de inhoud zelf, op de telefoon scrolt de browser gewoon.
   // Door de echte positie te meten klopt de kopie in beide gevallen.
@@ -69,6 +77,12 @@ export function buildSnapshot() {
   // het stukje te tekenen dat je echt ziet.
   const vh = window.innerHeight;
   const vw = window.innerWidth;
+  // Wat nu beweegt (lopende tekst op de kaarten, naam in de footer, maantje)
+  // zet de kopie stil op precies de plek waar het nu is. Anders moet het
+  // vallende blaadje bij elk beeldje opnieuw getekend worden.
+  const moving = new Set(
+    (document.getAnimations?.() ?? []).map((a) => a.effect?.target).filter(Boolean)
+  );
   const prune = (real, copy) => {
     const realKids = real.children;
     const copyKids = copy.children;
@@ -79,7 +93,9 @@ export function buildSnapshot() {
       const b = r.getBoundingClientRect();
       const offscreen =
         b.bottom < -40 || b.top > vh + 40 || b.right < -40 || b.left > vw + 40;
-      if (offscreen && b.height > 0) {
+      // ook foto's die er wel zijn maar niet te zien (dag/nacht-versie)
+      const unseen = r.getAttribute("aria-hidden") === "true" && r.querySelector("img") !== null;
+      if ((offscreen && b.height > 0) || unseen) {
         c.style.visibility = "hidden";
         if (c.tagName === "IMG") {
           c.style.width = `${b.width}px`;
@@ -98,6 +114,7 @@ export function buildSnapshot() {
         c.removeAttribute("srcset");
         c.src = r.currentSrc;
       }
+      if (moving.has(r)) c.style.transform = getComputedStyle(r).transform;
       prune(r, c);
     }
   };
@@ -199,61 +216,90 @@ export function tearTransition(snap, { side = 1, speed = 1, onDone } = {}) {
   );
   root.appendChild(stub);
 
-  let isReady = false;
-  let sway = null;
+  // "Scharnier" om het blaadje heen. Het blaadje zelf scheurt en valt, het
+  // scharnier schommelt. Twee losse lagen, want met twee bewegingen op één laag
+  // gebruikt de browser de grafische chip niet meer.
+  const hinge = el("position:absolute;inset:0;will-change:transform;");
+  hinge.style.transformOrigin = sheet.style.transformOrigin;
+  root.insertBefore(hinge, sheet);
+  hinge.appendChild(sheet);
 
-  const finish = () => {
-    root.remove();
-    onDone?.();
-  };
+  let isReady = false;
+  let torn = false; // stap 1 + 2 klaar?
+
+  // De bewegingen lopen via element.animate(): die voert de browser uit op de
+  // grafische chip. Daardoor blijft het blaadje soepel, ook terwijl de telefoon
+  // ondertussen druk is met het opbouwen van de nieuwe pagina.
+  // (GSAP moest daarop wachten, dat waren de haperingen.)
+  const ms = (s) => (s * 1000) / speed;
+  const play = (node, frames, duration, easing, delay = 0) =>
+    node.animate(frames, { duration: ms(duration), delay: ms(delay), easing, fill: "both" });
+  const pose = (x, y, r) => `translate(${x}px, ${y}px) rotate(${r}deg)`;
 
   const fall = () => {
-    sway?.kill();
-    signalPageReveal(); // nieuwe pagina komt nu tevoorschijn → animaties mogen starten
-    gsap
-      .timeline({ onComplete: finish })
-      .timeScale(speed)
-      .to(sheet, {
-        y: H * 1.25,
-        x: side * W * 0.08,
-        rotation: side * 38,
-        duration: 0.6,
-        ease: "power2.in",
-      })
-      .to(shade, { opacity: 0, duration: 0.45, ease: "power1.out" }, 0.1)
-      .to(stub, { yPercent: -110, duration: 0.3, ease: "power2.in" }, 0.25);
+    // hoek waar het blaadje nu hangt (gescheurd + stukje schommel)
+    const m = new DOMMatrixReadOnly(getComputedStyle(hinge).transform);
+    const angle = side * 20 + (Math.atan2(m.b, m.a) * 180) / Math.PI;
+    sway.cancel();
+    tear.cancel();
+    darken.cancel();
+    const drop = play(
+      sheet,
+      [
+        { transform: pose(0, 3, angle) },
+        { transform: pose(side * W * 0.08, H * 1.25, side * 38) },
+      ],
+      0.6,
+      IN_3
+    );
+    play(shade, [{ opacity: 1 }, { opacity: 0 }], 0.45, OUT_2, 0.1);
+    play(stub, [{ transform: "translateY(0)" }, { transform: "translateY(-110%)" }], 0.3, IN_3, 0.25);
+    // nieuwe pagina komt nu tevoorschijn → animaties mogen starten
+    signalPageReveal();
+    drop.finished
+      .catch(() => {})
+      .then(() => {
+        root.remove();
+        onDone?.();
+      });
   };
 
-  const tl = gsap
-    .timeline({
-      onComplete: () => {
-        if (isReady) {
-          fall();
-        } else {
-          // nieuwe pagina nog niet klaar: blaadje schommelt zachtjes aan één hoek
-          sway = gsap.to(sheet, {
-            rotation: side * 15,
-            duration: 0.8,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          });
-        }
-      },
-    })
-    .timeScale(speed)
-    // 1. scheuren langs de bovenrand
-    .to(sheet, { rotation: side * 5, y: 3, duration: 0.25, ease: "power1.in" })
-    .to(curl, { opacity: 1, duration: 0.25, ease: "none" }, 0)
-    .to(shade, { opacity: 1, duration: 0.5, ease: "none" }, 0)
-    // 2. losgescheurde kant zwaait omlaag (slinger)
-    .to(sheet, { rotation: side * 20, duration: 0.35, ease: "power2.out" });
+  // 1. scheuren langs de bovenrand  2. losgescheurde kant zwaait omlaag (slinger)
+  const tear = sheet.animate(
+    [
+      { transform: pose(0, 0, 0), easing: IN_2, offset: 0 },
+      { transform: pose(0, 3, side * 5), easing: OUT_3, offset: 0.25 / 0.6 },
+      { transform: pose(0, 3, side * 20), offset: 1 },
+    ],
+    { duration: ms(0.6), fill: "both" }
+  );
+  // Nieuwe pagina nog niet klaar na stap 2? Dan schommelt het blaadje zachtjes aan
+  // één hoek. Staat vooraf al klaar, zodat er geen stilstand tussen zit.
+  const sway = hinge.animate(
+    [{ transform: "rotate(0deg)" }, { transform: `rotate(${side * -5}deg)` }],
+    {
+      delay: ms(0.6),
+      duration: ms(0.8),
+      easing: "cubic-bezier(0.37, 0, 0.63, 1)",
+      direction: "alternate",
+      iterations: Infinity,
+    }
+  );
+  play(curl, [{ opacity: 0 }, { opacity: 1 }], 0.25, "linear");
+  const darken = play(shade, [{ opacity: 0 }, { opacity: 1 }], 0.5, "linear");
+
+  tear.finished
+    .catch(() => {})
+    .then(() => {
+      torn = true;
+      if (isReady) fall();
+    });
 
   return {
     ready() {
       if (isReady) return;
       isReady = true;
-      if (!tl.isActive()) fall(); // anders: fall() start vanzelf na stap 2
+      if (torn) fall(); // anders: fall() start vanzelf na stap 2
     },
   };
 }

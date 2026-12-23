@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePageTransition } from "./PageTransition";
 
@@ -13,6 +14,14 @@ export default function TransitionLink({ href, className, children }) {
       router.prefetch(href);
     } catch {}
   };
+
+  // Pagina's achter de links alvast ophalen zodra de telefoon even niks te doen
+  // heeft, zodat ze klaarstaan voordat je tikt
+  useEffect(() => {
+    const id = setTimeout(prefetch, 1500);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [href]);
 
   return (
     <a

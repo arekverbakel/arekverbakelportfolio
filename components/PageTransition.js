@@ -13,6 +13,9 @@ import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 const TRANSITION = "tear";
 const SPEED = 1; // hoger = sneller
 
+const twoFrames = () =>
+  new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 const TransitionContext = createContext(() => {});
 export const usePageTransition = () => useContext(TransitionContext);
 
@@ -59,7 +62,7 @@ export default function PageTransition({ children }) {
     };
 
     // Wachten tot de kopie helemaal klaar is, dan in één keer wisselen
-    snap.whenReady.then(() => {
+    snap.whenReady.then(async () => {
       if (TRANSITION === "slide") {
         current.current = slideTransition(snap, { speed: SPEED, onDone });
       } else {
@@ -73,6 +76,8 @@ export default function PageTransition({ children }) {
       }
 
       startPageTransition(); // animaties op de nieuwe pagina wachten tot het blaadje valt
+      // Blaadje eerst laten vertrekken, dan pas de nieuwe pagina opbouwen
+      await twoFrames();
       router.push(href);
       // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
       safety.current = setTimeout(markReady, 4000);
@@ -85,7 +90,9 @@ export default function PageTransition({ children }) {
       isFirstRender.current = false;
       return;
     }
-    if (current.current) markReady();
+    // Even wachten tot de nieuwe pagina echt opgebouwd en getekend is; het
+    // blaadje hangt zolang te schommelen
+    if (current.current) twoFrames().then(markReady);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 

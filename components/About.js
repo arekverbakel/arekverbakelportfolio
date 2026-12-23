@@ -20,7 +20,7 @@ export default function About({ title }) {
         </SplitReveal>
       </div>
       <div className={styles.aboutPhoto}>
-        <Img src="/images/profile-v2.png" alt="Arek Verbakel" />
+        <Img src="/images/profile.png" alt="Arek Verbakel" />
       </div>
     </section>
   );

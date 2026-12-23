@@ -76,10 +76,18 @@ export default function HeroTitle({ className, mediaClassName }) {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(schedule);
     }
-    window.addEventListener("resize", schedule);
+    // Op de telefoon klapt de adresbalk in/uit tijdens het scrollen. Dat telt ook
+    // als "resize", maar de breedte blijft gelijk: dan niet opnieuw meten.
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      schedule();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 

@@ -56,6 +56,8 @@ function Parallax({ src, alt }) {
   const imgRef = useRef(null);
 
   useEffect(() => {
+    // Telefoon: de browser doet dit zelf met CSS (Services.module.css)
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     // Foto is 120% hoog en schuift 20% omhoog terwijl je langs scrolt
     const tween = gsap.fromTo(
       imgRef.current,

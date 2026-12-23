@@ -8,7 +8,7 @@
  */
 const WIDTHS = [640, 828, 1200, 1920];
 
-export default function Img({ src, alt = "", sizes = "100vw", ...rest }) {
+export default function Img({ src, alt = "", sizes = "(min-width: 1280px) 1200px, 100vw", ...rest }) {
   // Alleen eigen foto's uit /public kunnen worden verkleind
   if (typeof src !== "string" || !src.startsWith("/") || /\.(svg|gif)$/i.test(src)) {
     return <img src={src} alt={alt} {...rest} />;
