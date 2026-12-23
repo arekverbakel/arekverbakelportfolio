@@ -17,13 +17,13 @@ import styles from "./SkillGrid.module.css";
  * w = breedte van het logo t.o.v. het blokje, ratio = breedte / hoogte.
  */
 const BIG = [
-  { name: "Photoshop", src: "photoshop.svg", ratio: 1 },
-  { name: "Illustrator", src: "illustrator.svg", ratio: 1 },
+  { name: "Photoshop", src: "photoshop-v2.svg", ratio: 1 },
+  { name: "Illustrator", src: "illustrator-v2.svg", ratio: 1 },
   { name: "InDesign", src: "indesign.svg", ratio: 1 },
 ];
 
 const SMALL = [
-  { name: "Premiere Pro", src: "premiere-pro.svg", ratio: 1 },
+  { name: "Premiere Pro", src: "premiere-pro-v2.svg", ratio: 1 },
   { name: "Figma", src: "figma.png", ratio: 280 / 400 },
   { name: "GSAP", src: "gsap.png", ratio: 801 / 300 },
   { name: "Claude", src: "claude.png", ratio: 396 / 400 },

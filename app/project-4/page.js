@@ -83,7 +83,7 @@ export default function BanditBarsProject() {
               <div className={`${styles.imageBlock} ${styles.duoItem}`}>
                 <DayNightImg
                   src="/images/bandit-bars-insta-post.png"
-                  nightSrc="/images/bandit-bars-insta-post-nacht-v3.png"
+                  nightSrc="/images/bandit-bars-insta-post-nacht-v4.png"
                   alt="Bandit Bars — Instagram-post met de voedingswaarden"
                   nightAlt="Bandit Bars Hot Pepper — Instagram-post met de voedingswaarden in nachtkleuren"
                   sizes="(max-width: 640px) 50vw, 45vw"
