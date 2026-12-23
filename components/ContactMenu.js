@@ -55,11 +55,13 @@ export function ContactButton({ className, children }) {
  */
 export default function ContactMenu() {
   const rootRef = useRef(null);
+  const whiteRef = useRef(null);
   const closeRef = useRef(null);
   const requestClose = useRef(() => {});
 
   useEffect(() => {
     const root = rootRef.current;
+    const white = whiteRef.current;
     const blocks = [...root.querySelectorAll("[data-block]")];
     const texts = [...root.querySelectorAll("[data-text]")];
     let isOpen = false;
@@ -84,7 +86,7 @@ export default function ContactMenu() {
             delay: t[kind].delay + (open ? i : els.length - 1 - i) * (t[kind].step || 0),
           });
         });
-      add([root], "white");
+      add([white], "white");
       add(blocks, "block");
       add(texts, "text");
 
@@ -113,7 +115,7 @@ export default function ContactMenu() {
       // Pagina erachter staat stil. NIET body overflow hidden gebruiken: dan
       // verdwijnt de scrollbalk en verspringt de hele site.
       ScrollSmoother.get()?.paused(true);
-      root.style.visibility = "visible";
+      white.style.visibility = root.style.visibility = "visible";
       root.style.pointerEvents = "auto";
       root.scrollTop = 0;
       play(true);
@@ -130,7 +132,7 @@ export default function ContactMenu() {
       timers = [
         setTimeout(() => ScrollSmoother.get()?.paused(false), CLOSE.white.delay),
         setTimeout(() => {
-          root.style.visibility = "hidden";
+          white.style.visibility = root.style.visibility = "hidden";
           opener?.focus?.({ preventScroll: true });
         }, CLOSE.white.delay + CLOSE.white.duration),
       ];
@@ -163,7 +165,11 @@ export default function ContactMenu() {
   }, []);
 
   return (
-    <div ref={rootRef} className={styles.overlay} role="dialog" aria-modal="true" aria-label="Contact">
+    <>
+      {/* Los wit vlak, groter dan het scherm: anders zie je op de iPhone onderin,
+          bij de adresbalk, nog een randje van de site */}
+      <div ref={whiteRef} className={styles.white} aria-hidden="true" />
+      <div ref={rootRef} className={styles.overlay} role="dialog" aria-modal="true" aria-label="Contact">
       <div className={styles.closeWrap} data-block>
         <button
           ref={closeRef}
@@ -223,6 +229,7 @@ export default function ContactMenu() {
           </a>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

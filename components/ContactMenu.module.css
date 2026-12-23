@@ -1,18 +1,30 @@
+.white {
+  position: fixed;
+  top: -150px;
+  left: 0;
+  right: 0;
+  height: calc(100vh + 300px); /* oude telefoons */
+  height: calc(100lvh + 300px); /* scherm zonder adresbalk + ruim extra */
+  z-index: 200; /* boven de header */
+  background: var(--color-white);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .overlay {
   --mario: #e52521; /* mario-rood */
   --linkedin: #0a66c2; /* officieel LinkedIn-blauw */
 
   position: fixed;
   inset: 0;
-  z-index: 200; /* boven de header */
+  z-index: 201; /* boven het witte vlak */
   display: flex;
   padding: calc(44px + var(--gap) * 2) var(--section-padding-x);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--color-white);
   /* dicht: ContactMenu.js zet dit om en doet de animatie */
   visibility: hidden;
-  opacity: 0;
   pointer-events: none;
 }
 
