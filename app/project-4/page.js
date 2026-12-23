@@ -83,7 +83,7 @@ export default function BanditBarsProject() {
               <div className={`${styles.imageBlock} ${styles.duoItem}`}>
                 <DayNightImg
                   src="/images/bandit-bars-insta-post.png"
-                  nightSrc="/images/bandit-bars-insta-post-nacht.png"
+                  nightSrc="/images/bandit-bars-insta-post-nacht-v3.png"
                   alt="Bandit Bars — Instagram-post met de voedingswaarden"
                   nightAlt="Bandit Bars Hot Pepper — Instagram-post met de voedingswaarden in nachtkleuren"
                   sizes="(max-width: 640px) 50vw, 45vw"
@@ -118,8 +118,8 @@ export default function BanditBarsProject() {
             {/* Het hele verpakkingsontwerp, plat */}
             <div className={`${styles.imageBlock} ${styles.design}`}>
               <DayNightImg
-                src="/images/bandit-bars-ontwerp-original-v2.png"
-                nightSrc="/images/bandit-bars-ontwerp-hot-pepper-v2.png"
+                src="/images/bandit-bars-ontwerp-original-v3.png"
+                nightSrc="/images/bandit-bars-ontwerp-hot-pepper-v3.png"
                 alt="Bandit Bars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
                 nightAlt="Bandit Bars — volledig verpakkingsontwerp van de smaak Hot Pepper, met voor- en achterkant"
               />
@@ -134,7 +134,7 @@ export default function BanditBarsProject() {
                 nightAlt="Bandit Bars Hot Pepper — bedrukte paarse folie op een verpakkingsmachine, met twee repen ervoor"
               />
               <DtpViewer
-                src="/images/bandit-bars-dtp-v2.png"
+                src="/images/bandit-bars-dtp-v3.png"
                 alt="Bandit Bars — drukbestand van Hot Pepper en Original met snijtekens, vouwlijnen, afloop en kleurbalk"
               />
             </div>
