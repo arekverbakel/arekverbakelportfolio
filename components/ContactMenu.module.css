@@ -1,0 +1,121 @@
+.overlay {
+  --mario: #e52521; /* mario-rood */
+  --linkedin: #0a66c2; /* officieel LinkedIn-blauw */
+
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* boven de header */
+  display: flex;
+  padding: calc(44px + var(--gap) * 2) var(--section-padding-x);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-white);
+  animation: fade 0.3s ease-out;
+}
+
+.closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+/* margin auto = midden van het scherm, en scrollbaar als het scherm te laag is */
+.blocks {
+  display: grid;
+  gap: var(--gap);
+  width: min(600px, 100%);
+  margin: auto;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap);
+  min-height: clamp(150px, 28vh, 240px);
+  padding: 24px;
+  border-radius: var(--radius);
+  color: var(--color-white);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.mail {
+  background: var(--mario);
+  animation-delay: 0.05s;
+}
+
+.linkedin {
+  background: var(--linkedin);
+  animation-delay: 0.12s;
+}
+
+.logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.linkedin .logo {
+  width: 48px;
+  height: 48px;
+}
+
+.title,
+.sub {
+  display: block;
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.15;
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+
+.close {
+  position: fixed;
+  top: var(--gap);
+  right: var(--gap);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--color-darkest);
+  color: var(--color-white);
+}
+
+.block:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--color-darkest);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .block:hover {
+    transform: scale(1.02);
+  }
+}
+
+.block:active {
+  transform: scale(0.98);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}

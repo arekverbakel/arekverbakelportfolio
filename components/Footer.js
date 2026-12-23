@@ -1,4 +1,5 @@
 import FooterMotion, { Wordmark } from "./FooterWordmark";
+import { ContactButton } from "./ContactMenu";
 import TransitionLink from "./TransitionLink";
 import styles from "./Footer.module.css";
 
@@ -29,13 +30,10 @@ export default function Footer() {
             <Wordmark blur />
             <span className={styles.label}>Over mij</span>
           </TransitionLink>
-          <a
-            href="mailto:arekverbakelbusiness@gmail.com"
-            className={`${styles.glass} ${styles.contact}`}
-          >
+          <ContactButton className={`${styles.glass} ${styles.contact}`}>
             <Wordmark blur />
             <span className={styles.label}>Contact</span>
-          </a>
+          </ContactButton>
         </div>
       </div>
     </footer>

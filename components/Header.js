@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import MagneticButton from "./MagneticButton";
+import { ContactButton } from "./ContactMenu";
 import styles from "./Header.module.css";
 
 if (typeof window !== "undefined") {
@@ -58,13 +58,7 @@ export default function Header() {
           <p className={styles.label}>Beschikbaar als freelancer</p>
           <p className={styles.value}>vanaf december 2026</p>
         </div>
-        <MagneticButton
-          href="mailto:arekverbakelbusiness@gmail.com"
-          className={styles.cta}
-          strength={0.4}
-        >
-          Contact opnemen
-        </MagneticButton>
+        <ContactButton className={styles.cta}>Contact opnemen</ContactButton>
       </div>
     </header>
   );

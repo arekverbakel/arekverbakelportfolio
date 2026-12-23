@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import ContactMenu from "@/components/ContactMenu";
 import PageTransition from "@/components/PageTransition";
 
 // Inter, in de 3 gewichten die je gebruikt: Regular / Semi Bold / Bold
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
             <Footer />
           </SmoothScroll>
         </PageTransition>
+        <ContactMenu />
       </body>
     </html>
   );
