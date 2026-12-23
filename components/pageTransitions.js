@@ -114,7 +114,11 @@ export function buildSnapshot() {
         c.removeAttribute("srcset");
         c.src = r.currentSrc;
       }
-      if (moving.has(r)) c.style.transform = getComputedStyle(r).transform;
+      if (moving.has(r)) {
+        const now = getComputedStyle(r);
+        c.style.transform = now.transform;
+        c.style.opacity = now.opacity;
+      }
       prune(r, c);
     }
   };

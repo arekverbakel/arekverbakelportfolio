@@ -1,7 +1,6 @@
 .footer {
   background: var(--page-bg);
   margin-top: var(--gap);
-  view-timeline: --footer block; /* voor het meeschuiven van de naam op de telefoon */
 }
 
 .wrap {
@@ -33,10 +32,24 @@
   will-change: transform;
 }
 
+/* Computer, footer nog ver weg: niks tekenen wat je toch niet ziet */
+.far .blur {
+  display: none;
+}
+.far .glass {
+  clip-path: none;
+}
+.far .wordmarkInner {
+  will-change: auto;
+}
+
 /* Telefoon: de browser schuift de naam zelf mee, precies gelijk met je vinger.
    Kan een (oude) telefoon dit niet, dan staat de naam gewoon stil. */
 @supports (animation-timeline: view()) {
   @media not all and (hover: hover) and (pointer: fine) {
+    .footer {
+      view-timeline: --footer block;
+    }
     .wordmarkInner {
       animation: naam-schuift linear both;
       animation-timeline: --footer;

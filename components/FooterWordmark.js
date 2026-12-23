@@ -54,9 +54,20 @@ export default function FooterMotion() {
       },
       { rootMargin: "100px 0px" }
     );
+    // De footer (vijf losse namen, vier uitgeknipte blokken) telt bij elk beeldje
+    // mee in het rekenwerk, ook als hij ver buiten beeld is. Daarom staat hij uit
+    // tot je op 800px afstand bent: dan is hij klaar voordat je hem ziet.
+    const near = new IntersectionObserver(
+      ([e]) => box.classList.toggle(styles.far, !e.isIntersecting),
+      // root = het scrollvak zelf, anders telt de marge van 800px niet mee
+      { root: document.getElementById("smooth-wrapper"), rootMargin: "800px 0px" }
+    );
     update();
     io.observe(box);
+    near.observe(box);
     return () => {
+      near.disconnect();
+      box.classList.remove(styles.far);
       io.disconnect();
       gsap.ticker.remove(update);
     };

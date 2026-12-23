@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { whenPageVisible } from "@/lib/pageReveal";
+import { chipAnimate, settle } from "@/lib/chipAnimation";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -44,27 +45,47 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
     // Beginstand meteen (verstopt), maar pas animeren als de pagina echt
     // zichtbaar is (na de afscheur-overgang).
     gsap.set(split.lines, { yPercent: 110, opacity: 0 });
-    let anim;
+    let trigger;
+    let tween;
+    const running = [];
+    // Telefoon: via de grafische chip. Computer: gewoon via GSAP, want daar rekent
+    // het soepele scrollen toch al elk beeldje en is GSAP lichter (gemeten).
+    const play = () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        tween = gsap.to(split.lines, {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.6,
+          ease: "power3.out",
+          stagger: 0.18,
+          delay: 0.15,
+        });
+        return;
+      }
+      split.lines.forEach((line, i) => {
+        const a = chipAnimate(
+          line,
+          (p) => ({ opacity: p, transform: `translate3d(0, ${110 * (1 - p)}%, 0)` }),
+          { duration: 1.6, ease: "power3.out", delay: 0.15 + i * 0.18 }
+        );
+        settle(a, line, { opacity: "1", transform: "translate(0%, 0%)" });
+        running.push(a);
+      });
+    };
     const cancel = whenPageVisible(() => {
-      anim = gsap.to(split.lines, {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1.6,
-        ease: "power3.out",
-        stagger: 0.18,
-        delay: 0.15,
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          once: true,
-        },
+      trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top 85%",
+        once: true,
+        onEnter: play,
       });
     });
 
     return () => {
       cancel();
-      anim?.scrollTrigger?.kill();
-      anim?.kill();
+      trigger?.kill();
+      tween?.kill();
+      running.forEach((a) => a.cancel());
       split.revert();
       wrappers.forEach((w) => w.remove());
     };

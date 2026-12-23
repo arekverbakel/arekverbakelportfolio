@@ -189,12 +189,11 @@
 }
 
 /* Telefoon: foto schuift mee via de browser zelf, precies gelijk met je vinger */
-.media {
-  view-timeline: --dienst block;
-}
-
 @supports (animation-timeline: view()) {
   @media not all and (hover: hover) and (pointer: fine) {
+    .media {
+      view-timeline: --dienst block;
+    }
     .mediaInner {
       animation: foto-schuift linear both;
       animation-timeline: --dienst;

@@ -2,10 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
+import { chipAnimate, settle } from "@/lib/chipAnimation";
 import Img from "./Img";
 import styles from "./DayNight.module.css";
 
@@ -135,11 +135,8 @@ export default function DayNight({ children }) {
 
     // 3. Vel weg → blokken, titel en teksten komen binnen zoals de eerste keer
     if (header) {
-      gsap.fromTo(
-        header,
-        { opacity: 0 },
-        { opacity: 1, duration: HEADER_IN, ease: "power2.out", clearProps: "opacity" }
-      );
+      const show = chipAnimate(header, (p) => ({ opacity: p }), { duration: HEADER_IN, ease: "power2.out" });
+      settle(show, header, { opacity: "" });
     }
     finish();
     signalPageReveal();

@@ -15,9 +15,11 @@ export default function TransitionLink({ href, className, children }) {
     } catch {}
   };
 
-  // Pagina's achter de links alvast ophalen zodra de telefoon even niks te doen
-  // heeft, zodat ze klaarstaan voordat je tikt
+  // Telefoon: pagina's achter de links alvast ophalen, zodat ze klaarstaan voordat
+  // je tikt. Computer: niet nodig, daar gebeurt het zodra je muis erboven hangt
+  // (alles tegelijk ophalen gaf daar kleine haperingen vlak na het laden).
   useEffect(() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const id = setTimeout(prefetch, 1500);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps

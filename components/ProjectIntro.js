@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { whenPageVisible } from "@/lib/pageReveal";
+import { chipAnimate, settle } from "@/lib/chipAnimation";
 
 /**
  * Binnenkomst van een projectpagina (zoals itsjay.us/work/...):
@@ -51,20 +52,34 @@ export default function ProjectIntro() {
     gsap.set([...block, ...panel], { y: 24, opacity: 0, scale: 0.95 });
     gsap.set(texts, { y: 0, yPercent: 105 });
 
-    let tl;
+    // Loopt op de grafische chip (chipAnimation.js), dus blijft soepel terwijl de
+    // telefoon nog bezig is met de foto's en de rest van de pagina.
+    const running = [];
+    const play = (els, step, pose, end) =>
+      els.forEach((el) => {
+        const a = chipAnimate(el, pose, { duration: DURATION, ease: EASE, delay: START + step });
+        settle(a, el, end);
+        running.push(a);
+      });
+    const box = (p) => ({
+      opacity: p,
+      transform: `translate3d(0, ${24 * (1 - p)}px, 0) scale(${0.95 + 0.05 * p})`,
+    });
+    const text = (p) => ({ transform: `translate3d(0, ${105 * (1 - p)}%, 0)` });
+    const boxEnd = { opacity: "1", transform: "" };
+    const textEnd = { transform: "translate(0%, 0%)" };
+
     const cancel = whenPageVisible(() => {
-      tl = gsap.timeline({ delay: START, defaults: { duration: DURATION, ease: EASE } });
-      tl.to(block, { y: 0, opacity: 1, scale: 1 }, STEP.block)
-        .to(panel, { y: 0, opacity: 1, scale: 1 }, STEP.panel)
-        .to(q("title"), { yPercent: 0 }, STEP.title)
-        .to(q("label"), { yPercent: 0 }, STEP.label)
-        .to(q("value"), { yPercent: 0 }, STEP.value)
-        .add(() => gsap.set([...block, ...panel], { clearProps: "transform" }));
+      play(block, STEP.block, box, boxEnd);
+      play(panel, STEP.panel, box, boxEnd);
+      play(q("title"), STEP.title, text, textEnd);
+      play(q("label"), STEP.label, text, textEnd);
+      play(q("value"), STEP.value, text, textEnd);
     });
 
     return () => {
       cancel();
-      tl?.kill();
+      running.forEach((a) => a.cancel());
       masks.forEach((m) => {
         const t = m.firstChild;
         if (t) m.parentNode?.insertBefore(t, m);
