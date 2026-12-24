@@ -42,3 +42,43 @@
   font-size: clamp(14px, calc(11.51px + 0.663vw), 20px);
   font-weight: 400;
 }
+
+/* GLITCH (alleen projecten met glitch: true in lib/projects.js)
+   Om de 4,5 seconden een korte storing van ~0,4 s, daarna weer stil.
+   Vaker = --glitch-time lager. Heftiger = grotere translate hieronder. */
+.glitch {
+  --glitch-time: 4.5s;
+  position: relative;
+}
+
+.glitch .glitchA,
+.glitch .glitchB {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  animation: storing-a var(--glitch-time) step-end infinite;
+}
+
+.glitch .glitchB {
+  filter: hue-rotate(-28deg) brightness(1.25);
+  animation-name: storing-b;
+}
+
+@keyframes storing-a {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  88% { opacity: 1; transform: translateX(-1.6%); clip-path: inset(16% 0 72% 0); }
+  90% { opacity: 1; transform: translateX(1.2%); clip-path: inset(40% 0 54% 0); }
+  92% { opacity: 0; }
+  94% { opacity: 1; transform: translateX(-0.9%); clip-path: inset(62% 0 30% 0); }
+  96% { opacity: 0; }
+}
+
+@keyframes storing-b {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  89% { opacity: 0.7; transform: translateX(1.4%); clip-path: inset(24% 0 71% 0); }
+  91% { opacity: 0.7; transform: translateX(-1.2%); clip-path: inset(47% 0 50% 0); }
+  93% { opacity: 0; }
+  95% { opacity: 0.7; transform: translateX(1%); clip-path: inset(75% 0 22% 0); }
+  97% { opacity: 0; }
+}

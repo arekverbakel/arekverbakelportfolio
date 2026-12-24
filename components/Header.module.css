@@ -56,3 +56,22 @@
     display: none;
   }
 }
+
+/* Op de 404-video (app/binnenkort) is de header wit. De tweede selector is
+   voor de kopie op het afscheurblaadje. */
+:global(html.fout) body > .header .label,
+:global(.snapshot.fout) .header .label {
+  color: var(--color-white);
+}
+
+:global(html.fout) body > .header .cta,
+:global(.snapshot.fout) .header .cta {
+  background: var(--color-white);
+  color: var(--color-darkest);
+}
+
+/* middelste tekst zou door het skelet en de 404 heen lopen */
+:global(html.fout) body > .header .availability,
+:global(.snapshot.fout) .header .availability {
+  visibility: hidden;
+}

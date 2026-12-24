@@ -1,0 +1,57 @@
+/* Schermvullend, ook achter de header (main heeft bovenaan 100px / 71px ruimte) */
+.screen {
+  position: relative;
+  height: 100vh;
+  margin-top: -100px;
+  margin-bottom: var(--section-padding-y);
+  background: #000000;
+  overflow: hidden;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 90%; /* op een breed scherm blijft de tekst onderin heel */
+}
+
+.done {
+  opacity: 0;
+}
+
+/* onzichtbare link over de tekst in de video */
+.goBack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+  margin-top: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+@media (orientation: portrait) {
+  .video {
+    object-position: 50% 50%;
+  }
+
+  .goBack {
+    bottom: 22%;
+    height: 24%;
+  }
+}
+
+@media (max-width: 640px) {
+  .screen {
+    margin-top: -71px;
+  }
+}

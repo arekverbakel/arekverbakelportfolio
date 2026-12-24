@@ -1,6 +1,6 @@
 .section {
   --card: 500px; /* breedte van een kaart */
-  --time: 50s; /* één rondje: hoger = langzamer */
+  --time: 67s; /* één rondje: hoger = langzamer */
   overflow: hidden;
   padding-bottom: var(--section-padding-y);
 }
@@ -45,7 +45,7 @@
 /* Tot 1280px vult één set kaarten het scherm al */
 @media (max-width: 1280px) {
   .section {
-    --time: 28s;
+    --time: 37s;
   }
 
   .extra {
@@ -55,12 +55,13 @@
 
 @media (max-width: 640px) {
   .section {
-    --card: 86vw;
+    --card: 81vw;
+    --time: 35s;
   }
 
   /* iets kleiner, zodat titel en jaartal op één regel passen */
   .item a > div:nth-child(2) {
-    font-size: 3.2vw;
+    font-size: 3vw;
   }
 
   .title {

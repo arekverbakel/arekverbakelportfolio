@@ -62,6 +62,8 @@ export function buildSnapshot() {
   );
 
   sheet.className = "snapshot"; // alles in de kopie staat stil (globals.css)
+  // 404-video in beeld? Dan blijft de header op het blaadje wit.
+  if (document.documentElement.classList.contains("fout")) sheet.classList.add("fout");
 
   // Waar staat de pagina NU echt op het scherm? Op desktop verschuift
   // ScrollSmoother de inhoud zelf, op de telefoon scrolt de browser gewoon.
@@ -121,7 +123,7 @@ export function buildSnapshot() {
         const still = document.createElement("canvas");
         still.className = r.className;
         still.width = Math.min(r.videoWidth || 1, Math.round(b.width * 1.5));
-        still.height = Math.round((still.width * 9) / 16);
+        still.height = Math.round((still.width * (r.videoHeight || 9)) / (r.videoWidth || 16));
         if (r.readyState >= 2) {
           still.getContext("2d").drawImage(r, 0, 0, still.width, still.height);
           c.replaceWith(still);

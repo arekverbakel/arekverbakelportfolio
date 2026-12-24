@@ -13,7 +13,8 @@ import styles from "./OtherProjects.module.css";
  * twee gelijke helften naast elkaar = naadloze loop.
  *
  * current = de pagina waar je nu op zit; dat project wordt overgeslagen.
- * Nieuwe projecten in lib/projects.js komen er vanzelf bij ("meer binnenkort" niet).
+ * Nieuwe projecten in lib/projects.js komen er vanzelf bij ("meer binnenkort"
+ * alleen met inOthers: true).
  * Snelheid en kaartbreedte: bovenin OtherProjects.module.css.
  */
 const HOVER_SPEED = 0.2; // zo langzaam gaat hij met de muis erop (1 = gewoon)
@@ -21,7 +22,9 @@ const HOVER_SPEED = 0.2; // zo langzaam gaat hij met de muis erop (1 = gewoon)
 export default function OtherProjects({ current }) {
   const beltRef = useRef(null);
   const trackRef = useRef(null);
-  const others = PROJECTS.filter((p) => p.slug.startsWith("/project-") && p.slug !== current);
+  const others = PROJECTS.filter(
+    (p) => (p.slug.startsWith("/project-") || p.inOthers) && p.slug !== current
+  );
 
   // Beweegt alleen als hij in beeld is
   useEffect(() => {
