@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import TransitionLink from "@/components/TransitionLink";
 import { whenPageVisible } from "@/lib/pageReveal";
 import styles from "./Binnenkort.module.css";
 
@@ -12,6 +11,18 @@ import styles from "./Binnenkort.module.css";
  *
  * Nieuwe video? Geef hem een nieuwe bestandsnaam, anders blijft de oude in de cache.
  */
+const FILES = {
+  computer: {
+    intro: "/videos/404-computer-intro-v2.mp4",
+    loop: "/videos/404-computer-loop-v2.mp4",
+    first: "/images/404-computer-begin-v2.png",
+  },
+  telefoon: {
+    intro: "/videos/404-telefoon-intro.mp4",
+    loop: "/videos/404-telefoon-loop.mp4",
+    first: "/images/404-telefoon-begin.png",
+  },
+};
 const PORTRAIT = "(orientation: portrait)";
 
 export default function ErrorVideo() {
@@ -26,13 +37,9 @@ export default function ErrorVideo() {
   }, []);
 
   return (
-    <section className={styles.screen}>
+    <section className={styles.screen} data-doodlopend>
       <h1 className="visually-hidden">404 — Oh, dit is niet de bedoeling. Verkeerde pagina, ga terug.</h1>
       {kind && <Player key={kind} kind={kind} />}
-      {/* de tekst "GA TERUG" in de video is echt aan te klikken */}
-      <TransitionLink href="/portfolio" className={styles.goBack}>
-        <span className="visually-hidden">Ga terug naar portfolio</span>
-      </TransitionLink>
     </section>
   );
 }
@@ -79,21 +86,12 @@ function Player({ kind }) {
     });
     io.observe(intro);
 
-    // header wit zolang de zwarte video eronder ligt (Header.module.css)
-    const root = document.documentElement;
-    const headerIo = new IntersectionObserver(([e]) => root.classList.toggle("fout", e.isIntersecting), {
-      rootMargin: "0px 0px -95% 0px",
-    });
-    headerIo.observe(intro);
-
     // iPhone in energiebesparing start pas na een aanraking
     window.addEventListener("touchend", play, { passive: true });
 
     return () => {
       cancel();
       io.disconnect();
-      headerIo.disconnect();
-      root.classList.remove("fout");
       window.removeEventListener("touchend", play);
       intro.removeEventListener("ended", toLoop);
       intro.removeEventListener("error", toLoop);
@@ -104,12 +102,12 @@ function Player({ kind }) {
   const shared = { muted: true, playsInline: true, preload: "auto", disablePictureInPicture: true, "aria-hidden": true };
   return (
     <>
-      <video ref={loopRef} className={styles.video} src={`/videos/404-${kind}-loop.mp4`} loop {...shared} />
+      <video ref={loopRef} className={styles.video} src={FILES[kind].loop} loop {...shared} />
       <video
         ref={introRef}
         className={`${styles.video} ${looping ? styles.done : ""}`}
-        src={`/videos/404-${kind}-intro.mp4`}
-        poster={`/_next/image?url=${encodeURIComponent(`/images/404-${kind}-begin.png`)}&w=1920&q=80`}
+        src={FILES[kind].intro}
+        poster={`/_next/image?url=${encodeURIComponent(FILES[kind].first)}&w=1920&q=80`}
         {...shared}
       />
     </>

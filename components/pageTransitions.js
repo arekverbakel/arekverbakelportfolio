@@ -62,8 +62,6 @@ export function buildSnapshot() {
   );
 
   sheet.className = "snapshot"; // alles in de kopie staat stil (globals.css)
-  // 404-video in beeld? Dan blijft de header op het blaadje wit.
-  if (document.documentElement.classList.contains("fout")) sheet.classList.add("fout");
 
   // Waar staat de pagina NU echt op het scherm? Op desktop verschuift
   // ScrollSmoother de inhoud zelf, op de telefoon scrolt de browser gewoon.

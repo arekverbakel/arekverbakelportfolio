@@ -175,3 +175,19 @@ main {
   transition: none !important;
   will-change: auto !important;
 }
+
+/* DOODLOPEND — alleen de 404-pagina (app/binnenkort): geen header en footer,
+   en alles eromheen zwart, zodat je op de telefoon boven en onder geen wit ziet. */
+html:has([data-doodlopend]),
+html:has([data-doodlopend]) body {
+  background: #000000;
+}
+
+body:has([data-doodlopend]) > header,
+#smooth-wrapper:has([data-doodlopend]) footer {
+  display: none;
+}
+
+main:has([data-doodlopend]) {
+  padding-top: 0;
+}
