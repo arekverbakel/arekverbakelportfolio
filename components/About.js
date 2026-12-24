@@ -13,10 +13,10 @@ export default function About({ title }) {
       <div className={styles.aboutText}>
         <SplitReveal as="h2">{title}</SplitReveal>
         <SplitReveal as="p">
-          Ontwerpen is echt mijn passie. Ik word enthousiast van het
-          bedenken en creëren van nieuwe ideeën, zowel digitaal als op
-          papier. Ik vind het geweldig om te experimenteren met vormen en
-          stijlen. In mijn vrije tijd sport ik ook graag.
+          Ontwerpen vind ik het mooiste wat er is. Geef me een leeg vel en
+          ik ben uren zoet: schetsen, schuiven en proberen tot het klopt, op
+          papier en op het scherm. Het liefst maak ik iets wat ik nog nooit
+          gemaakt heb. En daarna? Sporten.
         </SplitReveal>
       </div>
       <div className={styles.aboutPhoto}>

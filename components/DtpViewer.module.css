@@ -123,8 +123,8 @@
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Seintje: icoon haalt even uit, draait een halve slag en rust dan weer
-   (tot je een keer op de knop drukt, net als het maantje) */
+/* Seintje: icoon haalt even uit, draait een halve slag en rust dan weer.
+   Blijft zich herhalen, ook nadat je op de knop hebt gedrukt. */
 .nudge {
   transform-origin: 12px 12px;
   animation: draai-seintje 3s 0.8s infinite;

@@ -36,7 +36,7 @@ export default function Home() {
       <ShowreelGrow />
 
       {/* ---------- OVER DE MEDIAVORMGEVER ---------- */}
-      <About title="Over de mediavormgever" />
+      <About title="Wie is die mediavormgever?" />
 
       {/* ---------- DIENSTEN (zoals itsjay.us) ---------- */}
       <Services />

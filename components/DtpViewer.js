@@ -23,7 +23,6 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
   const [touch, setTouch] = useState(false);
   const [seen, setSeen] = useState(false);
   const [turns, setTurns] = useState(0); // halve slagen, voor het icoon
-  const [found, setFound] = useState(false); // al eens gedraaid? dan geen seintje meer
   const panZoomRef = useRef(null);
   const rotateRef = useRef(null);
   const stageRef = useRef(null);
@@ -60,7 +59,6 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
     if (!panZoomRef.current) return;
     panZoomRef.current.rotate();
     setTurns((n) => n + 1);
-    setFound(true);
   };
 
   useEffect(() => {
@@ -156,7 +154,7 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
               >
                 {/* twee pijlen; een halve slag gedraaid ziet hij er precies hetzelfde uit */}
                 <g
-                  className={found ? undefined : styles.nudge}
+                  className={styles.nudge}
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.6"

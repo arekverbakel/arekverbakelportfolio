@@ -47,7 +47,7 @@ export default function OverMijPage() {
   return (
     <>
       {/* ---------- OVER MIJ ---------- */}
-      <About title="Over mij" />
+      <About title="Hoi, ik ben Arek" />
 
       {/* ---------- ERVARINGEN (zelfde stijl als het dienstenblok op home) ---------- */}
       <section className={styles.block}>
