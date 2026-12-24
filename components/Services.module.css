@@ -126,7 +126,6 @@
 /* Tablet/telefoon: alles onder elkaar, afstanden zoals itsjay.us op de telefoon */
 @media (max-width: 900px) {
   .block {
-    width: calc(100% - 16px);
     padding: 64px 16px 16px;
     border-radius: 20px;
   }

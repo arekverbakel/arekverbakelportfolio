@@ -12,13 +12,12 @@ if (typeof window !== "undefined") {
 
 /**
  * Showreel op home, beweegt precies zoals de video op itsjay.us:
- * - komt van boven naar beneden tevoorschijn
- * - computer: begint klein (35%) boven de titel, volgt de muis naar links en
+ * - computer: komt van boven naar beneden tevoorschijn, begint klein (35%) boven de titel, volgt de muis naar links en
  *   rechts, en groeit bij het scrollen tot de breedte van het dienstenblok
- * - telefoon: blijft bij het scrollen even staan terwijl de titel eronderdoor
- *   schuift, en groeit ondertussen naar volle breedte (alles via CSS)
+ * - telefoon: geen animatie, staat vast tussen "EEN HELE GOEDE" en de titel
  *
- * <ShowreelSpot>   de lege plek boven de titel; op de telefoon staat hier de video
+ * <ShowreelSpot>   de lege plek boven de titel op de computer
+ * <ShowreelPhone>  de video op de telefoon
  * <ShowreelGrow>   de groeiende video van de computer, direct onder de hero
  *
  * Nieuwe video? Geef hem een nieuwe bestandsnaam, anders blijft de oude in de cache.
@@ -36,12 +35,14 @@ const BIG = "/videos/showreel.mp4"; // 1920 × 1080
 const SMALL = "/videos/showreel-mobiel.mp4"; // 1280 × 720, voor de telefoon
 const POSTER = `/_next/image?url=${encodeURIComponent("/images/showreel-begin.png")}&w=1200&q=80`;
 
-function Player({ src }) {
+// still = meteen zichtbaar, zonder animatie (telefoon)
+function Player({ src, still = false }) {
   const maskRef = useRef(null);
   const videoRef = useRef(null);
 
   // Tevoorschijn komen, zodra de pagina echt te zien is
   useEffect(() => {
+    if (still) return;
     const mask = maskRef.current;
     let reveal;
     const cancel = whenPageVisible(() => {
@@ -57,7 +58,7 @@ function Player({ src }) {
       reveal?.cancel();
       mask.style.clipPath = "";
     };
-  }, []);
+  }, [still]);
 
   // Speelt alleen als hij in beeld is. De versie die op dit scherm verborgen is
   // komt nooit in beeld en wordt dus ook niet gedownload.
@@ -104,15 +105,14 @@ function Player({ src }) {
 }
 
 export function ShowreelSpot() {
+  return <div className={styles.spot} data-showreel-spot />;
+}
+
+export function ShowreelPhone() {
   return (
-    <>
-      <div className={styles.spot} data-showreel-spot />
-      <div className={styles.track}>
-        <div className={styles.stick}>
-          <Player src={SMALL} />
-        </div>
-      </div>
-    </>
+    <div className={styles.phone}>
+      <Player src={SMALL} still />
+    </div>
   );
 }
 

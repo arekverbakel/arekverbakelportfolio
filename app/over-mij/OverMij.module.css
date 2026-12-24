@@ -90,7 +90,6 @@
 /* Tablet/telefoon: onder elkaar, nummer links en periode rechts erboven */
 @media (max-width: 900px) {
   .block {
-    width: calc(100% - 16px);
     padding: 48px 16px 16px;
     border-radius: 20px;
   }

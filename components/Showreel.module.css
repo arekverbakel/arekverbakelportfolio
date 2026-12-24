@@ -15,52 +15,20 @@
   pointer-events: none;
 }
 
-/* ---------- Telefoon: titel schuift onder de video door ---------- */
+/* ---------- Telefoon: staat vast tussen "EEN HELE GOEDE" en de titel ---------- */
 .spot {
-  width: 100%;
-  aspect-ratio: 16 / 9; /* lege plek boven de titel, daar begint de video */
-  margin-bottom: 16px;
+  display: none;
 }
 
-/* Baan van de plek boven de titel tot de onderkant van de titel. De video blijft
-   daarin "plakken" (sticky): dat doet de telefoon zelf, dus het hapert niet.
-   Hij eindigt OP de titel, dus er is geen lege plek onder de titel nodig. */
-.track {
-  position: absolute;
-  z-index: 1;
-  top: 32px; /* = padding-top van de hero */
-  bottom: calc(var(--section-padding-y) * 0.5); /* = padding-bottom van de hero */
-  left: var(--section-padding-x);
-  right: var(--section-padding-x);
-  pointer-events: none;
-}
-
-.stick {
-  position: sticky;
-  top: 71px;
+/* even breed als de projectkaarten, met dezelfde ronde hoeken */
+.phone {
   aspect-ratio: 16 / 9;
+  margin: 12px 0 24px;
 }
 
-.stick .mask {
+.phone .mask {
   border-radius: var(--radius);
-}
-
-/* Groeien tijdens het scrollen. Oudere telefoons: meteen volle breedte. */
-@supports (animation-timeline: scroll()) {
-  .stick {
-    animation: showreel-groei linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 180px; /* klaar als hij de titel bedekt */
-  }
-}
-
-@keyframes showreel-groei {
-  from {
-    transform: scale(0.75);
-  }
-  to {
-    transform: scale(1);
-  }
+  clip-path: none; /* geen animatie, dus meteen zichtbaar */
 }
 
 .grow {
@@ -70,12 +38,13 @@
 /* ---------- Computer: klein boven de titel, groeit bij het scrollen ---------- */
 @media (min-width: 768px) {
   .spot {
+    display: block;
     flex: 1;
-    aspect-ratio: auto;
+    margin-bottom: 16px;
     min-height: calc((100vw - 64px) * 0.35 * 9 / 16 + 32px); /* de kleine video past er altijd in */
   }
 
-  .track {
+  .phone {
     display: none;
   }
 

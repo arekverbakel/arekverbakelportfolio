@@ -2,7 +2,7 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import HeroTitle from "@/components/HeroTitle";
-import { ShowreelSpot, ShowreelGrow } from "@/components/Showreel";
+import { ShowreelSpot, ShowreelPhone, ShowreelGrow } from "@/components/Showreel";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 import SkillGrid from "@/components/SkillGrid";
@@ -25,6 +25,9 @@ export default function Home() {
           <span>HELE</span>
           <span>GOEDE</span>
         </div>
+
+        {/* telefoon: video staat vast tussen deze regel en de titel */}
+        <ShowreelPhone />
 
         <HeroTitle
           className={styles.heroTitle}
