@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import OtherProjects from "@/components/OtherProjects";
 import ServiceTags from "@/components/ServiceTags";
 import DayNight, { DayNightImg, DayNightButton } from "@/components/DayNight";
 import DtpViewer from "@/components/DtpViewer";
@@ -144,6 +145,8 @@ export default function BanditBarsProject() {
           </div>
         </div>
       </article>
+
+      <OtherProjects current="/project-4" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

@@ -22,15 +22,9 @@
   margin-bottom: 16px;
 }
 
-/* Lege plek onder de titel: daar eindigt de video */
-@media (max-width: 767.98px) {
-  .spot ~ h1 {
-    margin-bottom: calc((100vw - 2 * var(--section-padding-x)) * 9 / 16 + 24px);
-  }
-}
-
-/* Baan van de plek boven de titel tot de plek eronder. De video blijft daarin
-   "plakken" (sticky): dat doet de telefoon zelf, dus het hapert niet. */
+/* Baan van de plek boven de titel tot de onderkant van de titel. De video blijft
+   daarin "plakken" (sticky): dat doet de telefoon zelf, dus het hapert niet.
+   Hij eindigt OP de titel, dus er is geen lege plek onder de titel nodig. */
 .track {
   position: absolute;
   z-index: 1;
@@ -56,7 +50,7 @@
   .stick {
     animation: showreel-groei linear both;
     animation-timeline: scroll(root);
-    animation-range: 0px 280px;
+    animation-range: 0px 180px; /* klaar als hij de titel bedekt */
   }
 }
 

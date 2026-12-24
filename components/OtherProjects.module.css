@@ -1,0 +1,70 @@
+.section {
+  --card: 500px; /* breedte van een kaart */
+  --time: 50s; /* één rondje: hoger = langzamer */
+  overflow: hidden;
+  padding-bottom: var(--section-padding-y);
+}
+
+.title {
+  font-size: min(118px, 8.2vw);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: calc(var(--gap) * 2);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: voorbij var(--time) linear infinite paused;
+}
+
+.running {
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* tussenruimte zit in de kaart zelf, zo zijn beide helften precies even breed */
+.item {
+  flex: none;
+  width: calc(var(--card) + var(--gap));
+  padding-right: var(--gap);
+}
+
+/* alle kaarten even hoog */
+.item > a {
+  height: 100%;
+}
+
+@keyframes voorbij {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Tot 1280px vult één set kaarten het scherm al */
+@media (max-width: 1280px) {
+  .section {
+    --time: 28s;
+  }
+
+  .extra {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    --card: 86vw;
+  }
+
+  /* iets kleiner, zodat titel en jaartal op één regel passen */
+  .item a > div:nth-child(2) {
+    font-size: 3.2vw;
+  }
+
+  .title {
+    font-size: 13vw; /* op twee regels */
+    line-height: 0.95;
+  }
+}

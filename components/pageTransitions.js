@@ -94,7 +94,9 @@ export function buildSnapshot() {
       const offscreen =
         b.bottom < -40 || b.top > vh + 40 || b.right < -40 || b.left > vw + 40;
       // ook foto's die er wel zijn maar niet te zien (dag/nacht-versie)
-      const unseen = r.getAttribute("aria-hidden") === "true" && r.querySelector("img") !== null;
+      // (data-loop = herhaalde kaarten bij "Andere projecten": die zie je wel)
+      const unseen =
+        r.getAttribute("aria-hidden") === "true" && !r.hasAttribute("data-loop") && r.querySelector("img") !== null;
       if ((offscreen && b.height > 0) || unseen) {
         c.style.visibility = "hidden";
         if (c.tagName === "IMG") {

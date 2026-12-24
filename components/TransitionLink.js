@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePageTransition } from "./PageTransition";
 
-export default function TransitionLink({ href, className, children }) {
+export default function TransitionLink({ href, className, tabIndex, children }) {
   const navigate = usePageTransition();
   const router = useRouter();
 
@@ -29,6 +29,7 @@ export default function TransitionLink({ href, className, children }) {
     <a
       href={href}
       className={className}
+      tabIndex={tabIndex}
       onMouseEnter={prefetch}
       onTouchStart={prefetch}
       onClick={(e) => {

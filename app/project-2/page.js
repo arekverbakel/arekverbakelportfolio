@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import OtherProjects from "@/components/OtherProjects";
 import ServiceTags from "@/components/ServiceTags";
 import styles from "./Herman.module.css";
 import Img from "@/components/Img";
@@ -140,6 +141,8 @@ export default function HermanProject() {
           </div>
         </div>
       </article>
+
+      <OtherProjects current="/project-2" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

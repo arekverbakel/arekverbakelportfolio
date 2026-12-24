@@ -1,6 +1,7 @@
 import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectIntro from "@/components/ProjectIntro";
+import OtherProjects from "@/components/OtherProjects";
 import ServiceTags from "@/components/ServiceTags";
 import styles from "./Biljet.module.css";
 import UvReveal from "./UvReveal";
@@ -106,6 +107,8 @@ export default function BiljetProject() {
           </div>
         </div>
       </article>
+
+      <OtherProjects current="/project-3" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>
