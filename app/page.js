@@ -2,6 +2,7 @@ import SplitReveal from "@/components/SplitReveal";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectCard from "@/components/ProjectCard";
 import HeroTitle from "@/components/HeroTitle";
+import { ShowreelSpot, ShowreelGrow } from "@/components/Showreel";
 import { PROJECTS } from "@/lib/projects";
 import styles from "./Home.module.css";
 import SkillGrid from "@/components/SkillGrid";
@@ -17,7 +18,7 @@ export default function Home() {
     <>
       {/* ---------- HERO ---------- */}
       <section className={`container ${styles.hero}`}>
-        <div className={styles.heroPanel} aria-hidden="true" />
+        <ShowreelSpot />
 
         <div className={styles.heroSpread}>
           <span>EEN</span>
@@ -30,6 +31,9 @@ export default function Home() {
           mediaClassName={styles.heroMedia}
         />
       </section>
+
+      {/* ---------- SHOWREEL (computer: groeit bij het scrollen) ---------- */}
+      <ShowreelGrow />
 
       {/* ---------- OVER DE MEDIAVORMGEVER ---------- */}
       <About title="Over de mediavormgever" />

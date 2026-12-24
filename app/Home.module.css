@@ -5,14 +5,15 @@
   padding-bottom: calc(var(--section-padding-y) * 0.5);
 }
 
-/* Lichtgrijs paneel direct onder de header — leeg in het Figma-bestand,
-   dus hier ook leeg gelaten. Zet er evt. later zelf een beeld/graphic in. */
-.heroPanel {
-  width: 100%;
-  aspect-ratio: 1172 / 452;
-  background: var(--color-light);
-  border-radius: 0; /* bewust scherpe hoeken, staat zo in Figma */
-  margin-bottom: 16px;
+/* Computer: de hero vult precies het scherm (min de header van 100px), zodat de
+   showreel vanaf de eerste scroll begint te groeien */
+@media (min-width: 768px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 100px);
+    padding-top: 0;
+  }
 }
 
 .heroSpread {

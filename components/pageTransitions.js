@@ -114,6 +114,18 @@ export function buildSnapshot() {
         c.removeAttribute("srcset");
         c.src = r.currentSrc;
       }
+      if (c.tagName === "VIDEO") {
+        // video: een stilstaand beeld van precies dit moment
+        const still = document.createElement("canvas");
+        still.className = r.className;
+        still.width = Math.min(r.videoWidth || 1, Math.round(b.width * 1.5));
+        still.height = Math.round((still.width * 9) / 16);
+        if (r.readyState >= 2) {
+          still.getContext("2d").drawImage(r, 0, 0, still.width, still.height);
+          c.replaceWith(still);
+        }
+        continue;
+      }
       if (moving.has(r)) {
         const now = getComputedStyle(r);
         c.style.transform = now.transform;
