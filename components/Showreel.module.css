@@ -46,12 +46,15 @@
     display: block;
     position: relative;
     z-index: 1; /* over de titel heen */
-    padding: 0 32px calc(var(--section-padding-y) * 0.5);
+    padding-bottom: calc(var(--section-padding-y) * 0.5);
     pointer-events: none;
   }
 
+  /* eindgrootte: even breed als het dienstenblok (Services.module.css) */
   .box {
-    width: 100%;
+    width: calc(100% - 2 * var(--section-padding-x));
+    max-width: calc(var(--max-width) - 2 * var(--section-padding-x));
+    margin: 0 auto;
     aspect-ratio: 16 / 9;
     will-change: transform;
   }

@@ -14,7 +14,7 @@ if (typeof window !== "undefined") {
  * Showreel op home, beweegt precies zoals de video op itsjay.us:
  * - komt van boven naar beneden tevoorschijn
  * - computer: begint klein (35%) boven de titel, volgt de muis naar links en
- *   rechts, en groeit bij het scrollen tot bijna schermbreed
+ *   rechts, en groeit bij het scrollen tot de breedte van het dienstenblok
  * - telefoon: staat gewoon op volle breedte boven de titel
  *
  * <ShowreelSpot>   de lege plek boven de titel; op de telefoon staat hier de video
@@ -24,7 +24,8 @@ if (typeof window !== "undefined") {
  */
 
 // ▼ Instellingen (gelijk aan itsjay.us)
-const START_SCALE = 0.35; // grootte bovenaan de pagina
+const START_SIZE = 0.35; // breedte bovenaan de pagina, als deel van het scherm
+const EDGE = 32; // px ruimte tot de rand van het scherm als hij de muis volgt
 const FOLLOW = 0.15; // hoe snel hij de muis volgt (1 = meteen)
 const REVEAL = { duration: 1200, delay: 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
 const PLAY_DELAY = 500; // ms wachten met afspelen zodra hij in beeld is
@@ -121,8 +122,8 @@ export function ShowreelGrow() {
 
     mm.add(DESKTOP, () => {
       let startY = 0; // van zijn eindplek naar het midden van de lege plek
+      let startScale = 1;
       let room = 0; // hoeveel hij opzij kan als hij klein is
-      let width = 0;
       let mouse = 0; // -1 (links) t/m 1 (rechts)
       let x = 0;
       let last = "";
@@ -130,8 +131,9 @@ export function ShowreelGrow() {
       const measure = () => {
         const s = spot.getBoundingClientRect();
         const b = section.getBoundingClientRect();
-        width = box.offsetWidth;
-        room = b.width - 2 * box.offsetLeft;
+        const free = b.width - 2 * EDGE;
+        startScale = (free * START_SIZE) / box.offsetWidth;
+        room = (free * (1 - START_SIZE)) / 2;
         startY = s.top + s.height / 2 - (b.top + box.offsetTop + box.offsetHeight / 2);
       };
 
@@ -144,8 +146,8 @@ export function ShowreelGrow() {
 
       const draw = () => {
         const p = trigger.progress;
-        const scale = START_SCALE + (1 - START_SCALE) * p;
-        const max = Math.max(0, (room - width * scale) / 2);
+        const scale = startScale + (1 - startScale) * p;
+        const max = room * (1 - p);
         x += (gsap.utils.clamp(-max, max, mouse * max) - x) * FOLLOW;
         if (Math.abs(x) < 0.05) x = 0;
         const next = `translate3d(${x.toFixed(2)}px, ${(startY * (1 - p)).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
