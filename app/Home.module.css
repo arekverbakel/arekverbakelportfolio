@@ -13,6 +13,9 @@
     flex-direction: column;
     min-height: calc(100svh - 100px);
     padding-top: 0;
+    /* ruimte onder de titel, zoals itsjay.us: daardoor schuift de showreel er
+       helemaal overheen en is de titel weg als de video groot is */
+    padding-bottom: 20svh;
   }
 }
 

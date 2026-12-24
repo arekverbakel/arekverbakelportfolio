@@ -11,6 +11,11 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
 }
 
+// ▼ Instellingen telefoon. Teksten zijn daar veel meer regels lang, dus de wachttijd
+// tussen de regels samen is nooit langer dan STAGGER_TOTAL (anders komt de laatste
+// regel pas na seconden). "early" = zo ver onder het scherm begint hij al. De computer blijft op 1,6 s / 0,18 s / top 85%.
+const PHONE = { early: "5%", duration: 1.2, stagger: 0.12, STAGGER_TOTAL: 0.6 };
+
 /**
  * Splitst de tekst in regels en laat elke regel omhoog "in beeld schuiven"
  * zodra hij in het scherm scrolt — zelfde principe als de GSAP
@@ -48,10 +53,11 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
     let trigger;
     let tween;
     const running = [];
+    const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     // Telefoon: via de grafische chip. Computer: gewoon via GSAP, want daar rekent
     // het soepele scrollen toch al elk beeldje en is GSAP lichter (gemeten).
     const play = () => {
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      if (desktop) {
         tween = gsap.to(split.lines, {
           yPercent: 0,
           opacity: 1,
@@ -62,17 +68,33 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
         });
         return;
       }
+      const step = Math.min(PHONE.stagger, PHONE.STAGGER_TOTAL / split.lines.length);
       split.lines.forEach((line, i) => {
         const a = chipAnimate(
           line,
           (p) => ({ opacity: p, transform: `translate3d(0, ${110 * (1 - p)}%, 0)` }),
-          { duration: 1.6, ease: "power3.out", delay: 0.15 + i * 0.18 }
+          { duration: PHONE.duration, ease: "power3.out", delay: i * step }
         );
         settle(a, line, { opacity: "1", transform: "translate(0%, 0%)" });
         running.push(a);
       });
     };
+    let io;
     const cancel = whenPageVisible(() => {
+      if (!desktop) {
+        // Telefoon: de browser meldt zelf wanneer de tekst in beeld komt. ScrollTrigger
+        // onthoudt posities van voor het laden en was op projectpagina's ~100px te laat.
+        io = new IntersectionObserver(
+          ([e]) => {
+            if (!e.isIntersecting) return;
+            io.disconnect();
+            play();
+          },
+          { rootMargin: `0px 0px ${PHONE.early} 0px` }
+        );
+        io.observe(el);
+        return;
+      }
       trigger = ScrollTrigger.create({
         trigger: el,
         start: "top 85%",
@@ -83,6 +105,7 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
 
     return () => {
       cancel();
+      io?.disconnect();
       trigger?.kill();
       tween?.kill();
       running.forEach((a) => a.cancel());

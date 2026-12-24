@@ -8,7 +8,7 @@ import styles from "./DtpViewer.module.css";
 
 /**
  * Knopje met printer-icoon. Klik = drukbestand groot over het hele scherm.
- * Zoomen, knijpen en slepen zit in lib/panZoom.js.
+ * Zoomen, knijpen, slepen en draaien zit in lib/panZoom.js.
  * Sluiten: kruisje, Escape of naast de afbeelding klikken.
  *
  * Telefoon: de eerste keer staat de tekst erbij. Heb je het drukbestand één keer
@@ -22,6 +22,9 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
   const [zoomed, setZoomed] = useState(false);
   const [touch, setTouch] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [turns, setTurns] = useState(0); // halve slagen, voor het icoon
+  const panZoomRef = useRef(null);
+  const rotateRef = useRef(null);
   const stageRef = useRef(null);
   const imgRef = useRef(null);
   const closeRef = useRef(null);
@@ -49,6 +52,13 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
     setSeen(true); // pas bij het sluiten, zo zie je de knop kleiner worden
     setZoomed(false);
     setLoaded(false);
+    setTurns(0);
+  };
+
+  const rotate = () => {
+    if (!panZoomRef.current) return;
+    panZoomRef.current.rotate();
+    setTurns((n) => n + 1);
   };
 
   useEffect(() => {
@@ -63,8 +73,9 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
     const onKey = (e) => {
       if (e.key === "Escape") close();
       if (e.key === "Tab") {
-        e.preventDefault(); // het kruisje is de enige knop hier
-        closeRef.current?.focus();
+        e.preventDefault(); // Tab wisselt tussen de twee knoppen hier
+        const onClose = document.activeElement === closeRef.current;
+        (onClose ? rotateRef : closeRef).current?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -78,10 +89,15 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
   // Zodra het bestand geladen is: zoomen en slepen aanzetten
   useEffect(() => {
     if (!open || !loaded) return;
-    return createPanZoom(stageRef.current, imgRef.current, {
+    const panZoom = createPanZoom(stageRef.current, imgRef.current, {
       onZoomChange: setZoomed,
       onTapOutside: close,
     });
+    panZoomRef.current = panZoom;
+    return () => {
+      panZoomRef.current = null;
+      panZoom.destroy();
+    };
   }, [open, loaded]);
 
   // Stond het bestand al in de cache, dan komt er geen onLoad meer
@@ -121,6 +137,27 @@ export default function DtpViewer({ src, alt, label = "Bekijk drukbestand" }) {
               />
             </div>
             <p className={styles.hint}>{hint}</p>
+            <button
+              ref={rotateRef}
+              type="button"
+              className={`${styles.close} ${styles.rotate}`}
+              onClick={rotate}
+              aria-label="Ontwerp omdraaien"
+              title="Omdraaien"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+                style={{ transform: `rotate(${turns * 180}deg)` }}
+              >
+                <g fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5" />
+                  <path d="M20 3.5v5h-5" />
+                </g>
+              </svg>
+            </button>
             <button
               ref={closeRef}
               type="button"

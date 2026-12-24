@@ -15,7 +15,8 @@ if (typeof window !== "undefined") {
  * - komt van boven naar beneden tevoorschijn
  * - computer: begint klein (35%) boven de titel, volgt de muis naar links en
  *   rechts, en groeit bij het scrollen tot de breedte van het dienstenblok
- * - telefoon: staat gewoon op volle breedte boven de titel
+ * - telefoon: blijft bij het scrollen even staan terwijl de titel eronderdoor
+ *   schuift, en groeit ondertussen naar volle breedte (alles via CSS)
  *
  * <ShowreelSpot>   de lege plek boven de titel; op de telefoon staat hier de video
  * <ShowreelGrow>   de groeiende video van de computer, direct onder de hero
@@ -104,9 +105,14 @@ function Player({ src }) {
 
 export function ShowreelSpot() {
   return (
-    <div className={styles.spot} data-showreel-spot>
-      <Player src={SMALL} />
-    </div>
+    <>
+      <div className={styles.spot} data-showreel-spot />
+      <div className={styles.track}>
+        <div className={styles.stick}>
+          <Player src={SMALL} />
+        </div>
+      </div>
+    </>
   );
 }
 

@@ -15,15 +15,58 @@
   pointer-events: none;
 }
 
-/* ---------- Telefoon: gewoon boven de titel ---------- */
+/* ---------- Telefoon: titel schuift onder de video door ---------- */
 .spot {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 9; /* lege plek boven de titel, daar begint de video */
   margin-bottom: 16px;
 }
 
-.spot .mask {
+/* Lege plek onder de titel: daar eindigt de video */
+@media (max-width: 767.98px) {
+  .spot ~ h1 {
+    margin-bottom: calc((100vw - 2 * var(--section-padding-x)) * 9 / 16 + 24px);
+  }
+}
+
+/* Baan van de plek boven de titel tot de plek eronder. De video blijft daarin
+   "plakken" (sticky): dat doet de telefoon zelf, dus het hapert niet. */
+.track {
+  position: absolute;
+  z-index: 1;
+  top: 32px; /* = padding-top van de hero */
+  bottom: calc(var(--section-padding-y) * 0.5); /* = padding-bottom van de hero */
+  left: var(--section-padding-x);
+  right: var(--section-padding-x);
+  pointer-events: none;
+}
+
+.stick {
+  position: sticky;
+  top: 71px;
+  aspect-ratio: 16 / 9;
+}
+
+.stick .mask {
   border-radius: var(--radius);
+}
+
+/* Groeien tijdens het scrollen. Oudere telefoons: meteen volle breedte. */
+@supports (animation-timeline: scroll()) {
+  .stick {
+    animation: showreel-groei linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 280px;
+  }
+}
+
+@keyframes showreel-groei {
+  from {
+    transform: scale(0.75);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .grow {
@@ -38,7 +81,7 @@
     min-height: calc((100vw - 64px) * 0.35 * 9 / 16 + 32px); /* de kleine video past er altijd in */
   }
 
-  .spot .mask {
+  .track {
     display: none;
   }
 
