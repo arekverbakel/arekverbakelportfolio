@@ -14,8 +14,8 @@ export default function About() {
         <SplitReveal as="p">
           Ik ben Arek en ontwerpen is echt mijn passie. Ik word enthousiast
           van het bedenken en maken van nieuwe ideeën, zowel digitaal als op
-          papier. Daarbij experimenteer ik graag met vormen en stijlen. In
-          mijn vrije tijd ben ik vaak aan het sporten.
+          papier. Daarbij experimenteer ik graag met vormen en stijlen, en
+          probeer ik steeds weer iets anders uit.
         </SplitReveal>
       </div>
       <div className={styles.aboutPhoto}>
