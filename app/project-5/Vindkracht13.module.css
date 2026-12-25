@@ -67,6 +67,19 @@
   display: block;
 }
 
+/* Vier doeken bij elkaar. 2:3 is precies de verhouding van de echte wanden
+   (4 en 6 meter), daardoor zijn de foto's per rij vanzelf even hoog. */
+.quad {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--gap);
+}
+
+.quad .imageBlock img {
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Twee foto's naast elkaar, even hoog: breedte verdeeld naar verhouding
    (opbouw 895:1060, beurs 949:477) */
 .duo {

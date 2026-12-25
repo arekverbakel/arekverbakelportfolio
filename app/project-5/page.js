@@ -8,8 +8,15 @@ import styles from "./Vindkracht13.module.css";
 import Img from "@/components/Img";
 
 export const metadata = {
-  title: "Vindkracht13 — Arek Verbakel",
+  title: "WWV Stand — Arek Verbakel",
 };
+
+const DOEKEN = [
+  { src: "/images/wwv-doek-slogan.png", alt: "Doek met slogan en rode windzak" },
+  { src: "/images/wwv-doek-tekstballon.png", alt: "Doek met tekstballon: van strategie tot scoren" },
+  { src: "/images/vindkracht13-bank-na.png", alt: "Doek met het team op de spelersbank" },
+  { src: "/images/vindkracht13-publiek.png", alt: "Doek met juichend publiek en een rode fakkel" },
+];
 
 export default function Vindkracht13Project() {
   return (
@@ -18,7 +25,7 @@ export default function Vindkracht13Project() {
         <ProjectIntro />
         <div className={styles.dark} data-intro="block">
           <h1 className={styles.title} data-intro="title">
-            VINDKRACHT13
+            WWV STAND
           </h1>
 
           {/* Grijs paneel: bevat zowel het metablok als alle afbeeldingen,
@@ -48,16 +55,20 @@ export default function Vindkracht13Project() {
               <p className={styles.metaSummary} data-intro="value">
                   Tijdens mijn stage bij marketingbureau Vindkracht13 werkte
                   ik mee aan het ontwerp van hun stand voor de Webwinkel
-                  Vakdagen. Ruwe AI-beelden bewerkte ik in Photoshop tot
+                  Vakdagen (WWV). Ruwe AI-beelden bewerkte ik in Photoshop tot
                   geloofwaardige foto&rsquo;s op doeken tot zes meter breed,
                   helemaal in de stijl van het bedrijf.
                 </p>
               </div>
             </div>
 
-            {/* De twee wanden van de stand, plat naast elkaar */}
-            <div className={styles.imageBlock}>
-              <Img src="/images/vindkracht13-ontwerp.png" alt="Vindkracht13 — het complete ontwerp van de beursstand: spelersbank, juichend publiek en slogans" />
+            {/* De vier doeken van de stand: links de zijwand, rechts de achterwand */}
+            <div className={styles.quad}>
+              {DOEKEN.map((doek) => (
+                <div key={doek.src} className={styles.imageBlock}>
+                  <Img src={doek.src} alt={doek.alt} sizes="(max-width: 640px) 60vw, (min-width: 1280px) 700px, 60vw" />
+                </div>
+              ))}
             </div>
 
             <div className={styles.textRow}>
@@ -101,14 +112,14 @@ export default function Vindkracht13Project() {
             <div className={styles.duo}>
               <div className={`${styles.imageBlock} ${styles.duoTall}`}>
                 <Img
-                  src="/images/vindkracht13-stand-opbouw.png"
+                  src="/images/vindkracht13-stand-opbouw-v2.png"
                   alt="De stand van Vindkracht13 tijdens het opbouwen"
                   sizes="(max-width: 640px) 100vw, 30vw"
                 />
               </div>
               <div className={`${styles.imageBlock} ${styles.duoWide}`}>
                 <Img
-                  src="/images/vindkracht13-stand-beurs.png"
+                  src="/images/vindkracht13-stand-beurs-v2.png"
                   alt="De stand van Vindkracht13 met bezoekers op de Webwinkel Vakdagen"
                   sizes="(max-width: 640px) 100vw, 70vw"
                 />
