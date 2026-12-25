@@ -13,7 +13,7 @@ import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 const TRANSITION = "tear";
 const SPEED = 1; // hoger = sneller
 // Pagina's ZONDER overgang: het beeld klapt er in één keer in, als een echte crash
-export const HARD_CUT = ["/binnenkort"];
+export const HARD_CUT = ["/FOUT_404"];
 
 const twoFrames = () =>
   new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

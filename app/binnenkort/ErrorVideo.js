@@ -11,7 +11,6 @@ import styles from "./Binnenkort.module.css";
  * alleen de versie die past wordt geladen.
  * Bestanden: lib/crashVideo.js.
  */
-
 export default function ErrorVideo() {
   const [kind, setKind] = useState(null);
 

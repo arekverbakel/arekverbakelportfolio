@@ -29,25 +29,25 @@ const SERVICES = [
     title: "Branding & huisstijl",
     text: "Een logo en huisstijl die laten zien waar een merk voor staat, en die overal hetzelfde verhaal vertellen.",
     tags: ["LOGO", "HUISSTIJL", "BRAND IDENTITY", "SOCIAL CONTENT"],
-    image: "/images/crash-scherm.png",
+    image: "/images/crash-scherm-rustig-v2.png",
   },
   {
     title: "Verpakking & print",
     text: "Van verpakking tot poster: ontwerpen die in het schap en op straat opvallen, drukklaar aangeleverd.",
     tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS"],
-    image: "/images/crash-scherm.png",
+    image: "/images/crash-scherm-rustig-v2.png",
   },
   {
     title: "Illustratie & animatie",
     text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
     tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
-    image: "/images/crash-scherm.png",
+    image: "/images/crash-scherm-rustig-v2.png",
   },
   {
     title: "Webdesign",
     text: "Websites die goed werken en fijn aanvoelen, van ontwerp in Figma tot een site die echt online staat.",
     tags: ["WEBDESIGN", "UI", "UX", "ANIMATIE"],
-    image: "/images/crash-scherm.png",
+    image: "/images/crash-scherm-rustig-v2.png",
   },
 ];
 
