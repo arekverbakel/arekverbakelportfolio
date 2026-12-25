@@ -1,6 +1,6 @@
 .section {
   --card: 500px; /* breedte van een kaart */
-  --time: 67s; /* één rondje: hoger = langzamer */
+  --time: 84s; /* één rondje: hoger = langzamer */
   overflow: hidden;
   padding-bottom: var(--section-padding-y);
 }
@@ -58,7 +58,7 @@
 /* Tot 1280px vult één set kaarten het scherm al */
 @media (max-width: 1280px) {
   .section {
-    --time: 37s;
+    --time: 46s;
   }
 
   .extra {
@@ -69,7 +69,7 @@
 @media (max-width: 640px) {
   .section {
     --card: 81vw;
-    --time: 35s;
+    --time: 44s;
   }
 
   /* iets kleiner, zodat titel en jaartal op één regel passen */
