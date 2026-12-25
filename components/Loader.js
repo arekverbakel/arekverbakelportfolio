@@ -13,9 +13,9 @@ import styles from "./Loader.module.css";
  * gewoon het afscheurblaadje.
  */
 
-// ▼ Instellingen (ms, geteld vanaf het openen van de pagina)
-const MIN = 1400; // zo lang zie je hem minimaal
-const MAX = 5000; // duurt laden langer, dan toch laten zien
+// ▼ Instellingen (ms)
+const MIN = 2400; // zo lang zie je hem minimaal: precies één keer leeglopen + omdraaien (zelfde tijd als in Loader.module.css)
+const MAX = 6000; // duurt laden langer, dan toch laten zien
 const FADE = 500; // zelfde als in globals.css
 
 /* ---------- De zandloper, getekend in blokjes van 15 bij 15 ---------- */
@@ -85,7 +85,9 @@ export default function Loader() {
     });
     const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    const ready = Promise.all([loaded, document.fonts?.ready, until(MIN)]);
+    // tel vanaf het moment dat het zandlopertje echt begon te lopen
+    const running = document.querySelector("[data-laden] svg")?.getAnimations()[0]?.currentTime ?? 0;
+    const ready = Promise.all([loaded, document.fonts?.ready, until(performance.now() + MIN - running)]);
     // MAX is een vangnet, maar altijd minstens 1 seconde na het opstarten van de site
     const limit = until(Math.max(MAX, performance.now() + 1000));
     Promise.race([ready, limit])

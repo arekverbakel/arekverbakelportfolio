@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { whenPageVisible } from "@/lib/pageReveal";
+import { chipAnimate, settle } from "@/lib/chipAnimation";
 import styles from "./Showreel.module.css";
 
 if (typeof window !== "undefined") {
@@ -12,7 +13,7 @@ if (typeof window !== "undefined") {
 
 /**
  * Showreel op home, beweegt precies zoals de video op itsjay.us:
- * - computer: komt van boven naar beneden tevoorschijn, begint klein (40%) net op de bovenrand van de titel, volgt de muis naar links en
+ * - computer: komt binnen zoals de blokken op de projectpagina's (ProjectIntro.js), begint klein (40%) net op de bovenrand van de titel, volgt de muis naar links en
  *   rechts, en groeit bij het scrollen tot de breedte van het dienstenblok
  * - telefoon: geen animatie, staat vast tussen "EEN HELE GOEDE" en de titel
  *
@@ -28,7 +29,8 @@ const START_SIZE = 0.4; // breedte bovenaan de pagina, als deel van het scherm
 const ON_TITLE = 0.16; // onderkant video, gemeten vanaf de bovenkant van de titel (deel van de lettergrootte)
 const EDGE = 32; // px ruimte tot de rand van het scherm als hij de muis volgt
 const FOLLOW = 0.15; // hoe snel hij de muis volgt (1 = meteen)
-const REVEAL = { duration: 1200, delay: 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
+// Binnenkomst, gelijk aan de blokken in ProjectIntro.js (tijden in seconden)
+const REVEAL = { rise: 24, scale: 0.95, duration: 1, ease: "expo.out", delay: 0.15, afterLoader: 0.45 };
 const PLAY_DELAY = 500; // ms wachten met afspelen zodra hij in beeld is
 const DESKTOP = "(min-width: 768px)"; // zelfde grens als in Showreel.module.css
 
@@ -47,17 +49,26 @@ function Player({ src, still = false }) {
     const mask = maskRef.current;
     let reveal;
     const cancel = whenPageVisible(() => {
-      reveal = mask.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], {
-        ...REVEAL,
-        fill: "backwards",
-      });
+      // De video staat verkleind op de pagina: reken de 24px om, zodat je er ook echt 24 ziet
+      const rise = (REVEAL.rise * mask.offsetWidth) / mask.getBoundingClientRect().width;
+      // Na het zandlopertje komt de pagina eerst zelf op, anders mis je de beweging
+      const delay = document.querySelector("[data-laden]") ? REVEAL.afterLoader : REVEAL.delay;
+      reveal = chipAnimate(
+        mask,
+        (p) => ({
+          opacity: p,
+          transform: `translate3d(0, ${rise * (1 - p)}px, 0) scale(${REVEAL.scale + (1 - REVEAL.scale) * p})`,
+        }),
+        { duration: REVEAL.duration, ease: REVEAL.ease, delay }
+      );
       // eindstand, zodat de video ook op het afscheurblaadje staat (pageTransitions.js)
-      mask.style.clipPath = "none";
+      mask.style.opacity = "1";
+      settle(reveal, mask, { opacity: "1", transform: "" });
     });
     return () => {
       cancel();
       reveal?.cancel();
-      mask.style.clipPath = "";
+      mask.style.opacity = "";
     };
   }, [still]);
 

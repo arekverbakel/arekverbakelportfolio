@@ -4,7 +4,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: calc(var(--radius) + 7.5px); /* zelfde als de grote blokken */
-  clip-path: inset(0 0 100% 0); /* verstopt tot hij tevoorschijn komt */
+  opacity: 0; /* verstopt tot hij binnenkomt */
 }
 
 .video {
@@ -28,7 +28,7 @@
 
 .phone .mask {
   border-radius: var(--radius);
-  clip-path: none; /* geen animatie, dus meteen zichtbaar */
+  opacity: 1; /* geen animatie, dus meteen zichtbaar */
 }
 
 .grow {

@@ -19,7 +19,7 @@
   display: block;
   width: calc(15 * 16 * var(--pixel));
   height: 100%;
-  animation: zandloper 1.6s steps(16) infinite;
+  animation: zandloper 2.4s steps(16) infinite;
 }
 
 @keyframes zandloper {
