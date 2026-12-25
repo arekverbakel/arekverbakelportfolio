@@ -1,54 +1,13 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContactButton } from "./ContactMenu";
 import styles from "./Header.module.css";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-// Header bevat in het echte ontwerp GEEN logo/navigatie — die staat in de
+// Header bevat in het echte ontwerp GEEN logo/navigatie: die staat in de
 // footer (de glas-blokken). Hier alleen: locatie, beschikbaarheid, CTA.
 //
-// Directional scroll: schuift omhoog weg bij scrollen naar beneden, komt
-// meteen terug bij scrollen naar boven. Logica volgens de officiële GSAP
-// "directionally-aware-header" demo.
+// Staat altijd vast bovenaan (Areks keuze): schuift niet weg bij het scrollen.
 export default function Header() {
-  const headerRef = useRef(null);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-
-    const showAnim = gsap
-      .from(el, {
-        yPercent: -100,
-        paused: true,
-        duration: 0.6,
-        ease: "power2.out",
-      })
-      .progress(1);
-
-    const trigger = ScrollTrigger.create({
-      start: "top top",
-      end: 99999,
-      onUpdate: (self) => {
-        if (self.direction === -1) {
-          showAnim.play();
-        } else {
-          showAnim.reverse();
-        }
-      },
-    });
-
-    return () => trigger.kill();
-  }, []);
-
   return (
-    <header ref={headerRef} className={styles.header}>
+    <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.textBlock}>
           <p className={styles.label}>Gevestigd in NL</p>

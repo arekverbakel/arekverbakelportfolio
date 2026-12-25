@@ -1,28 +1,53 @@
-/* Pixel-zandlopertje (Loader.js): 15 x 15 blokjes, 16 beeldjes naast elkaar */
+/* Pixel-zandlopertje (Loader.js): 64 beeldjes van 31 x 31 blokjes, op een vel van
+   8 bij 8. Het vel schuift per beeldje opzij en na elke 8 beeldjes een rij omhoog.
+   Zo loopt hij soepel (20 beeldjes per seconde) maar blijft hij echt pixelig. */
 .loader {
-  --pixel: 3px; /* grootte van één blokje */
+  --pixel: 2px; /* grootte van één blokje */
+  --time: 3.2s; /* één keer leeglopen + omdraaien (zelfde tijd als MIN in Loader.js) */
   position: fixed;
   inset: 0;
   z-index: 60;
   display: grid;
   place-items: center;
-  color: var(--color-darkest);
+}
+
+/* Windows op 125%: 2,4px = precies 3 schermpuntjes, dan zijn alle blokjes even groot */
+@media (resolution: 1.25dppx) {
+  .loader {
+    --pixel: 2.4px;
+  }
 }
 
 .window {
-  width: calc(15 * var(--pixel));
-  height: calc(15 * var(--pixel));
+  width: calc(31 * var(--pixel));
+  height: calc(31 * var(--pixel));
   overflow: hidden;
 }
 
-.strip {
-  display: block;
-  width: calc(15 * 16 * var(--pixel));
-  height: 100%;
-  animation: zandloper 2.4s steps(16) infinite;
+.rows,
+.sheet {
+  width: calc(8 * 31 * var(--pixel));
+  height: calc(8 * 31 * var(--pixel));
 }
 
-@keyframes zandloper {
+.rows {
+  animation: rijen var(--time) steps(8) infinite;
+}
+
+/* plaatje zit in de code zelf, dus het staat er meteen */
+.sheet {
+  background: url("data:image/png;base64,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") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: beeldjes calc(var(--time) / 8) steps(8) infinite;
+}
+
+@keyframes rijen {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes beeldjes {
   to {
     transform: translateX(-100%);
   }

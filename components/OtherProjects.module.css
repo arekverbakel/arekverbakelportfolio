@@ -13,6 +13,19 @@
   margin-bottom: calc(var(--gap) * 2);
 }
 
+/* zelf slepen; op en neer vegen blijft gewoon scrollen */
+.belt {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dragging,
+.dragging * {
+  cursor: grabbing !important;
+}
+
 .track {
   display: flex;
   width: max-content;

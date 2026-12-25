@@ -169,7 +169,7 @@ export function ShowreelGrow() {
       const trigger = ScrollTrigger.create({
         trigger: section,
         start: "top bottom",
-        end: "top 10%",
+        end: "top 110px", // net onder de vaste header
         onRefresh: measure,
       });
 
