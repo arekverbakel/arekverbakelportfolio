@@ -191,3 +191,12 @@ body:has([data-doodlopend]) > header,
 main:has([data-doodlopend]) {
   padding-top: 0;
 }
+
+/* ...en muurvast: niet vegen, niet meeveren, niet inzoomen (zie ErrorVideo.js) */
+html:has([data-doodlopend]),
+html:has([data-doodlopend]) body,
+#smooth-wrapper:has([data-doodlopend]),
+[data-doodlopend] {
+  overscroll-behavior: none;
+  touch-action: none;
+}

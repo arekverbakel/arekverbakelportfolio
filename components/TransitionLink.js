@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { usePageTransition } from "./PageTransition";
+import { HARD_CUT, usePageTransition } from "./PageTransition";
+import { preloadCrashPage } from "@/lib/crashVideo";
 
 export default function TransitionLink({ href, className, tabIndex, children }) {
   const navigate = usePageTransition();
@@ -12,6 +13,7 @@ export default function TransitionLink({ href, className, tabIndex, children }) 
   const prefetch = () => {
     try {
       router.prefetch(href);
+      if (HARD_CUT.includes(href)) preloadCrashPage();
     } catch {}
   };
 

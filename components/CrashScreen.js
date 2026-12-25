@@ -3,16 +3,19 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Computercrash over het blauwe crash-scherm (projectkaart "Meer binnenkort").
- * Alles wordt getekend met de echte pixels van het plaatje: 320 x 180 blokjes,
- * zeven kleuren. Ook de grote 404 is uit het plaatje zelf gehaald.
+ * Computercrash op de laatste projectkaart ("Meer binnenkort").
+ * Begint rustig: het plaatje van de kaart (AREK.EXE met zachte foutcodes) met alleen
+ * een oud-beeldscherm-filter eroverheen. De achtergrond blijft exact #0000FF.
+ * Daarna klapt Areks blauwe crash-scherm eroverheen (CRASH_IMAGE), getekend met de
+ * echte pixels van dat plaatje: 320 blokjes breed. Ook de grote 404 komt daaruit.
  *
  * Verloop: rustig → storing loopt op → crash → 404 → zwart, start opnieuw op.
  * Tijden aanpassen? Hieronder, in beeldjes (15 beeldjes = 1 seconde).
  * Draait alleen als de kaart in beeld is.
  */
+const CRASH_IMAGE = "/images/crash-scherm.png";
 const FPS = 15;
-const CALM = 36;
+const CALM = 60;
 const BUILD = 14;
 const CRASH = 14;
 const FOUT = 24;
@@ -21,8 +24,7 @@ const TOTAL = CALM + BUILD + CRASH + FOUT + REBOOT;
 
 const W = 320;
 const H = 199; // verhouding van de kaart
-const IMG_H = 180;
-const TOP = 9; // plaatje staat in het midden
+const TOP = 9; // crash-scherm is 180 hoog en staat in het midden
 const SHARP = 3; // elk blokje = 3 echte pixels, blijft scherp op een telefoon
 
 const COLORS = [
@@ -33,8 +35,10 @@ const COLORS = [
   [255, 0, 255],
   [255, 255, 0],
   [255, 255, 255],
+  [255, 32, 32], // rood in het rustige beeld
+  [0, 0, 185], // zachte foutcodes
 ];
-const [BLACK, NAVY, BLUE, CYAN, MAGENTA, , WHITE] = [0, 1, 2, 3, 4, 5, 6];
+const [BLACK, NAVY, BLUE, CYAN, MAGENTA, , WHITE, RED] = [0, 1, 2, 3, 4, 5, 6, 7];
 
 const rnd = (n) => Math.floor(Math.random() * n);
 const between = (a, b) => a + rnd(b - a + 1);
@@ -52,8 +56,10 @@ function loadPixels(src) {
       ctx.drawImage(img, 0, 0);
       const d = ctx.getImageData(0, 0, c.width, c.height).data;
       const step = c.width / W;
+      const rows = Math.min(H, Math.round(c.height / step));
+      const top = Math.floor((H - rows) / 2);
       const out = new Uint8Array(W * H).fill(BLUE);
-      for (let y = 0; y < IMG_H; y++) {
+      for (let y = 0; y < rows; y++) {
         for (let x = 0; x < W; x++) {
           const i = (Math.floor((y + 0.5) * step) * c.width + Math.floor((x + 0.5) * step)) * 4;
           let best = 0;
@@ -62,7 +68,7 @@ function loadPixels(src) {
             const e = Math.abs(k[0] - d[i]) + Math.abs(k[1] - d[i + 1]) + Math.abs(k[2] - d[i + 2]);
             if (e < dist) [dist, best] = [e, n];
           });
-          out[(y + TOP) * W + x] = best;
+          out[(y + top) * W + x] = best;
         }
       }
       resolve(out);
@@ -73,7 +79,7 @@ function loadPixels(src) {
   return cache[src];
 }
 
-function createCrash(base) {
+function createCrash(calm, base) {
   const out = new Uint8Array(W * H);
   const copy = new Uint8Array(W * H);
   let slices = [];
@@ -136,21 +142,55 @@ function createCrash(base) {
   const big404 = (dx, dy, color) =>
     zoomed(271, 15, 25, 9, dx, dy, 11, color, (x, y) => (x < 296 && isLetter(x, y)) || (x > 271 && isLetter(x - 1, y)));
 
+  // Plekken in crash-scherm-rustig-v2.png
+  const CURSOR = { x: 214, y: 118, w: 12, h: 20 };
+  const CODE_ROWS = [0, 1, 2, 3, 11, 12, 13]; // regels van 14 hoog, letters van 8 breed
+  const live = calm.slice();
+
+  // Eén teken in de foutcodes wordt een ander teken uit de foutcodes
+  const changeCode = () => {
+    const cell = () => (2 + CODE_ROWS[rnd(CODE_ROWS.length)] * 14) * W + rnd(40) * 8;
+    const from = cell();
+    const to = cell();
+    for (let y = 0; y < 12; y++) live.set(calm.subarray(from + y * W, from + y * W + 8), to + y * W);
+  };
+
+  // Rood randje naast de witte letters, zoals een slecht afgestelde beeldbuis
+  const ghost = (size) => {
+    copy.set(out);
+    for (let i = size; i < out.length; i++) {
+      if (copy[i] === BLUE && copy[i - size] === WHITE) out[i] = RED;
+    }
+  };
+
+  // Trage beeldstreep die naar beneden rolt, zoals op een oude beeldbuis
+  const roll = (t) => {
+    const y0 = t * 4 - 10;
+    for (let y = Math.max(0, y0); y < Math.min(H, y0 + 7); y++) {
+      out.copyWithin(y * W + 2, y * W, y * W + W - 2);
+    }
+  };
+
   return (tick) => {
     let t = tick % TOTAL;
-    out.set(base);
 
-    // 1. Rustig: cursor knippert, blokjes onderin leven, af en toe een tikje
+    // 1. Rustig: cursor knippert, codes veranderen zachtjes, af en toe een rood randje
     if (t < CALM) {
-      if (t % 14 < 7) rect(282, 149 + TOP, 8, 11, BLUE);
-      noise(1, 166 + TOP, 6);
-      if (t % 12 > 9) tear(2, 5, 7, 2);
+      if (t === 0) live.set(calm);
+      if (t % 3 === 0) changeCode();
+      out.set(live);
+      if (t % 14 > 6) rect(CURSOR.x, CURSOR.y, CURSOR.w, CURSOR.h, BLUE);
+      roll(t);
+      if (t % 30 > 26) ghost(2);
+      if (t > CALM - 4) tear(2, 5, 7, 2); // eerste tikje
       return out;
     }
     t -= CALM;
 
     // 2. Storing loopt op, van onder naar boven
     if (t < BUILD) {
+      out.set(live);
+      ghost(2);
       const p = (t + 1) / BUILD;
       noise(Math.ceil(p * 16), Math.floor(H * (0.85 - p * 0.75)), 10);
       tear(Math.ceil(2 + p * 9), Math.ceil(6 + p * 34), 16, 3);
@@ -158,8 +198,9 @@ function createCrash(base) {
     }
     t -= BUILD;
 
-    // 3. Crash: het beeld valt uit elkaar en blijft hangen
+    // 3. Crash: het blauwe scherm klapt eroverheen, valt uit elkaar en blijft hangen
     if (t < CRASH) {
+      out.set(base);
       if (t % 5 === 0) {
         // niet vaker dan 3x per seconde en weinig wit: anders wordt het stroboscoop
         slices = Array.from({ length: 5 }, () => [between(-60, 200), between(-20, 120), between(1, 3), [NAVY, CYAN, NAVY, BLACK][rnd(4)]]);
@@ -207,6 +248,7 @@ function createCrash(base) {
     t -= FOUT;
 
     // 5. Beeld valt weg en start in blokken weer op
+    out.set(calm);
     if (t === 0) order = Array.from({ length: 20 * 13 }, (_, i) => Math.floor(i / 20) / 13 + Math.random() * 0.35);
     const p = ((t - 2) / (REBOOT - 3)) * 1.35;
     for (let b = 0; b < order.length; b++) {
@@ -262,10 +304,10 @@ export default function CrashScreen({ src, className }) {
     io.observe(canvas);
 
     // lukt laden niet, dan blijft gewoon het stilstaande plaatje staan
-    loadPixels(src)
-      .then((base) => {
+    Promise.all([loadPixels(src), loadPixels(CRASH_IMAGE)])
+      .then(([calm, base]) => {
         if (gone) return;
-        draw = createCrash(base);
+        draw = createCrash(calm, base);
         update();
       })
       .catch(() => {});

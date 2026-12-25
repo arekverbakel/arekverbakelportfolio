@@ -2,39 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { whenPageVisible } from "@/lib/pageReveal";
+import { FILES, PORTRAIT, currentKind, posterUrl } from "@/lib/crashVideo";
 import styles from "./Binnenkort.module.css";
 
 /**
  * 404-video, schermvullend: eerst één keer de intro (AREK → 404), daarna
  * naadloos de loop. Staand scherm = telefoonversie, liggend = computerversie;
  * alleen de versie die past wordt geladen.
- *
- * Nieuwe video? Geef hem een nieuwe bestandsnaam, anders blijft de oude in de cache.
+ * Bestanden: lib/crashVideo.js.
  */
-const FILES = {
-  computer: {
-    intro: "/videos/404-computer-intro-v2.mp4",
-    loop: "/videos/404-computer-loop-v2.mp4",
-    first: "/images/404-computer-begin-v2.png",
-  },
-  telefoon: {
-    intro: "/videos/404-telefoon-intro.mp4",
-    loop: "/videos/404-telefoon-loop.mp4",
-    first: "/images/404-telefoon-begin.png",
-  },
-};
-const PORTRAIT = "(orientation: portrait)";
 
 export default function ErrorVideo() {
   const [kind, setKind] = useState(null);
 
   useEffect(() => {
     const mq = window.matchMedia(PORTRAIT);
-    const pick = () => setKind(mq.matches ? "telefoon" : "computer");
+    const pick = () => setKind(currentKind());
     pick();
     mq.addEventListener("change", pick);
     return () => mq.removeEventListener("change", pick);
   }, []);
+
+  useEffect(lockPage, []);
 
   return (
     <section className={styles.screen} data-doodlopend>
@@ -42,6 +31,41 @@ export default function ErrorVideo() {
       {kind && <Player key={kind} kind={kind} />}
     </section>
   );
+}
+
+/**
+ * De pagina staat muurvast. Hij is op de telefoon bewust iets hoger dan het
+ * scherm (zwart tot achter de adresbalk), daardoor kon je hem verschuiven.
+ * Vegen, scrollen, knijpen en de pijltjestoetsen doen hier dus niks.
+ * Geen `overflow: hidden`: Safari tekent dan niet meer achter de adresbalk.
+ */
+const SCROLL_KEYS = [" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"];
+function lockPage() {
+  const stop = (e) => {
+    if (e.cancelable) e.preventDefault();
+  };
+  const keys = (e) => {
+    // alt/ctrl/cmd + toets laten werken (bijv. terug in de browser)
+    if (SCROLL_KEYS.includes(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) e.preventDefault();
+  };
+  // toch verschoven (bijv. na verversen)? Meteen terug naar boven
+  const back = () => {
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+  };
+  const hard = { passive: false };
+  window.addEventListener("touchmove", stop, hard);
+  window.addEventListener("wheel", stop, hard);
+  window.addEventListener("gesturestart", stop, hard); // knijpen op de iPhone
+  window.addEventListener("keydown", keys);
+  window.addEventListener("scroll", back);
+  back();
+  return () => {
+    window.removeEventListener("touchmove", stop, hard);
+    window.removeEventListener("wheel", stop, hard);
+    window.removeEventListener("gesturestart", stop, hard);
+    window.removeEventListener("keydown", keys);
+    window.removeEventListener("scroll", back);
+  };
 }
 
 function Player({ kind }) {
@@ -107,7 +131,7 @@ function Player({ kind }) {
         ref={introRef}
         className={`${styles.video} ${looping ? styles.done : ""}`}
         src={FILES[kind].intro}
-        poster={`/_next/image?url=${encodeURIComponent(FILES[kind].first)}&w=1920&q=80`}
+        poster={posterUrl(kind)}
         {...shared}
       />
     </>

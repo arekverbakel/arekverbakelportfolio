@@ -12,6 +12,8 @@ import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 //   "slide" = nieuwe pagina schuift van onder naar boven (backup, zoals itsjay.us)
 const TRANSITION = "tear";
 const SPEED = 1; // hoger = sneller
+// Pagina's ZONDER overgang: het beeld klapt er in één keer in, als een echte crash
+export const HARD_CUT = ["/binnenkort"];
 
 const twoFrames = () =>
   new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -47,6 +49,11 @@ export default function PageTransition({ children }) {
       // je bent al op deze pagina (bijv. Home in de footer): rustig naar boven
       if (!url.hash && smoother) gsap.to(smoother, { scrollTop: 0, duration: 1.2, ease: "power3.inOut" });
       else router.push(href);
+      return;
+    }
+
+    if (HARD_CUT.includes(url.pathname)) {
+      router.push(href);
       return;
     }
 
