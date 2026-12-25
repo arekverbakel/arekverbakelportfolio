@@ -41,7 +41,7 @@
     display: block;
     flex: 1;
     margin-bottom: 16px;
-    min-height: calc((100vw - 64px) * 0.35 * 9 / 16 + 32px); /* de kleine video past er altijd in */
+    min-height: calc((100vw - 64px) * 0.4 * 9 / 16 - 36px); /* de kleine video past er altijd boven (0.4 = START_SIZE) */
   }
 
   .phone {

@@ -15,7 +15,7 @@
     padding-top: 0;
     /* ruimte onder de titel, zoals itsjay.us: daardoor schuift de showreel er
        helemaal overheen en is de titel weg als de video groot is */
-    padding-bottom: 20svh;
+    padding-bottom: 23svh;
   }
 }
 
@@ -32,9 +32,9 @@
   text-transform: uppercase;
   font-weight: 700;
   line-height: 0.9;
-  /* Startwaarde; HeroTitle.js rekent de exacte grootte uit zodat
+  /* Startwaarde (al bijna exact, dus geen sprong); HeroTitle.js rekent de exacte grootte uit zodat
      de M bij "EEN" begint en de R bij "GOEDE" eindigt. */
-  font-size: clamp(54px, calc(21.68px + 8.619vw), 132px);
+  font-size: calc((min(100vw, var(--max-width)) - 2 * var(--section-padding-x)) * 0.11215);
   letter-spacing: -0.05em;
   text-align: left;
   white-space: nowrap;
@@ -46,7 +46,7 @@
 
 @media (max-width: 640px) {
   .heroTitle {
-    font-size: 19vw;
+    font-size: calc((100vw - 2 * var(--section-padding-x)) * 0.16674);
   }
   .heroTitle span {
     display: block;

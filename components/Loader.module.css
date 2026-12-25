@@ -1,0 +1,29 @@
+/* Pixel-zandlopertje (Loader.js): 15 x 15 blokjes, 16 beeldjes naast elkaar */
+.loader {
+  --pixel: 3px; /* grootte van één blokje */
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  color: var(--color-darkest);
+}
+
+.window {
+  width: calc(15 * var(--pixel));
+  height: calc(15 * var(--pixel));
+  overflow: hidden;
+}
+
+.strip {
+  display: block;
+  width: calc(15 * 16 * var(--pixel));
+  height: 100%;
+  animation: zandloper 1.6s steps(16) infinite;
+}
+
+@keyframes zandloper {
+  to {
+    transform: translateX(-100%);
+  }
+}

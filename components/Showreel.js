@@ -12,7 +12,7 @@ if (typeof window !== "undefined") {
 
 /**
  * Showreel op home, beweegt precies zoals de video op itsjay.us:
- * - computer: komt van boven naar beneden tevoorschijn, begint klein (35%) boven de titel, volgt de muis naar links en
+ * - computer: komt van boven naar beneden tevoorschijn, begint klein (40%) net op de bovenrand van de titel, volgt de muis naar links en
  *   rechts, en groeit bij het scrollen tot de breedte van het dienstenblok
  * - telefoon: geen animatie, staat vast tussen "EEN HELE GOEDE" en de titel
  *
@@ -23,8 +23,9 @@ if (typeof window !== "undefined") {
  * Nieuwe video? Geef hem een nieuwe bestandsnaam, anders blijft de oude in de cache.
  */
 
-// ▼ Instellingen (gelijk aan itsjay.us)
-const START_SIZE = 0.35; // breedte bovenaan de pagina, als deel van het scherm
+// ▼ Instellingen (gelijk aan itsjay.us, behalve de eerste twee)
+const START_SIZE = 0.4; // breedte bovenaan de pagina, als deel van het scherm
+const ON_TITLE = 0.16; // onderkant video, gemeten vanaf de bovenkant van de titel (deel van de lettergrootte)
 const EDGE = 32; // px ruimte tot de rand van het scherm als hij de muis volgt
 const FOLLOW = 0.15; // hoe snel hij de muis volgt (1 = meteen)
 const REVEAL = { duration: 1200, delay: 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
@@ -67,12 +68,20 @@ function Player({ src, still = false }) {
     video.muted = true; // React zet dit niet altijd in de pagina, en zonder dit mag het niet vanzelf
     let timer;
     let visible = false;
-    const play = () => visible && video.play().catch(() => {});
+    let shown = false; // pas afspelen als de pagina echt te zien is
+    const play = () => visible && shown && video.play().catch(() => {});
+    const cancel = whenPageVisible(() => {
+      shown = true;
+      clearTimeout(timer);
+      timer = setTimeout(play, PLAY_DELAY);
+    });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       clearTimeout(timer);
-      if (visible) timer = setTimeout(play, PLAY_DELAY);
-      else video.pause();
+      if (visible) {
+        video.preload = "auto"; // alvast laden achter het zandlopertje
+        timer = setTimeout(play, PLAY_DELAY);
+      } else video.pause();
     });
     io.observe(video);
     // iPhone in energiebesparing weigert automatisch afspelen: dan start hij
@@ -80,6 +89,7 @@ function Player({ src, still = false }) {
     const onTouch = () => video.paused && play();
     window.addEventListener("touchend", onTouch, { passive: true });
     return () => {
+      cancel();
       io.disconnect();
       clearTimeout(timer);
       window.removeEventListener("touchend", onTouch);
@@ -105,7 +115,7 @@ function Player({ src, still = false }) {
 }
 
 export function ShowreelSpot() {
-  return <div className={styles.spot} data-showreel-spot />;
+  return <div className={styles.spot} />;
 }
 
 export function ShowreelPhone() {
@@ -123,11 +133,11 @@ export function ShowreelGrow() {
   useEffect(() => {
     const section = sectionRef.current;
     const box = boxRef.current;
-    const spot = document.querySelector("[data-showreel-spot]");
+    const title = document.querySelector("h1");
     const mm = gsap.matchMedia();
 
     mm.add(DESKTOP, () => {
-      let startY = 0; // van zijn eindplek naar het midden van de lege plek
+      let startY = 0; // van zijn eindplek naar zijn plek op de titel
       let startScale = 1;
       let room = 0; // hoeveel hij opzij kan als hij klein is
       let mouse = 0; // -1 (links) t/m 1 (rechts)
@@ -135,12 +145,14 @@ export function ShowreelGrow() {
       let last = "";
 
       const measure = () => {
-        const s = spot.getBoundingClientRect();
+        const t = title.getBoundingClientRect();
+        const line = t.top + parseFloat(getComputedStyle(title).fontSize) * ON_TITLE;
         const b = section.getBoundingClientRect();
         const free = b.width - 2 * EDGE;
         startScale = (free * START_SIZE) / box.offsetWidth;
         room = (free * (1 - START_SIZE)) / 2;
-        startY = s.top + s.height / 2 - (b.top + box.offsetTop + box.offsetHeight / 2);
+        const half = (box.offsetHeight * startScale) / 2;
+        startY = line - half - (b.top + box.offsetTop + box.offsetHeight / 2);
       };
 
       const trigger = ScrollTrigger.create({
@@ -166,10 +178,14 @@ export function ShowreelGrow() {
 
       measure();
       draw();
+      // de titel krijgt pas na het laden zijn echte grootte (HeroTitle.js)
+      const ro = new ResizeObserver(measure);
+      ro.observe(title);
       window.addEventListener("pointermove", onMove, { passive: true });
       gsap.ticker.add(draw);
       return () => {
         gsap.ticker.remove(draw);
+        ro.disconnect();
         window.removeEventListener("pointermove", onMove);
         trigger.kill();
         box.style.transform = "";

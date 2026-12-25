@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ContactMenu from "@/components/ContactMenu";
+import Loader from "@/components/Loader";
 import PageTransition from "@/components/PageTransition";
 
 // Inter, in de 3 gewichten die je gebruikt: Regular / Semi Bold / Bold
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         {ADOBE_FONTS_ID ? (
           <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_ID}.css`} />
         ) : null}
+        <Loader />
         <PageTransition>
           <Header />
           <SmoothScroll>

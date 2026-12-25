@@ -200,3 +200,40 @@ html:has([data-doodlopend]) body,
   overscroll-behavior: none;
   touch-action: none;
 }
+
+/* LADEN — alleen bij het openen van de homepagina (components/Loader.js): de pagina
+   is onzichtbaar tot alles op zijn plek staat, daarna komt hij rustig op. */
+body:has([data-laden="bezig"]) > header,
+body:has([data-laden="bezig"]) #smooth-wrapper {
+  opacity: 0;
+  pointer-events: none;
+  animation: laden-vangnet 0s 9s forwards; /* start de site niet op, dan toch tonen */
+}
+
+body:has([data-laden="klaar"]) > header,
+body:has([data-laden="klaar"]) #smooth-wrapper {
+  transition: opacity 0.5s ease;
+}
+
+[data-laden="bezig"] {
+  animation: laden-weg 0s 9s forwards;
+}
+
+[data-laden="klaar"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes laden-vangnet {
+  to {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@keyframes laden-weg {
+  to {
+    visibility: hidden;
+  }
+}
