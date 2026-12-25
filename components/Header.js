@@ -1,7 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import useHeaderTone from "@/lib/headerTone";
 import { ContactButton } from "./ContactMenu";
 import styles from "./Header.module.css";
 
@@ -9,14 +5,10 @@ import styles from "./Header.module.css";
 // footer (de glas-blokken). Hier alleen: locatie, beschikbaarheid, CTA.
 //
 // Staat altijd vast bovenaan (Areks keuze): schuift niet weg bij het scrollen.
-// Geen achtergrond: tekst en knop wisselen van kleur (zie lib/headerTone.js).
 export default function Header() {
-  const inner = useRef(null);
-  useHeaderTone(inner);
-
   return (
     <header className={styles.header}>
-      <div ref={inner} className={`container ${styles.inner}`}>
+      <div className={`container ${styles.inner}`}>
         <div className={styles.textBlock}>
           <p className={styles.label}>Gevestigd in NL</p>
           <p className={styles.value}>Werkt wereldwijd</p>

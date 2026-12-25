@@ -5,7 +5,7 @@
   right: 0;
   z-index: 50;
   width: 100%;
-  pointer-events: none; /* doorzichtig: wat eronder ligt blijft aanklikbaar */
+  pointer-events: none; /* geen achtergrond (Areks keuze): wat eronder ligt blijft aanklikbaar */
 }
 
 .inner {
@@ -28,12 +28,10 @@
 
 .label {
   color: #171717;
-  transition: color 0.25s ease;
 }
 
 .value {
   color: var(--header-soft);
-  transition: color 0.25s ease;
 }
 
 .cta {
@@ -48,26 +46,6 @@
   border-radius: 25px; /* pil-vorm, zoals in Figma */
   white-space: nowrap;
   pointer-events: auto;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* Kleur per onderdeel, gezet door lib/headerTone.js:
-   donker = boven een zwart blok of donkere foto, licht = boven een lichte foto. */
-.label[data-tone="donker"] {
-  color: #ffffff;
-}
-
-.value[data-tone="donker"] {
-  color: #a6a6a6;
-}
-
-.value[data-tone="licht"] {
-  color: #525252;
-}
-
-.cta[data-tone="donker"] {
-  background: #ffffff;
-  color: #171717;
 }
 
 @media (max-width: 640px) {
