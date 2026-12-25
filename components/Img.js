@@ -4,14 +4,15 @@
  * een groot scherm een grote. Het origineel in /public/images blijft gewoon staan.
  *
  * Gebruik precies zoals <img>:  <Img src="/images/foto.png" alt="..." />
+ * Pixelplaatje? Zet er raw bij: dan geen verkleinde versie, kleuren en randen blijven exact.
  * Optioneel: sizes="50vw" als de foto maar de helft van het scherm breed is.
  */
 const WIDTHS = [640, 828, 1200, 1920];
 
-export default function Img({ src, alt = "", sizes = "(min-width: 1280px) 1200px, 100vw", ...rest }) {
+export default function Img({ src, alt = "", sizes = "(min-width: 1280px) 1200px, 100vw", raw, ...rest }) {
   // Alleen eigen foto's uit /public kunnen worden verkleind
-  if (typeof src !== "string" || !src.startsWith("/") || /\.(svg|gif)$/i.test(src)) {
-    return <img src={src} alt={alt} {...rest} />;
+  if (raw || typeof src !== "string" || !src.startsWith("/") || /\.(svg|gif)$/i.test(src)) {
+    return <img src={src} alt={alt} decoding="async" {...rest} />;
   }
 
   const url = (w) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=80`;

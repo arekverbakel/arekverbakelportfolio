@@ -19,7 +19,7 @@ if (typeof window !== "undefined") {
  * De foto schuift iets mee bij scrollen (parallax), net als bij Jay.
  *
  * Teksten/foto's aanpassen? Gewoon hieronder in INTRO en SERVICES.
- * Foto's zijn voorlopig de "binnenkort"-foto van de projectkaarten.
+ * Foto's zijn voorlopig de crash-foto van de projectkaarten.
  */
 const INTRO =
   "Van eerste schets tot drukklaar bestand: ik ontwerp merken, verpakkingen en websites die opvallen, met oog voor detail en altijd een beetje beweging.";
@@ -29,25 +29,25 @@ const SERVICES = [
     title: "Branding & huisstijl",
     text: "Een logo en huisstijl die laten zien waar een merk voor staat, en die overal hetzelfde verhaal vertellen.",
     tags: ["LOGO", "HUISSTIJL", "BRAND IDENTITY", "SOCIAL CONTENT"],
-    image: "/images/project-coming-soon.png",
+    image: "/images/crash-scherm.png",
   },
   {
     title: "Verpakking & print",
     text: "Van verpakking tot poster: ontwerpen die in het schap en op straat opvallen, drukklaar aangeleverd.",
     tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS"],
-    image: "/images/project-coming-soon.png",
+    image: "/images/crash-scherm.png",
   },
   {
     title: "Illustratie & animatie",
     text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
     tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
-    image: "/images/project-coming-soon.png",
+    image: "/images/crash-scherm.png",
   },
   {
     title: "Webdesign",
     text: "Websites die goed werken en fijn aanvoelen, van ontwerp in Figma tot een site die echt online staat.",
     tags: ["WEBDESIGN", "UI", "UX", "ANIMATIE"],
-    image: "/images/project-coming-soon.png",
+    image: "/images/crash-scherm.png",
   },
 ];
 
@@ -82,7 +82,7 @@ function Parallax({ src, alt }) {
   return (
     <div ref={wrapRef} className={styles.media}>
       <div ref={imgRef} className={styles.mediaInner}>
-        <Img src={src} alt={alt} sizes="(max-width: 900px) 100vw, 25vw" />
+        <Img src={src} alt={alt} raw sizes="(max-width: 900px) 100vw, 25vw" />
       </div>
     </div>
   );

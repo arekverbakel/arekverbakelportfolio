@@ -105,6 +105,7 @@
   height: clamp(220px, 15vw, 360px);
   border-radius: calc(var(--radius) * 0.65);
   overflow: hidden;
+  background: #0000ff; /* zelfde blauw als het crash-scherm */
 }
 
 .mediaInner {
@@ -119,8 +120,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left center; /* placeholder-foto: tekst staat links */
+  object-fit: contain; /* crash-scherm helemaal in beeld; echte foto? Zet dit op cover */
 }
 
 /* Tablet/telefoon: alles onder elkaar, afstanden zoals itsjay.us op de telefoon */
