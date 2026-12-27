@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitReveal from "./SplitReveal";
 import Img from "./Img";
+import LoopVideo from "./LoopVideo";
 import tagStyles from "./ServiceTags.module.css";
 import styles from "./Services.module.css";
 
@@ -20,6 +21,7 @@ if (typeof window !== "undefined") {
  *
  * Teksten/foto's aanpassen? Gewoon hieronder in INTRO en SERVICES.
  * Foto's zijn voorlopig de crash-foto van de projectkaarten.
+ * Een dienst met `video` krijgt een breed vak (16:9) in plaats van een foto.
  */
 const INTRO =
   "Van eerste schets tot drukklaar bestand: ik ontwerp merken, verpakkingen en websites die opvallen, met oog voor detail en altijd een beetje beweging.";
@@ -41,7 +43,12 @@ const SERVICES = [
     title: "Illustratie & animatie",
     text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
     tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
-    image: "/images/crash-scherm-rustig-v2.png",
+    video: {
+      src: "/videos/f1-animatie.mp4",
+      small: "/videos/f1-animatie-mobiel.mp4",
+      still: "/images/f1-animatie-stilstaand.png",
+      label: "Animatie van een Formule 1-auto die van schets naar 3D en pixelart verandert",
+    },
   },
   {
     title: "Webdesign",
@@ -104,7 +111,7 @@ export default function Services() {
         <div className={styles.panel}>
           <ul className={styles.list}>
             {SERVICES.map((s, i) => (
-              <li key={s.title} className={styles.row}>
+              <li key={s.title} className={s.video ? `${styles.row} ${styles.wide}` : styles.row}>
                 <SplitReveal as="p" className={styles.number}>
                   {String(i + 1).padStart(2, "0")}
                 </SplitReveal>
@@ -123,7 +130,13 @@ export default function Services() {
                     ))}
                   </ul>
                 </div>
-                <Parallax src={s.image} alt={s.title} />
+                {s.video ? (
+                  <div className={`${styles.media} ${styles.film}`}>
+                    <LoopVideo {...s.video} className={styles.video} />
+                  </div>
+                ) : (
+                  <Parallax src={s.image} alt={s.title} />
+                )}
               </li>
             ))}
           </ul>

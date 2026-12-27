@@ -123,6 +123,39 @@
   object-fit: contain; /* crash-scherm helemaal in beeld; echte foto? Zet dit op cover */
 }
 
+/* Dienst met video: breed 16:9-vak rechts, uitleg onder de titel, zodat de hele video te zien is */
+@media (min-width: 901px) {
+  .wide {
+    grid-template-rows: auto 1fr;
+    row-gap: 24px;
+  }
+  .wide .number {
+    grid-row: 1 / span 2;
+  }
+  .wide .body {
+    grid-column: 3 / span 4;
+    grid-row: 2;
+    padding-right: var(--gap);
+  }
+  .wide .media {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+  }
+}
+
+.media.film {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--color-white); /* de video begint en eindigt op wit */
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Tablet/telefoon: alles onder elkaar, afstanden zoals itsjay.us op de telefoon */
 @media (max-width: 900px) {
   .block {
