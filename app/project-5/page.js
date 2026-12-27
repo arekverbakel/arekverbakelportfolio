@@ -12,8 +12,8 @@ export const metadata = {
 };
 
 const DOEKEN = [
-  { src: "/images/wwv-doek-slogan-v3.png", alt: "Doek met slogan en rode windzak" },
-  { src: "/images/wwv-doek-tekstballon.png", alt: "Doek met tekstballon: van strategie tot scoren" },
+  { src: "/images/wwv-doek-slogan-v4.png", alt: "Doek met slogan en rode windzak" },
+  { src: "/images/wwv-doek-tekstballon-v2.png", alt: "Doek met tekstballon: van strategie tot scoren" },
   { src: "/images/wwv-doek-bank-v3.png", alt: "Doek met het team op de spelersbank" },
   { src: "/images/wwv-doek-publiek.png", alt: "Doek met juichend publiek en een rode fakkel" },
 ];
