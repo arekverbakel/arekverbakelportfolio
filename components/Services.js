@@ -54,7 +54,12 @@ const SERVICES = [
     title: "Webdesign",
     text: "Websites die goed werken en fijn aanvoelen, van ontwerp in Figma tot een site die echt online staat.",
     tags: ["WEBDESIGN", "UI", "UX", "ANIMATIE"],
-    image: "/images/crash-scherm-rustig-v2.png",
+    video: {
+      src: "/videos/webdesign-animatie.mp4",
+      small: "/videos/webdesign-animatie-mobiel.mp4",
+      still: "/images/webdesign-animatie-stilstaand.png",
+      label: "Animatie van een laptop met code die verandert in de portfoliowebsite van Arek Verbakel",
+    },
   },
 ];
 
