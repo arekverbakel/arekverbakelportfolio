@@ -31,7 +31,12 @@ const SERVICES = [
     title: "Branding & huisstijl",
     text: "Een logo en huisstijl die laten zien waar een merk voor staat, en die overal hetzelfde verhaal vertellen.",
     tags: ["LOGO", "HUISSTIJL", "BRAND IDENTITY", "SOCIAL CONTENT"],
-    image: "/images/crash-scherm-rustig-v2.png",
+    video: {
+      src: "/videos/smart-animatie.mp4",
+      small: "/videos/smart-animatie-mobiel.mp4",
+      still: "/images/smart-animatie-stilstaand.png",
+      label: "Animatie van het logo en de huisstijl van SMART, van eerste lijnen tot posters, telefoons en visitekaartjes",
+    },
   },
   {
     title: "Verpakking & print",
