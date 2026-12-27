@@ -12,9 +12,9 @@ export const metadata = {
 };
 
 const DOEKEN = [
-  { src: "/images/wwv-doek-slogan-v2.png", alt: "Doek met slogan en rode windzak" },
+  { src: "/images/wwv-doek-slogan-v3.png", alt: "Doek met slogan en rode windzak" },
   { src: "/images/wwv-doek-tekstballon.png", alt: "Doek met tekstballon: van strategie tot scoren" },
-  { src: "/images/wwv-doek-bank-v2.png", alt: "Doek met het team op de spelersbank" },
+  { src: "/images/wwv-doek-bank-v3.png", alt: "Doek met het team op de spelersbank" },
   { src: "/images/wwv-doek-publiek.png", alt: "Doek met juichend publiek en een rode fakkel" },
 ];
 
@@ -86,7 +86,7 @@ export default function WwvStandProject() {
             {/* Sleep de lijn: vroege versie links, eindversie rechts */}
             <BeforeAfter
               before="/images/wwv-doek-bank-voor.png"
-              after="/images/wwv-doek-bank-v2.png"
+              after="/images/wwv-doek-bank-v3.png"
               alt="Spelersbank, voor en na de bewerking"
             />
 
