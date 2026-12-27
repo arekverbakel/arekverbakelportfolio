@@ -44,10 +44,10 @@ const SERVICES = [
     text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
     tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
     video: {
-      src: "/videos/f1-animatie.mp4",
-      small: "/videos/f1-animatie-mobiel.mp4",
+      src: "/videos/f1-animatie-v3.mp4",
+      small: "/videos/f1-animatie-mobiel-v3.mp4",
       still: "/images/f1-animatie-stilstaand.png",
-      label: "Animatie van een Formule 1-auto die van schets naar 3D en pixelart verandert",
+      label: "Animatie van een Formule 1-auto die van schets naar 3D, pixelart en een realistische stijl verandert",
     },
   },
   {
