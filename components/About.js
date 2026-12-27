@@ -12,10 +12,10 @@ export default function About() {
       <div className={styles.aboutText}>
         <SplitReveal as="h2">WIE IS DIE MEDIAVORMGEVER?</SplitReveal>
         <SplitReveal as="p">
-          Ik ben Arek en ontwerpen is echt mijn passie. Ik word enthousiast
-          van het bedenken en maken van nieuwe ideeën, zowel digitaal als op
-          papier. Daarbij experimenteer ik graag met vormen en stijlen, en
-          probeer ik steeds weer iets anders uit.
+          Creëren is wat ik doe. Digitaal, op papier, of ergens daartussen.
+          Ik zoek constant naar nieuwe vormen en ideeën die mijn werk sterker
+          maken. Energie haal ik uit bedenken, maken en oplossen. Het liefst
+          iets dat ik nog moet ontdekken.
         </SplitReveal>
       </div>
       <div className={styles.aboutPhoto}>
