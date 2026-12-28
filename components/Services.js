@@ -20,7 +20,6 @@ if (typeof window !== "undefined") {
  * De foto schuift iets mee bij scrollen (parallax), net als bij Jay.
  *
  * Teksten/foto's aanpassen? Gewoon hieronder in INTRO en SERVICES.
- * Foto's zijn voorlopig de crash-foto van de projectkaarten.
  * Een dienst met `video` krijgt een breed vak (16:9) in plaats van een foto.
  */
 const INTRO =
@@ -42,7 +41,12 @@ const SERVICES = [
     title: "Verpakking & print",
     text: "Van verpakking tot poster: ontwerpen die in het schap en op straat opvallen, drukklaar aangeleverd.",
     tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS"],
-    image: "/images/crash-scherm-rustig-v2.png",
+    video: {
+      src: "/videos/bandit-bars-animatie.mp4",
+      small: "/videos/bandit-bars-animatie-mobiel.mp4",
+      still: "/images/bandit-bars-animatie-stilstaand.png",
+      label: "Animatie van de Bandit Bars-verpakking, van drukwerk en drukpers tot de ingepakte reep",
+    },
   },
   {
     title: "Illustratie & animatie",
