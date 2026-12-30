@@ -16,28 +16,28 @@ const TIMELINE = [
     role: "Freelance Grafisch Ontwerper",
     period: "2025 - Heden",
     description:
-      "In samenwerking met Studio Springtime werk ik aan uiteenlopende creatieve projecten. Ik focus me hier op het vertalen van toffe ideeën naar strakke visuele ontwerpen die echt blijven hangen.",
+      "Bij Studio Springtime spring ik bij op creatieve opdrachten. Ik werk mee aan verschillende projecten en vertaal ideeën naar ontwerpen die kloppen.",
   },
   {
     title: "Mediavormgever",
     role: "MBO 4 Diploma",
     period: "2021 - 2025",
     description:
-      "Mijn diploma behaald aan het SintLucas, waar ik de basis heb gelegd voor mijn creatieve visie en technische skills in mediavormgeving.",
+      "Diploma MBO 4 Mediavormgeving behaald aan het SintLucas. Daar legde ik de basis voor mijn creatieve en technische skills.",
   },
   {
     title: "Stage Studio Giftig",
     role: "Grafisch Designer",
     period: "2024 - 2025",
     description:
-      "Tijdens mijn stage bij Studio Giftig werkte ik mee aan grafische ontwerpen en ondersteunde ik het team bij verschillende creatieve projecten.",
+      "Stage bij Studio Giftig. Social content, onderzoek en conceptvoorstellen. Ik leerde vooral hoe belangrijk het is om één echt sterk idee neer te zetten.",
   },
   {
     title: "Stage Vindkracht13",
     role: "Mediavormgever",
     period: "2023 - 2024",
     description:
-      "Werkte aan verschillende websites, logo's en huisstijlen, en ondersteunde bij het ontwikkelen van visuele content en videobewerking.",
+      "Bij Vindkracht13 hielp ik mee aan websites, logo's en huisstijlen. Ik keek ook mee bij de DTP- en drukkerskant en werkte aan visuele content en video's.",
   },
 ];
 
