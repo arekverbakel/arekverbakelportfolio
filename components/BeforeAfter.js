@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { lockSideways } from "@/lib/touchLock";
 import Img from "./Img";
 import styles from "./BeforeAfter.module.css";
 
@@ -11,6 +12,9 @@ import styles from "./BeforeAfter.module.css";
 export default function BeforeAfter({ before, after, alt }) {
   const ref = useRef(null);
   const dragging = useRef(false);
+
+  // telefoon: pagina staat stil terwijl je de lijn versleept
+  useEffect(() => lockSideways(ref.current), []);
 
   const set = (percent) => {
     const p = Math.min(100, Math.max(0, percent));

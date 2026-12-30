@@ -69,7 +69,7 @@
 @media (max-width: 640px) {
   .section {
     --card: 81vw;
-    --time: 44s;
+    --time: 32s;
   }
 
   /* iets kleiner, zodat titel en jaartal op één regel passen; de lopende regel even groot */

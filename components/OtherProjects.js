@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { PROJECTS } from "@/lib/projects";
+import { lockSideways } from "@/lib/touchLock";
 import ProjectCard from "./ProjectCard";
 import SplitReveal from "./SplitReveal";
 import styles from "./OtherProjects.module.css";
@@ -157,7 +158,9 @@ export default function OtherProjects({ current }) {
     };
     for (const [name, fn] of Object.entries(events)) belt.addEventListener(name, fn);
     belt.addEventListener("click", onClick, true);
+    const unlock = lockSideways(belt); // telefoon: pagina staat stil tijdens het slingeren
     return () => {
+      unlock();
       stop();
       gsap.killTweensOf(anim());
       for (const [name, fn] of Object.entries(events)) belt.removeEventListener(name, fn);
