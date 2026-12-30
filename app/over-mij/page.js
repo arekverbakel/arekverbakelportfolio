@@ -13,7 +13,7 @@ export const metadata = {
 const TIMELINE = [
   {
     title: "Studio Springtime",
-    role: "Freelance Grafisch Ontwerper",
+    role: "Freelance Mediavormgever",
     period: "2025 - Heden",
     description:
       "Bij Studio Springtime spring ik bij op creatieve opdrachten. Ik werk mee aan verschillende projecten en vertaal ideeën naar ontwerpen die kloppen.",
