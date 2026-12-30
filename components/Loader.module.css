@@ -3,7 +3,7 @@
    Zo loopt hij soepel (20 beeldjes per seconde) maar blijft hij echt pixelig. */
 .loader {
   --pixel: 2px; /* grootte van één blokje */
-  --time: 3.2s; /* één keer leeglopen + omdraaien (zelfde tijd als MIN in Loader.js) */
+  --time: 3.3s; /* één keer leeglopen + omdraaien (zelfde tijd als MIN in Loader.js) */
   position: fixed;
   inset: 0;
   z-index: 60;

@@ -29,7 +29,12 @@ function renderImage(img) {
       className={`${styles.imageBlock} ${img.desktopOnly ? styles.desktopOnly : ""}`}
       key={img.src}
     >
-      <Img src={img.src} alt={img.alt} />
+      {/* sizes = zo breed staat de foto echt op de pagina, zodat er geen te grote versie wordt geladen */}
+      <Img
+        src={img.src}
+        alt={img.alt}
+        sizes={`(max-width: 640px) ${img.desktopOnly ? "1px" : "calc(100vw - 70px)"}, (min-width: 1280px) 580px, 45vw`}
+      />
     </div>
   );
 }

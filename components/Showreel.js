@@ -32,6 +32,10 @@ const FOLLOW = 0.15; // hoe snel hij de muis volgt (1 = meteen)
 // Binnenkomst, gelijk aan de blokken in ProjectIntro.js (tijden in seconden)
 const REVEAL = { rise: 24, scale: 0.95, duration: 1, ease: "expo.out", delay: 0.15, afterLoader: 0.45 };
 const PLAY_DELAY = 500; // ms wachten met afspelen zodra hij in beeld is
+// Pas afspelen als hij helemaal binnen is. De video springt na 0,4 s van zwart naar
+// lichtgrijs: gebeurt dat tijdens het binnenkomen, dan lijkt het een flits.
+const AFTER_REVEAL = 150; // computer: ms na het binnenkomen
+const PHONE_WAIT = 700; // telefoon: ms nadat de pagina te zien is
 const DESKTOP = "(min-width: 768px)"; // zelfde grens als in Showreel.module.css
 
 const BIG = "/videos/showreel.mp4"; // 1920 × 1080
@@ -80,18 +84,49 @@ function Player({ src, still = false }) {
     let timer;
     let visible = false;
     let shown = false; // pas afspelen als de pagina echt te zien is
-    const play = () => visible && shown && video.play().catch(() => {});
-    const cancel = whenPageVisible(() => {
-      shown = true;
+    let notBefore = 0; // eerder mag hij niet beginnen
+    let started = false;
+    let primed = false;
+    const play = () => {
+      if (!visible || !shown || performance.now() < notBefore - 5) return;
+      started = true;
+      video.play().catch(() => {});
+    };
+    const playSoon = () => {
       clearTimeout(timer);
-      timer = setTimeout(play, PLAY_DELAY);
+      timer = setTimeout(play, Math.max(PLAY_DELAY, notBefore - performance.now()));
+    };
+    // Eerste beeld van de video alvast klaarzetten terwijl hij nog onzichtbaar is, zodat
+    // je de wissel van plaatje naar video nooit ziet. Het zandlopertje wacht hierop.
+    const ready = () => {
+      video.dataset.eersteBeeld = "";
+      window.dispatchEvent(new Event("showreel:klaar"));
+    };
+    const prime = () => {
+      if (primed) return;
+      primed = true;
+      const hold = () => {
+        if (!started) video.pause();
+        ready();
+      };
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(hold);
+      else video.addEventListener("playing", hold, { once: true });
+      video.play().catch(ready); // mag niet vanzelf (energiebesparing): dan blijft het plaatje staan
+    };
+    const cancel = whenPageVisible(() => {
+      const delay = document.querySelector("[data-laden]") ? REVEAL.afterLoader : REVEAL.delay;
+      const wait = still ? PHONE_WAIT : (delay + REVEAL.duration) * 1000 + AFTER_REVEAL;
+      notBefore = performance.now() + wait;
+      shown = true;
+      playSoon();
     });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       clearTimeout(timer);
       if (visible) {
         video.preload = "auto"; // alvast laden achter het zandlopertje
-        timer = setTimeout(play, PLAY_DELAY);
+        prime();
+        playSoon();
       } else video.pause();
     });
     io.observe(video);
@@ -105,7 +140,7 @@ function Player({ src, still = false }) {
       clearTimeout(timer);
       window.removeEventListener("touchend", onTouch);
     };
-  }, []);
+  }, [still]);
 
   return (
     <div ref={maskRef} className={styles.mask}>
