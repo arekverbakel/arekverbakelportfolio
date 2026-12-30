@@ -28,7 +28,7 @@ const INTRO =
 const SERVICES = [
   {
     title: "Branding & huisstijl",
-    text: "Een logo en huisstijl die laten zien waar een merk voor staat, en die overal hetzelfde verhaal vertellen.",
+    text: "Een logo en huisstijl die laten zien waar een merk voor staat, en overal hetzelfde unieke verhaal vertellen.",
     tags: ["LOGO", "HUISSTIJL", "BRAND IDENTITY", "SOCIAL CONTENT"],
     video: {
       src: "/videos/smart-animatie.mp4",
@@ -39,8 +39,8 @@ const SERVICES = [
   },
   {
     title: "Verpakking & print",
-    text: "Van verpakking tot poster: ontwerpen die in het schap en op straat opvallen, drukklaar aangeleverd.",
-    tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS"],
+    text: "Van verpakking tot poster en visitekaartje: ontwerpen die in het schap en op straat opvallen, kunnen drukklaar worden aangeleverd.",
+    tags: ["VERPAKKING", "MOCK-UP", "DTP", "POSTERS", "VISITEKAARTJES"],
     video: {
       src: "/videos/bandit-bars-animatie.mp4",
       small: "/videos/bandit-bars-animatie-mobiel.mp4",
@@ -50,7 +50,7 @@ const SERVICES = [
   },
   {
     title: "Illustratie & animatie",
-    text: "Tekeningen en animaties die een ontwerp tot leven brengen, met af en toe een uitstapje naar 3D.",
+    text: "Tekeningen en animaties die een ontwerp tot leven brengen, van 2D tot 3D.",
     tags: ["ILLUSTRATIE", "ANIMATIE", "MOTION", "3D"],
     video: {
       src: "/videos/f1-animatie-v3.mp4",
@@ -61,8 +61,8 @@ const SERVICES = [
   },
   {
     title: "Webdesign",
-    text: "Websites die goed werken en fijn aanvoelen, van ontwerp in Figma tot een site die echt online staat.",
-    tags: ["WEBDESIGN", "UI", "UX", "ANIMATIE"],
+    text: "Websites die niet alleen goed werken, maar ook echt aanvoelen. Van eerste schets tot live site.",
+    tags: ["WEBDESIGN", "UI", "UX", "MOTION"],
     video: {
       src: "/videos/webdesign-animatie.mp4",
       small: "/videos/webdesign-animatie-mobiel.mp4",
