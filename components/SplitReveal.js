@@ -43,8 +43,12 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
       wrapper.style.paddingRight = "0.1em";
       wrapper.style.marginRight = "-0.1em";
       // En onderaan, anders worden de staartjes van g, j, p en y afgeknipt.
-      wrapper.style.paddingBottom = "0.15em";
-      wrapper.style.marginBottom = "-0.15em";
+      // Alleen bij regels met zulke letters: bij HOOFDLETTERS schoof de titel
+      // anders over het vak eronder heen (PORTFOLIO).
+      if (/[gjpqyç,;()[\]{}|@]/.test(line.innerText)) {
+        wrapper.style.paddingBottom = "0.15em";
+        wrapper.style.marginBottom = "-0.15em";
+      }
       line.parentNode.insertBefore(wrapper, line);
       wrapper.appendChild(line);
       return wrapper;

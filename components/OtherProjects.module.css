@@ -72,8 +72,8 @@
     --time: 44s;
   }
 
-  /* iets kleiner, zodat titel en jaartal op één regel passen */
-  .item a > div:nth-child(2) {
+  /* iets kleiner, zodat titel en jaartal op één regel passen; de lopende regel even groot */
+  .item a > div:not(:first-child) {
     font-size: 3vw;
   }
 
