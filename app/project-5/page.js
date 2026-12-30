@@ -45,7 +45,7 @@ export default function WwvStandProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <ServiceTags items={["Beursstand", "Beeldbewerking", "Grootformaat print"]} />
+                <ServiceTags items={["Beursstand", "Beeldbewerking", "Photoshop", "Grootformaat print"]} />
               </div>
 
               <div className={styles.metaCol}>

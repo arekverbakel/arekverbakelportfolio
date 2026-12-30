@@ -36,7 +36,7 @@ export default function BiljetProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <ServiceTags items={["Kunst", "Bankbiljet"]} />
+                <ServiceTags items={["Illustratie", "Printdesign", "Eigen valuta", "Patronen", "Detailwerk"]} />
               </div>
 
               <div className={styles.metaCol}>

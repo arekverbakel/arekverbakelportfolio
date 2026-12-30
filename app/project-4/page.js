@@ -37,7 +37,7 @@ export default function BanditBarsProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <ServiceTags items={["Verpakkingsontwerp", "Branding", "Mock-up", "DTP"]} />
+                <ServiceTags items={["Verpakking", "Branding", "DTP", "Mock-up", "Social content"]} />
               </div>
 
               <div className={styles.metaCol}>

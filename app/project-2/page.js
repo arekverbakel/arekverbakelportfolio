@@ -59,7 +59,7 @@ export default function HermanProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <ServiceTags items={["Muurschildering", "Concept", "Artdirection"]} />
+                <ServiceTags items={["Streetart", "Anatomie", "Realisme", "Schildjestechniek", "Licht & schaduw"]} />
               </div>
 
               <div className={styles.metaCol}>

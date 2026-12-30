@@ -37,7 +37,7 @@ export default function SmartProject() {
                 <p className={styles.metaLabel} data-intro="label">
                   Diensten
                 </p>
-                <ServiceTags items={["Logo", "Huisstijl", "Social content"]} />
+                <ServiceTags items={["Logo", "Huisstijl", "Branding", "UX/UI", "Social content"]} />
               </div>
 
               <div className={styles.metaCol}>
