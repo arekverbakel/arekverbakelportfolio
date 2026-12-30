@@ -11,6 +11,8 @@ const LINKS = [
 ];
 
 const nextConfig = {
+  // Klaargezette pagina's een uur bewaren (standaard 5 minuten), zie PageTransition.js
+  experimental: { staleTimes: { static: 3600 } },
   // De nieuwe link laat de pagina uit de map zien
   async rewrites() {
     return LINKS.map(([map, link]) => ({ source: link, destination: map }));

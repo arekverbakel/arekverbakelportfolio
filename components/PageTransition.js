@@ -6,14 +6,28 @@ import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { buildSnapshot, tearTransition, slideTransition } from "./pageTransitions";
 import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
+import { PROJECTS } from "@/lib/projects";
 
 // ▼ Kies hier de pagina-overgang:
 //   "tear"  = pagina wordt afgescheurd (hoofdkeuze)
 //   "slide" = nieuwe pagina schuift van onder naar boven (backup, zoals itsjay.us)
 const TRANSITION = "tear";
 const SPEED = 1; // hoger = sneller
+// Overal dezelfde kant:  1 = scheurt rechtsboven los en valt links weg
+//                       -1 = andersom
+const SIDE = 1;
+const TOO_LONG = 5000; // ms: nieuwe pagina dan nog niet binnen? Dan gewoon rechtstreeks openen
 // Pagina's ZONDER overgang: het beeld klapt er in één keer in, als een echte crash
 export const HARD_CUT = ["/FOUT_404"];
+
+// Deze pagina's worden na het openen van de site rustig één voor één klaargezet,
+// zodat er na een klik niks meer opgehaald hoeft te worden. Nieuwe projecten in
+// lib/projects.js komen er vanzelf bij.
+const PAGES = ["/portfolio", "/over-mij", "/", ...PROJECTS.map((p) => p.slug)].filter(
+  (p) => !HARD_CUT.includes(p)
+);
+const whenIdle = (cb) =>
+  window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 1000 }) : setTimeout(cb, 100);
 
 const twoFrames = () =>
   new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -28,6 +42,37 @@ export default function PageTransition({ children }) {
   const current = useRef(null); // lopende overgang ({ ready })
   const safety = useRef(null);
   const isFirstRender = useRef(true);
+  const target = useRef(null); // pagina waar we nu naartoe gaan
+  const queued = useRef(null); // klik tijdens een lopende overgang: daarna meteen doen
+
+  // Alle pagina's klaarzetten, met steeds een pauze ertussen (alles tegelijk hapert)
+  useEffect(() => {
+    let stopped = false;
+    let timer;
+    const next = (i) => {
+      if (stopped || i >= PAGES.length) return;
+      try {
+        router.prefetch(PAGES[i]);
+      } catch {}
+      timer = setTimeout(() => whenIdle(() => next(i + 1)), 150);
+    };
+    timer = setTimeout(() => whenIdle(() => next(0)), 1000);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Terugknop naar een pagina die de browser bewaard had, terwijl het blaadje er
+  // nog hing (zie TOO_LONG): schoon beginnen
+  useEffect(() => {
+    const onShow = (e) => {
+      if (e.persisted && busy.current) window.location.reload();
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   const markReady = () => {
     clearTimeout(safety.current);
@@ -39,10 +84,14 @@ export default function PageTransition({ children }) {
     else signalPageReveal();
   };
 
-  const navigate = (href, clickX) => {
-    if (busy.current) return; // overgang al bezig
-
+  const navigate = (href) => {
     const url = new URL(href, window.location.href);
+    if (busy.current) {
+      // overgang al bezig: onthouden, tenzij het dezelfde pagina is (dubbelklik)
+      if (url.pathname !== target.current) queued.current = href;
+      return;
+    }
+
     // zelfde pagina (bijv. alleen een #anker): geen overgang
     if (url.pathname === window.location.pathname) {
       const smoother = ScrollSmoother.get();
@@ -57,15 +106,22 @@ export default function PageTransition({ children }) {
       return;
     }
 
-    const snap = buildSnapshot();
+    let snap = null;
+    try {
+      snap = buildSnapshot();
+    } catch {} // kopie mislukt: dan zonder blaadje, maar je komt er wel
     if (!snap) {
       router.push(href);
       return;
     }
 
     busy.current = true;
+    target.current = url.pathname;
     const onDone = () => {
       busy.current = false;
+      const next = queued.current;
+      queued.current = null;
+      if (next) navigate(next);
     };
 
     // Wachten tot de kopie helemaal klaar is, dan in één keer wisselen
@@ -73,9 +129,7 @@ export default function PageTransition({ children }) {
       if (TRANSITION === "slide") {
         current.current = slideTransition(snap, { speed: SPEED, onDone });
       } else {
-        const x = typeof clickX === "number" ? clickX : window.innerWidth;
-        const side = x >= window.innerWidth / 2 ? 1 : -1;
-        current.current = tearTransition(snap, { side, speed: SPEED, onDone });
+        current.current = tearTransition(snap, { side: SIDE, speed: SPEED, onDone });
         // oude pagina onder het blaadje verbergen, zodat je bij het scheuren
         // niet nog een keer de oude pagina ziet
         const wrapper = document.getElementById("smooth-wrapper");
@@ -86,8 +140,13 @@ export default function PageTransition({ children }) {
       // Blaadje eerst laten vertrekken, dan pas de nieuwe pagina opbouwen
       await twoFrames();
       router.push(href);
-      // vangnet: als de nieuwe pagina na 4 sec nog niet gemeld is, toch doorgaan
-      safety.current = setTimeout(markReady, 4000);
+      // Vangnet: duurt het te lang, dan opent de browser de pagina rechtstreeks. Het
+      // blaadje blijft zolang hangen. (Eerst viel het hier toch, en dan zag je de
+      // OUDE pagina weer.) Alleen zonder internet ga je terug naar waar je was.
+      safety.current = setTimeout(() => {
+        if (navigator.onLine === false) markReady();
+        else window.location.assign(href);
+      }, TOO_LONG);
     });
   };
 
@@ -97,6 +156,7 @@ export default function PageTransition({ children }) {
       isFirstRender.current = false;
       return;
     }
+    clearTimeout(safety.current);
     // Even wachten tot de nieuwe pagina echt opgebouwd en getekend is; het
     // blaadje hangt zolang te schommelen
     if (current.current) twoFrames().then(markReady);

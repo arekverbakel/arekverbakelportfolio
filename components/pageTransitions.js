@@ -5,8 +5,8 @@ import { signalPageReveal } from "@/lib/pageReveal";
  * PAGINA-OVERGANGEN
  *
  * "tear"  = de huidige pagina wordt als een blaadje van een blok afgescheurd
- *           (begint bij de hoek waar je klikt, slingert even aan de andere
- *           hoek en valt dan weg). Hoofdkeuze.
+ *           (scheurt rechtsboven los, slingert even aan de linkerhoek en
+ *           valt dan weg; kant kiezen: SIDE in PageTransition.js). Hoofdkeuze.
  * "slide" = de nieuwe pagina schuift van onder naar boven over de oude heen,
  *           als een PowerPoint-slide (zoals itsjay.us). Backup.
  *
@@ -83,6 +83,7 @@ export function buildSnapshot() {
   const moving = new Set(
     (document.getAnimations?.() ?? []).map((a) => a.effect?.target).filter(Boolean)
   );
+  const visible = []; // [echt, kopie] van losse onderdelen in beeld, om op uit te lijnen
   const prune = (real, copy) => {
     const realKids = real.children;
     const copyKids = copy.children;
@@ -104,6 +105,23 @@ export function buildSnapshot() {
           c.style.height = `${b.height}px`;
           c.removeAttribute("srcset");
           c.removeAttribute("src");
+        }
+        const now = getComputedStyle(r);
+        if (offscreen && r.offsetHeight && r.tagName !== "SPAN" && /^(block|flex|grid|flow-root)$/.test(now.display)) {
+          // Leeg vak van precies dezelfde maat: dan hoeft de browser alles wat
+          // erin zit niet nog een keer uit te rekenen
+          c.replaceChildren();
+          Object.assign(c.style, {
+            boxSizing: "border-box",
+            width: now.boxSizing === "border-box" ? now.width : `${r.offsetWidth}px`,
+            height: now.boxSizing === "border-box" ? now.height : `${r.offsetHeight}px`,
+            minHeight: "0",
+            maxHeight: "none",
+            flex: "none",
+            marginTop: now.marginTop,
+            marginBottom: now.marginBottom,
+          });
+          continue;
         }
         c.querySelectorAll("img").forEach((img) => {
           img.removeAttribute("srcset");
@@ -133,6 +151,7 @@ export function buildSnapshot() {
         c.style.transform = now.transform;
         c.style.opacity = now.opacity;
       }
+      if (!r.children.length && b.height > 0 && b.width > 0) visible.push([b.top, c]);
       prune(r, c);
     }
   };
@@ -177,6 +196,18 @@ export function buildSnapshot() {
   root.style.opacity = "0.01";
   document.body.appendChild(root);
 
+  // Precies op de echte pagina leggen: door de lege vakken kan de kopie een paar
+  // pixels hoger of lager uitkomen. De middelste afwijking telt.
+  if (content && visible.length) {
+    const step = Math.ceil(visible.length / 25);
+    const off = visible
+      .filter((_, i) => i % step === 0)
+      .map(([y, c]) => y - c.getBoundingClientRect().top)
+      .sort((a, b) => a - b);
+    const shift = off[Math.floor(off.length / 2)];
+    if (Math.abs(shift) > 0.2) content.style.top = `${top + shift}px`;
+  }
+
   const decodes = [...sheet.querySelectorAll("img")]
     .filter((img) => img.getAttribute("src"))
     .map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
@@ -204,8 +235,8 @@ function tearPoints(width, offset) {
 
 /**
  * Afscheur-overgang.
- * side = 1  → klik rechts: rechterhoek scheurt eerst los, blaadje hangt aan linkerhoek
- * side = -1 → klik links:  andersom
+ * side = 1  → rechterhoek scheurt eerst los, blaadje hangt aan linkerhoek
+ * side = -1 → andersom
  * Geeft { ready() } terug: roep ready() aan zodra de nieuwe pagina staat.
  */
 export function tearTransition(snap, { side = 1, speed = 1, onDone } = {}) {
