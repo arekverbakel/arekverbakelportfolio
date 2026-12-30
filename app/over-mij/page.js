@@ -37,7 +37,7 @@ const TIMELINE = [
     role: "Mediavormgever",
     period: "2023 - 2024",
     description:
-      "Bij Vindkracht13 hielp ik mee aan websites, logo's en huisstijlen. Ik keek ook mee bij de DTP- en drukkerskant en werkte aan visuele content en video's.",
+      "Bij Vindkracht13 hielp ik mee aan websites, logo's en huisstijlen. Ik keek ook mee bij de DTP en drukkerskant en werkte aan visuele content en video's.",
   },
 ];
 
