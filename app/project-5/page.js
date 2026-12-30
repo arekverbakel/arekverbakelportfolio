@@ -129,7 +129,7 @@ export default function WwvStandProject() {
         </div>
       </article>
 
-      <OtherProjects current="/project-5" />
+      <OtherProjects current="/wwv-stand" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

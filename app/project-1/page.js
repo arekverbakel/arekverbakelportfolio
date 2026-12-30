@@ -138,7 +138,7 @@ export default function SmartProject() {
         </div>
       </article>
 
-      <OtherProjects current="/project-1" />
+      <OtherProjects current="/smart" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

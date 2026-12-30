@@ -146,7 +146,7 @@ export default function BanditBarsProject() {
         </div>
       </article>
 
-      <OtherProjects current="/project-4" />
+      <OtherProjects current="/bandit-bars" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

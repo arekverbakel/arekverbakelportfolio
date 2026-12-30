@@ -27,7 +27,7 @@ export default function OtherProjects({ current }) {
   const beltRef = useRef(null);
   const trackRef = useRef(null);
   const others = PROJECTS.filter(
-    (p) => (p.slug.startsWith("/project-") || p.inOthers) && p.slug !== current
+    (p) => (p.slug !== "/FOUT_404" || p.inOthers) && p.slug !== current
   );
 
   // Beweegt alleen als hij in beeld is

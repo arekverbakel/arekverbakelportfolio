@@ -142,7 +142,7 @@ export default function HermanProject() {
         </div>
       </article>
 
-      <OtherProjects current="/project-2" />
+      <OtherProjects current="/studio-giftig" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>

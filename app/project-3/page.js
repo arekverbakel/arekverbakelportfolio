@@ -108,7 +108,7 @@ export default function BiljetProject() {
         </div>
       </article>
 
-      <OtherProjects current="/project-3" />
+      <OtherProjects current="/200-euro" />
 
       <TransitionLink href="/portfolio" className={styles.back}>
         <SplitReveal as="span">Terug naar portfolio →</SplitReveal>
