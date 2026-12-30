@@ -64,9 +64,9 @@ const SERVICES = [
     text: "Websites die niet alleen goed werken, maar ook echt aanvoelen. Van eerste schets tot live site.",
     tags: ["WEBDESIGN", "UI", "UX", "MOTION"],
     video: {
-      src: "/videos/webdesign-animatie.mp4",
-      small: "/videos/webdesign-animatie-mobiel.mp4",
-      still: "/images/webdesign-animatie-stilstaand.png",
+      src: "/videos/webdesign-animatie-v10.mp4",
+      small: "/videos/webdesign-animatie-v10-mobiel.mp4",
+      still: "/images/webdesign-animatie-v10-stilstaand.png",
       label: "Animatie van een laptop met code die verandert in de portfoliowebsite van Arek Verbakel",
     },
   },
