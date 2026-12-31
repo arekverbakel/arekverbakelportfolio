@@ -46,12 +46,10 @@ export default function SmartProject() {
                 </p>
               <p className={styles.metaSummary} data-intro="value">
                   Smart is een marketingconsultant die ondernemers helpt om op
-                  een slimme en authentieke manier zichtbaar te worden op
-                  social media. Voor dit merk maakte ik een complete visuele
-                  identiteit die professioneel aanvoelt, maar nooit
-                  afstandelijk. Het ontwerp is helder, modern en vriendelijk,
-                  precies zoals Smart zelf opereert: strategisch sterk, maar
-                  altijd persoonlijk.
+                  te vallen op social media. Voor dit merk maakte ik het logo
+                  en de complete huisstijl, van kleurgebruik tot
+                  visitekaartjes en posters. Het moest er professioneel
+                  uitzien, maar ook persoonlijk blijven.
                 </p>
               </div>
             </div>
@@ -65,9 +63,11 @@ export default function SmartProject() {
                 Concept
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Smart wil opvallen tussen de standaard marketingpraatjes. De
-                huisstijl draait om één belofte: &ldquo;Stand Out. Be
-                Smart.&rdquo;
+                Als je anderen helpt om op te vallen, moet je dat zelf ook
+                doen. Daar draait de hele huisstijl om: &ldquo;Stand Out. Be
+                Smart.&rdquo; De stijl moest zakelijk genoeg zijn voor
+                ondernemers, maar wel opvallen tussen alles wat er op social
+                media voorbijkomt.
               </SplitReveal>
             </div>
 
@@ -97,15 +97,18 @@ export default function SmartProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Het logo is een S waarin een tekstballon zit, met drie puntjes
-                alsof er net iets slims gezegd gaat worden. Uit die vorm
-                ontstond een patroon dat terugkomt op visitekaartjes, posters
-                en social media. Donkergroen zorgt voor rust en vertrouwen,
-                felroze en lichtgroen voor energie. Een typemachineletter
-                geeft de teksten een eerlijk en persoonlijk gevoel. Alles is
-                gemaakt om op elk formaat te werken, van een klein
-                profielplaatje tot een complete website met de diensten van
-                Smart.
+                In de S van het logo is een tekstballon met drie puntjes
+                verwerkt. Die staat symbool voor hoe Smart communiceert, met
+                klanten en online. De tekstballon komt overal terug, soms
+                vervormd tot een hart of een klavertje, van visitekaartjes tot
+                social media. Donkergroen en wit staan voor zakelijkheid en
+                professionaliteit. Felgroen en felroze zorgen juist voor een
+                vriendelijke, persoonlijke uitstraling die meteen opvalt. De
+                drie lettertypes hebben elk een eigen rol: Nethead is modern
+                en digitaal en Panel Sans is vrolijk en leest fijn bij langere
+                teksten. Input Serif doet denken aan een oude typemachine en
+                staat voor de traditionele methode waarmee Smart klanten laat
+                groeien.
               </SplitReveal>
             </div>
 
