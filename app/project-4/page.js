@@ -45,12 +45,12 @@ export default function BanditBarsProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Bandit Bars is een zelf bedacht merk voor een proteïnereep
-                  van beef jerky. De naam, de dollar in het logo en het
-                  woestijnlandschap bij zonsondergang geven de verpakking een
-                  stoer wildwestgevoel. De voedingswaarden staan groot en
-                  duidelijk in beeld, zodat je in één oogopslag ziet wat je
-                  krijgt: veel eiwit, weinig suiker.
+                  Bandit Bars is een unieke proteïnereep van beef jerky met
+                  een rustige maar stoere uitstraling. Voor dit merk maakte ik
+                  de naam, het logo, de drukklare verpakkingen en de content
+                  voor social media. Bandit Bars is nergens bang voor en heeft
+                  niks te verbergen, ook niet als het om de ingrediënten en
+                  voedingswaarden gaat.
                 </p>
               </div>
             </div>
@@ -70,11 +70,12 @@ export default function BanditBarsProject() {
                 Concept
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Bandit Bars ziet eruit als een stel bandieten, maar neemt zijn
-                ingrediënten serieus. Dat idee zit in alles: &ldquo;We steal
-                your hunger, not your health.&rdquo; Waar andere repen hun
-                kleine lettertjes liever verstoppen, vertelt deze verpakking
-                gewoon eerlijk wat erin zit.
+                Achter het merk zit het verhaal van een oude bandiet die
+                opgroeide in Amerika en nu iets goeds met zijn leven wil doen.
+                In de supermarkt zag hij genoeg proteïnerepen en genoeg beef
+                jerky, maar nooit samen in één reep. Dus maakte hij die zelf.
+                Het enige wat hij nu nog steelt, is je honger: &ldquo;We steal
+                your hunger, not your health.&rdquo;
               </SplitReveal>
             </div>
 
@@ -105,12 +106,15 @@ export default function BanditBarsProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Er zijn twee smaken, met hetzelfde landschap op een ander
-                moment van de dag: Original in de warme woestijnzon en Hot
-                Pepper in het paars van de nacht. Zo herken je de smaak
-                meteen, maar blijft het duidelijk één merk. De verpakking is
-                volledig uitgewerkt, met voor- en achterkant, snijtekens,
-                vouwlijnen, afloop en een kleurbalk. Klik op de printer om het
+                De dollar in het logo verwijst naar zijn verleden als boef,
+                het landschap op de verpakking naar de plek waar hij
+                opgroeide. Original is de woestijn uit zijn jeugd, warm en bij
+                zonsondergang. Hot Pepper staat voor de nacht. Dan sloeg de
+                bandiet het vaakst zijn slag, tot hij zijn vingers brandde aan
+                zijn slechte daden. Dat vuur proef je terug in elke hap Hot
+                Pepper. De voedingswaarden staan groot op de verpakking, omdat
+                Bandit Bars daar trots op is. Zo zie je direct wat je krijgt:
+                veel eiwit en weinig suiker. Klik op de printer om het
                 drukbestand te bekijken.
               </SplitReveal>
             </div>
