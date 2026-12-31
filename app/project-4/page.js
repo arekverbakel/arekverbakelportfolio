@@ -74,8 +74,7 @@ export default function BanditBarsProject() {
                 ingrediënten serieus. Dat idee zit in alles: &ldquo;We steal
                 your hunger, not your health.&rdquo; Waar andere repen hun
                 kleine lettertjes liever verstoppen, vertelt deze verpakking
-                gewoon eerlijk wat erin zit. Een boef die niets te verbergen
-                heeft.
+                gewoon eerlijk wat erin zit.
               </SplitReveal>
             </div>
 

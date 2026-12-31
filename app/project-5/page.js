@@ -56,8 +56,8 @@ export default function WwvStandProject() {
                   Tijdens mijn stage bij een marketingbureau werkte ik mee aan
                   het ontwerp van hun stand voor de Webwinkel Vakdagen (WWV).
                   Ruwe AI-beelden bewerkte ik in Photoshop tot geloofwaardige
-                  foto&rsquo;s op doeken tot zes meter breed, helemaal in de
-                  stijl van het bedrijf.
+                  foto’s op doeken tot zes meter breed, helemaal in de stijl
+                  van het bedrijf.
                 </p>
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function WwvStandProject() {
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
                 De AI-beelden waren nog lang niet klaar om te printen. Ik
-                zette logo&rsquo;s en rugnummers op shirts, sokken en stoelen,
+                zette logo’s en rugnummers op shirts, sokken en stoelen,
                 bouwde onderdelen opnieuw op en maakte gezichten, verhoudingen
                 en licht realistischer. Op dit formaat zie je elk foutje
                 terug, dus elk detail telde. Daarna hielp ik ook mee met het

@@ -67,10 +67,7 @@ export default function SmartProject() {
               <SplitReveal as="p" className={styles.text}>
                 Smart wil opvallen tussen de standaard marketingpraatjes. De
                 huisstijl draait om één belofte: &ldquo;Stand Out. Be
-                Smart.&rdquo; Het logo is een S die tegelijk een tekstballon
-                is, met drie puntjes alsof er net iets slims gezegd gaat
-                worden. Zo vertelt het logo meteen waar Smart voor staat:
-                communicatie, maar dan slimmer.
+                Smart.&rdquo;
               </SplitReveal>
             </div>
 
@@ -100,13 +97,15 @@ export default function SmartProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Uit de vorm van de S ontstond een patroon dat terugkomt op
-                visitekaartjes, posters en social media. Donkergroen zorgt
-                voor rust en vertrouwen, felroze en lichtgroen voor energie.
-                Een typemachineletter geeft de teksten een eerlijk en
-                persoonlijk gevoel. Alles is gemaakt om op elk formaat te
-                werken, van een klein profielplaatje tot een complete website
-                met de diensten van Smart.
+                Het logo is een S waarin een tekstballon zit, met drie puntjes
+                alsof er net iets slims gezegd gaat worden. Uit die vorm
+                ontstond een patroon dat terugkomt op visitekaartjes, posters
+                en social media. Donkergroen zorgt voor rust en vertrouwen,
+                felroze en lichtgroen voor energie. Een typemachineletter
+                geeft de teksten een eerlijk en persoonlijk gevoel. Alles is
+                gemaakt om op elk formaat te werken, van een klein
+                profielplaatje tot een complete website met de diensten van
+                Smart.
               </SplitReveal>
             </div>
 
