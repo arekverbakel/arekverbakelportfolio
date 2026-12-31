@@ -53,11 +53,11 @@ export default function WwvStandProject() {
                   Samenvatting
                 </p>
               <p className={styles.metaSummary} data-intro="value">
-                  Tijdens mijn stage bij een marketingbureau werkte
-                  ik mee aan het ontwerp van hun stand voor de Webwinkel
-                  Vakdagen (WWV). Ruwe AI-beelden bewerkte ik in Photoshop tot
-                  geloofwaardige foto&rsquo;s op doeken tot zes meter breed,
-                  helemaal in de stijl van het bedrijf.
+                  Tijdens mijn stage bij een marketingbureau werkte ik mee aan
+                  het ontwerp van hun stand voor de Webwinkel Vakdagen (WWV).
+                  Ruwe AI-beelden bewerkte ik in Photoshop tot geloofwaardige
+                  foto&rsquo;s op doeken tot zes meter breed, helemaal in de
+                  stijl van het bedrijf.
                 </p>
               </div>
             </div>
@@ -95,12 +95,12 @@ export default function WwvStandProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                De AI-beelden waren nog lang niet klaar om te printen. Ik zette
-                logo&rsquo;s en rugnummers op shirts, sokken en stoelen,
-                bouwde onderdelen opnieuw op en maakte gezichten,
-                verhoudingen en licht realistischer. Op dit formaat zie je
-                elk foutje terug, dus elk detail telde. Daarna hielp ik ook
-                mee met het opbouwen en afbreken van de stand.
+                De AI-beelden waren nog lang niet klaar om te printen. Ik
+                zette logo&rsquo;s en rugnummers op shirts, sokken en stoelen,
+                bouwde onderdelen opnieuw op en maakte gezichten, verhoudingen
+                en licht realistischer. Op dit formaat zie je elk foutje
+                terug, dus elk detail telde. Daarna hielp ik ook mee met het
+                opbouwen en afbreken van de stand.
               </SplitReveal>
             </div>
 

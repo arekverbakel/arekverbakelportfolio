@@ -110,7 +110,7 @@ export default function BanditBarsProject() {
                 moment van de dag: Original in de warme woestijnzon en Hot
                 Pepper in het paars van de nacht. Zo herken je de smaak
                 meteen, maar blijft het duidelijk één merk. De verpakking is
-                helemaal uitgewerkt, met voor- en achterkant, snijtekens,
+                volledig uitgewerkt, met voor- en achterkant, snijtekens,
                 vouwlijnen, afloop en een kleurbalk. Klik op de printer om het
                 drukbestand te bekijken.
               </SplitReveal>

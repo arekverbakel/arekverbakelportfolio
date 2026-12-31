@@ -44,11 +44,11 @@ export default function BiljetProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Een zelf ontworpen bankbiljet van 200 euro, geïnspireerd door
-                  de complexe opbouw van bankbiljetten. Vol persoonlijke
-                  details, van mijn toenmalige Nissan Micra tot verwijzingen
-                  naar Uden, laat dit ontwerp zien hoe technische precisie en
-                  betekenis samenkomen in één beeld.
+                  Een zelf ontworpen bankbiljet van 200 euro, geïnspireerd
+                  door de complexe opbouw van echte biljetten. Vol
+                  persoonlijke details, van mijn toenmalige Nissan Micra tot
+                  verwijzingen naar Uden. Dit ontwerp laat zien hoe technische
+                  precisie en betekenis samenkomen in één beeld.
                 </p>
               </div>
             </div>
@@ -64,15 +64,14 @@ export default function BiljetProject() {
                 Concept
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Met dit project wilde ik mezelf opnieuw uitdagen met complex en
-                gedetailleerd werk. Moderne bankbiljetten worden steeds
-                ingewikkelder ontworpen, en dat maakte het interessant om er
-                zelf een te maken, volledig gepersonaliseerd. Ik koos bewust
-                niet voor een biljet van 100, 50 of 20 euro, maar voor het gele
-                biljet van 200: als symbool voor een nieuwe stap na het
-                afronden van mijn opleiding. Geel staat voor vreugde,
-                creativiteit en energie, precies wat ik in dit werk wilde
-                uitstralen.
+                Ik wilde mezelf uitdagen met complex en gedetailleerd werk.
+                Moderne bankbiljetten worden steeds ingewikkelder ontworpen,
+                en dat maakte het interessant om er zelf een te maken,
+                volledig gepersonaliseerd. Ik koos bewust niet voor een biljet
+                van 100, 50 of 20 euro, maar voor het gele biljet van 200. Als
+                symbool voor een nieuwe stap na mijn opleiding. Geel staat
+                voor vreugde, creativiteit en energie, precies wat ik in dit
+                werk wilde uitstralen.
               </SplitReveal>
             </div>
 
@@ -95,10 +94,10 @@ export default function BiljetProject() {
                 In het ontwerp zitten talloze persoonlijke details: mijn auto,
                 een kaart van Uden, mijn handtekening en kleine elementen die
                 je pas ziet als je beter kijkt. Mijn doel was om een complex
-                ontwerp van begin tot eind zelfstandig te maken, niet alleen
-                technisch kloppend, maar ook met symboliek en emotie. Dit
-                project laat mijn werk in Photoshop en Illustrator en mijn oog
-                voor precisie van hun beste kant zien.
+                ontwerp van begin tot eind zelfstandig te maken, technisch
+                kloppend en met symboliek. Dit project laat mijn werk in
+                Photoshop en Illustrator en mijn oog voor precisie van hun
+                beste kant zien.
               </SplitReveal>
             </div>
 

@@ -72,12 +72,11 @@ export default function HermanProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Voor dit stageproject bij Studio Giftig ontwikkelde ik een groot
-                  wandwerk rond een anatomisch skelet als uitgangspunt. Met
-                  behulp van een grid-transfertechniek werd de compositie
-                  stap voor stap opgebouwd: van ruwe schets tot volledig
-                  spraygeschilderde schedel. Het proces stond centraal net
-                  zoveel als het eindresultaat.
+                  Voor dit stageproject bij Studio Giftig maakte ik een groot
+                  wandwerk met een anatomisch skelet als uitgangspunt. Met een
+                  grid transfertechniek bouwde ik de compositie stap voor stap
+                  op: van ruwe schets tot volledig spraygeschilderde schedel.
+                  Het proces was net zo belangrijk als het eindresultaat.
                 </p>
               </div>
             </div>
@@ -103,14 +102,13 @@ export default function HermanProject() {
                 Concept
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Tijdens mijn stage bij Studio Giftig daagden ze me uit om een zo
-                gaaf en gedetailleerd mogelijk werk te maken, met dezelfde
-                technieken die zij zelf gebruiken. Mijn eerste idee was een
-                bloem, maar dat vonden de heren van Studio Giftig veel te
-                simpel. Zij kwamen met Herman: het skelet dat ze gebruiken om
-                houdingen en lichtinval te bepalen voor hun eigen
-                muurschilderingen. Een toepasselijk onderwerp, en meteen ook de
-                naam van dit werk.
+                Tijdens mijn stage bij Studio Giftig daagden de heren van
+                Studio Giftig me uit om een zo gedetailleerd mogelijk werk te
+                maken met de technieken die zij zelf gebruiken. Mijn eerste
+                idee was een bloem, maar dat vonden ze te simpel. Zij kwamen
+                met Herman: het skelet dat ze gebruiken om houdingen en
+                lichtinval te bepalen voor hun eigen muurschilderingen. Een
+                toepasselijk onderwerp, en meteen de naam van dit werk.
               </SplitReveal>
             </div>
 
@@ -125,15 +123,15 @@ export default function HermanProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Ik heb het ontwerp eerst in Photoshop voorbereid met een raster
-                en filters, en het daarna volledig met spuitbussen op hout
-                uitgewerkt. Met de schildjestechniek die ik bij Studio Giftig
-                leerde, kon ik extreem fijne lijnen maken, zonder kwast of
-                penseel. Na vier volledige werkdagen stond er een realistische,
-                gedetailleerde Herman die mijn eigen verwachtingen overtrof.
-                Het bewijs dat ik ook buiten de digitale wereld dezelfde
-                precisie en aandacht voor detail kan toepassen, en een van mijn
-                favoriete werken tot nu toe.
+                Ik bereidde het ontwerp eerst voor in Photoshop met een raster
+                en filters, en werkte het daarna volledig met spuitbussen op
+                hout uit. Met de schildjestechniek die ik bij Studio Giftig
+                leerde, kon ik extreem fijne lijnen maken zonder kwast. Na
+                vier volledige werkdagen stond er een realistische Herman die
+                mijn eigen verwachtingen overtrof. Het bewijs dat ik ook
+                buiten de digitale wereld dezelfde precisie en aandacht voor
+                detail kan toepassen. Een van mijn favoriete werken tot nu
+                toe.
               </SplitReveal>
             </div>
 
