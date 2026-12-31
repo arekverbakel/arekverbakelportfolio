@@ -73,12 +73,13 @@ export default function HermanProject() {
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
                   Voor dit stageproject bij Studio Giftig maakte ik een
-                  levensgrote schedel, geïnspireerd op het skelet dat Studio
-                  Giftig gebruikt voor compositie in hun muurschilderingen.
-                  Met een grid transfertechniek die ik van hen leerde, bouwde
-                  ik de schedel stap voor stap op: van ruwe schets tot
-                  volledig spraygeschilderd werk op hout. Het proces was net
-                  zo belangrijk als het eindresultaat.
+                  realistische schedel, geïnspireerd op het skelet dat Studio
+                  Giftig gebruikt om houdingen en lichtinval te bepalen in hun
+                  muurschilderingen. Met de schildjestechniek die ik van hen
+                  leerde, bouwde ik de schedel stap voor stap op: van ruwe
+                  schets tot een volledig kunstwerk op hout. Zonder kwast,
+                  alleen met spuitbussen. Het proces was net zo belangrijk als
+                  het eindresultaat.
                 </p>
               </div>
             </div>
@@ -109,8 +110,8 @@ export default function HermanProject() {
                 technieken die zij zelf gebruiken. Mijn eerste idee was een
                 bloem, maar dat vonden ze te simpel. Zij kwamen met Herman:
                 het skelet dat ze gebruiken om houdingen en lichtinval te
-                bepalen. Een toepasselijk onderwerp, en meteen de naam van dit
-                werk.
+                bepalen. Een toepasselijk onderwerp, en meteen de naam van
+                mijn werk.
               </SplitReveal>
             </div>
 
@@ -125,10 +126,8 @@ export default function HermanProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                Ik bereidde het ontwerp eerst voor in Photoshop met een raster
-                en werkte het daarna volledig uit met spuitbussen op hout. Met
-                de schildjestechniek die ik bij Studio Giftig leerde, kon ik
-                extreem fijne lijnen maken zonder kwast. Na vier volledige
+                Met de schildjestechniek die ik bij Studio Giftig leerde, kon
+                ik extreem fijne lijnen maken zonder kwast. Na vier volledige
                 werkdagen stond er een realistische Herman die mijn eigen
                 verwachtingen overtrof. Het bewijs dat ik ook buiten de
                 digitale wereld dezelfde precisie en aandacht voor detail kan
