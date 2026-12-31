@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import styles from "./ContactMenu.module.css";
 
-const EMAIL = "arekverbakelbusiness@gmail.com";
+const EMAIL = "arekverbakel@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/arek-verbakel-91885128a/";
 const OPEN_EVENT = "open-contact";
 

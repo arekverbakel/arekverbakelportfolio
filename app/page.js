@@ -54,7 +54,7 @@ export default function Home() {
         <div className={styles.portfolioHeader}>
           <SplitReveal as="h2">PORTFOLIO</SplitReveal>
           <SplitReveal as="span" className={styles.year}>
-            &apos;26
+            &apos;27
           </SplitReveal>
         </div>
 

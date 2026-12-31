@@ -15,7 +15,7 @@ export default function Header() {
         </div>
         <div className={`${styles.textBlock} ${styles.availability}`}>
           <p className={styles.label}>Beschikbaar als freelancer</p>
-          <p className={styles.value}>vanaf december 2026</p>
+          <p className={styles.value}>vanaf januari 2027</p>
         </div>
         <ContactButton className={styles.cta}>Contact opnemen</ContactButton>
       </div>
