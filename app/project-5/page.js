@@ -55,9 +55,9 @@ export default function WwvStandProject() {
               <p className={styles.metaSummary} data-intro="value">
                   Tijdens mijn stage bij een marketingbureau werkte ik mee aan
                   het ontwerp van hun stand voor de Webwinkel Vakdagen (WWV).
-                  Ruwe AI-beelden bewerkte ik in Photoshop tot geloofwaardige
-                  foto’s op doeken tot zes meter breed, helemaal in de stijl
-                  van het bedrijf.
+                  Ruwe AI beelden bewerkte ik in Photoshop tot geloofwaardige,
+                  drukklare foto’s op doeken tot zes meter breed, helemaal in
+                  de stijl van het bedrijf.
                 </p>
               </div>
             </div>
@@ -78,8 +78,8 @@ export default function WwvStandProject() {
               <SplitReveal as="p" className={styles.text}>
                 Van strategie tot scoren: de hele stand draait om voetbal. Op
                 de ene wand zit het team gespannen op de bank, op de andere
-                barst het publiek los. Je stapt vanuit de drukte van de beurs
-                zo het stadion binnen.
+                barst het publiek los. Je stapt vanuit de beurs zo het stadion
+                binnen.
               </SplitReveal>
             </div>
 
@@ -95,12 +95,12 @@ export default function WwvStandProject() {
                 Details
               </SplitReveal>
               <SplitReveal as="p" className={styles.text}>
-                De AI-beelden waren nog lang niet klaar om te printen. Ik
-                zette logo’s en rugnummers op shirts, sokken en stoelen,
-                bouwde onderdelen opnieuw op en maakte gezichten, verhoudingen
-                en licht realistischer. Op dit formaat zie je elk foutje
-                terug, dus elk detail telde. Daarna hielp ik ook mee met het
-                opbouwen en afbreken van de stand.
+                De AI beelden waren nog lang niet drukklaar. Ik zette logo’s
+                en iconen op shirts, sokken en stoelen, bouwde onderdelen
+                opnieuw op en maakte gezichten, verhoudingen en licht
+                realistischer. Op dit formaat zie je elk foutje terug, dus elk
+                detail telde. Daarna hielp ik ook mee met het opbouwen en
+                afbreken van de stand.
               </SplitReveal>
             </div>
 
