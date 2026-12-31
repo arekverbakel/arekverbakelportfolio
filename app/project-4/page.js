@@ -8,7 +8,7 @@ import DtpViewer from "@/components/DtpViewer";
 import styles from "./BanditBars.module.css";
 
 export const metadata = {
-  title: "Bandit Bars — Arek Verbakel",
+  title: "Banditbars — Arek Verbakel",
 };
 
 // BEGINNETJE — teksten zijn een eerste opzet, pas ze gerust aan.
@@ -19,7 +19,7 @@ export default function BanditBarsProject() {
         <ProjectIntro />
         <div className={styles.dark} data-intro="block">
           <h1 className={styles.title} data-intro="title">
-            BANDIT BARS
+            BANDITBARS
           </h1>
 
           <div className={styles.panel} data-intro="panel">
@@ -45,10 +45,10 @@ export default function BanditBarsProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Bandit Bars is een unieke proteïnereep van beef jerky met
+                  Banditbars is een unieke proteïnereep van beef jerky met
                   een rustige maar stoere uitstraling. Voor dit merk maakte ik
                   de naam, het logo, de drukklare verpakkingen en de content
-                  voor social media. Bandit Bars is nergens bang voor en heeft
+                  voor social media. Banditbars is nergens bang voor en heeft
                   niks te verbergen, ook niet als het om de ingrediënten en
                   voedingswaarden gaat.
                 </p>
@@ -60,8 +60,8 @@ export default function BanditBarsProject() {
               <DayNightImg
                 src="/images/bandit-bars-reep-voorkant.png"
                 nightSrc="/images/bandit-bars-reep-voorkant-nacht.png"
-                alt="Bandit Bars — voorkant van de verpakking op een bordeauxrode achtergrond"
-                nightAlt="Bandit Bars Hot Pepper — voorkant van de paarse verpakking op een lila achtergrond"
+                alt="Banditbars — voorkant van de verpakking op een bordeauxrode achtergrond"
+                nightAlt="Banditbars Hot Pepper — voorkant van de paarse verpakking op een lila achtergrond"
               />
             </div>
 
@@ -85,8 +85,8 @@ export default function BanditBarsProject() {
                 <DayNightImg
                   src="/images/bandit-bars-insta-post.png"
                   nightSrc="/images/bandit-bars-insta-post-nacht-v5.png"
-                  alt="Bandit Bars — Instagram-post met de voedingswaarden"
-                  nightAlt="Bandit Bars Hot Pepper — Instagram-post met de voedingswaarden in nachtkleuren"
+                  alt="Banditbars — Instagram-post met de voedingswaarden"
+                  nightAlt="Banditbars Hot Pepper — Instagram-post met de voedingswaarden in nachtkleuren"
                   sizes="(max-width: 640px) 50vw, 45vw"
                 />
               </div>
@@ -94,8 +94,8 @@ export default function BanditBarsProject() {
                 <DayNightImg
                   src="/images/bandit-bars-man-met-reep.png"
                   nightSrc="/images/bandit-bars-man-met-reep-nacht.png"
-                  alt="Bandit Bars — man houdt een aangebeten reep vast"
-                  nightAlt="Bandit Bars Hot Pepper — man houdt een aangebeten reep vast"
+                  alt="Banditbars — man houdt een aangebeten reep vast"
+                  nightAlt="Banditbars Hot Pepper — man houdt een aangebeten reep vast"
                   sizes="(max-width: 640px) 50vw, 45vw"
                 />
               </div>
@@ -113,7 +113,7 @@ export default function BanditBarsProject() {
                 bandiet het vaakst zijn slag, tot hij zijn vingers brandde aan
                 zijn slechte daden. Dat vuur proef je terug in elke hap Hot
                 Pepper. De voedingswaarden staan groot op de verpakking, omdat
-                Bandit Bars daar trots op is. Zo zie je direct wat je krijgt:
+                Banditbars daar trots op is. Zo zie je direct wat je krijgt:
                 veel eiwit en weinig suiker. Klik op de printer om het
                 drukbestand te bekijken.
               </SplitReveal>
@@ -124,8 +124,8 @@ export default function BanditBarsProject() {
               <DayNightImg
                 src="/images/bandit-bars-ontwerp-original-v3.png"
                 nightSrc="/images/bandit-bars-ontwerp-hot-pepper-v3.png"
-                alt="Bandit Bars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
-                nightAlt="Bandit Bars — volledig verpakkingsontwerp van de smaak Hot Pepper, met voor- en achterkant"
+                alt="Banditbars — volledig verpakkingsontwerp van de smaak Original, met voor- en achterkant"
+                nightAlt="Banditbars — volledig verpakkingsontwerp van de smaak Hot Pepper, met voor- en achterkant"
               />
             </div>
 
@@ -134,12 +134,12 @@ export default function BanditBarsProject() {
               <DayNightImg
                 src="/images/bandit-bars-verpakkingsmachine.png"
                 nightSrc="/images/bandit-bars-verpakkingsmachine-nacht.png"
-                alt="Bandit Bars — bedrukte folie op een verpakkingsmachine, met twee repen ervoor"
-                nightAlt="Bandit Bars Hot Pepper — bedrukte paarse folie op een verpakkingsmachine, met twee repen ervoor"
+                alt="Banditbars — bedrukte folie op een verpakkingsmachine, met twee repen ervoor"
+                nightAlt="Banditbars Hot Pepper — bedrukte paarse folie op een verpakkingsmachine, met twee repen ervoor"
               />
               <DtpViewer
                 src="/images/bandit-bars-dtp-v3.png"
-                alt="Bandit Bars — drukbestand van Hot Pepper en Original met snijtekens, vouwlijnen, afloop en kleurbalk"
+                alt="Banditbars — drukbestand van Hot Pepper en Original met snijtekens, vouwlijnen, afloop en kleurbalk"
               />
             </div>
 

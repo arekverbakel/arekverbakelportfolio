@@ -45,7 +45,7 @@ const SERVICES = [
       src: "/videos/bandit-bars-animatie.mp4",
       small: "/videos/bandit-bars-animatie-mobiel.mp4",
       still: "/images/bandit-bars-animatie-stilstaand.png",
-      label: "Animatie van de Bandit Bars-verpakking, van drukwerk en drukpers tot de ingepakte reep",
+      label: "Animatie van de Banditbars-verpakking, van drukwerk en drukpers tot de ingepakte reep",
     },
   },
   {
