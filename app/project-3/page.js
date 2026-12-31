@@ -44,11 +44,12 @@ export default function BiljetProject() {
                   Samenvatting
                 </p>
                 <p className={styles.metaSummary} data-intro="value">
-                  Een zelf ontworpen bankbiljet van 200 euro, geïnspireerd
-                  door de complexe opbouw van echte biljetten. Vol
-                  persoonlijke details, van mijn toenmalige Nissan Micra tot
-                  verwijzingen naar Uden. Dit ontwerp laat zien hoe details en
-                  betekenis samenkomen in één beeld.
+                  Een zelf ontworpen bankbiljet van 200 euro, gemaakt met een
+                  eigen Photoshopfilter en geïnspireerd door de complexe
+                  opbouw van echte biljetten. Vol persoonlijke details, van
+                  mijn toenmalige Nissan Micra tot verwijzingen naar Uden. Dit
+                  ontwerp laat zien hoe details en betekenis samenkomen in één
+                  beeld.
                 </p>
               </div>
             </div>
@@ -93,10 +94,11 @@ export default function BiljetProject() {
               <SplitReveal as="p" className={styles.text}>
                 In het ontwerp zitten talloze persoonlijke details: mijn auto,
                 een kaart van Uden, mijn handtekening en kleine elementen die
-                je pas ziet als je beter kijkt. Mijn doel was om een complex
-                ontwerp van begin tot eind zelfstandig te maken, details
-                kloppend en met symboliek. Dit project laat mijn werk in
-                Photoshop en Illustrator en mijn oog voor precisie van hun
+                je pas ziet als je beter kijkt. Speciaal voor dit biljet
+                bouwde ik mijn eigen filter in Photoshop. Mijn doel was om een
+                complex ontwerp van begin tot eind zelfstandig te maken,
+                details kloppend en met symboliek. Dit project laat mijn werk
+                in Photoshop en Illustrator en mijn oog voor precisie van hun
                 beste kant zien.
               </SplitReveal>
             </div>
