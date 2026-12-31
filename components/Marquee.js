@@ -1,15 +1,29 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./Marquee.module.css";
 
 /**
  * Doorlopende tekstregel (onderste regel van de projectkaarten).
  * - De tekst wordt op komma's gesplitst in losse termen.
  * - Zijn er te weinig termen om de regel te vullen, dan worden ze herhaald.
+ * - Beweegt alleen als hij in beeld is.
  * - Twee identieke helften die samen van rechts naar links schuiven = naadloze loop.
  */
 const MIN_CHARS = 90; // minimale lengte van één helft, zodat de kaart altijd vol is
 const SECONDS_PER_CHAR = 0.22; // snelheid: hoger = langzamer
 
 export default function Marquee({ text, className }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const track = ref.current;
+    const io = new IntersectionObserver(([e]) => track.classList.toggle(styles.running, e.isIntersecting), {
+      rootMargin: "100px",
+    });
+    io.observe(track.parentNode);
+    return () => io.disconnect();
+  }, []);
+
   const terms = text
     .split(",")
     .map((t) => t.trim())
@@ -40,7 +54,7 @@ export default function Marquee({ text, className }) {
   return (
     <div className={`${styles.marquee} ${className || ""}`}>
       <span className={styles.srOnly}>{text}</span>
-      <div className={styles.track} style={{ animationDuration: duration }} aria-hidden="true">
+      <div ref={ref} className={styles.track} style={{ animationDuration: duration }} aria-hidden="true">
         {group(true)}
         {group(true)}
       </div>

@@ -55,7 +55,7 @@ export default function SmartProject() {
             </div>
 
             <div className={styles.imageBlock}>
-              <Img src="/images/smart-poster.png" alt="SMART campagneposter" />
+              <Img priority src="/images/smart-poster.png" alt="SMART campagneposter" />
             </div>
 
             <div className={styles.textRow}>

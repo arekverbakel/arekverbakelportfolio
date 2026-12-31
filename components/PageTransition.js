@@ -7,6 +7,7 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { buildSnapshot, tearTransition, slideTransition } from "./pageTransitions";
 import { startPageTransition, signalPageReveal } from "@/lib/pageReveal";
 import { PROJECTS } from "@/lib/projects";
+import { warmPage, visibleImagesReady } from "@/lib/pageHeroes";
 
 // ▼ Kies hier de pagina-overgang:
 //   "tear"  = pagina wordt afgescheurd (hoofdkeuze)
@@ -16,6 +17,7 @@ const SPEED = 1; // hoger = sneller
 // Overal dezelfde kant:  1 = scheurt rechtsboven los en valt links weg
 //                       -1 = andersom
 const SIDE = 1;
+const PHOTO_WAIT = 700; // ms: zo lang mag het blaadje blijven hangen tot de bovenste foto klaar is
 const TOO_LONG = 5000; // ms: nieuwe pagina dan nog niet binnen? Dan gewoon rechtstreeks openen
 // Pagina's ZONDER overgang: het beeld klapt er in één keer in, als een echte crash
 export const HARD_CUT = ["/FOUT_404"];
@@ -45,16 +47,28 @@ export default function PageTransition({ children }) {
   const target = useRef(null); // pagina waar we nu naartoe gaan
   const queued = useRef(null); // klik tijdens een lopende overgang: daarna meteen doen
 
-  // Alle pagina's klaarzetten, met steeds een pauze ertussen (alles tegelijk hapert)
+  // Alle pagina's klaarzetten, met steeds een pauze ertussen (alles tegelijk hapert).
+  // Daarna ook hun bovenste foto, één voor één (niet bij databesparing).
   useEffect(() => {
     let stopped = false;
     let timer;
     const next = (i) => {
-      if (stopped || i >= PAGES.length) return;
+      if (stopped) return;
+      if (i >= PAGES.length) {
+        const net = navigator.connection;
+        if (!net?.saveData && !/2g/.test(net?.effectiveType ?? "")) photos(0);
+        return;
+      }
       try {
         router.prefetch(PAGES[i]);
       } catch {}
       timer = setTimeout(() => whenIdle(() => next(i + 1)), 150);
+    };
+    const photos = (i) => {
+      if (stopped || i >= PAGES.length) return;
+      warmPage(PAGES[i]).then(() => {
+        timer = setTimeout(() => whenIdle(() => photos(i + 1)), 100);
+      });
     };
     timer = setTimeout(() => whenIdle(() => next(0)), 1000);
     return () => {
@@ -159,7 +173,7 @@ export default function PageTransition({ children }) {
     clearTimeout(safety.current);
     // Even wachten tot de nieuwe pagina echt opgebouwd en getekend is; het
     // blaadje hangt zolang te schommelen
-    if (current.current) twoFrames().then(markReady);
+    if (current.current) twoFrames().then(() => visibleImagesReady(PHOTO_WAIT)).then(markReady);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { HARD_CUT, usePageTransition } from "./PageTransition";
 import { preloadCrashPage } from "@/lib/crashVideo";
+import { warmPage } from "@/lib/pageHeroes";
 
 export default function TransitionLink({ href, className, tabIndex, children }) {
   const navigate = usePageTransition();
@@ -14,6 +15,7 @@ export default function TransitionLink({ href, className, tabIndex, children }) 
     try {
       router.prefetch(href);
       if (HARD_CUT.includes(href)) preloadCrashPage();
+      else warmPage(href, "high");
     } catch {}
   };
 

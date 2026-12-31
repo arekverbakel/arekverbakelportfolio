@@ -58,6 +58,7 @@ export default function BanditBarsProject() {
             {/* Eerste foto: de reep */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
               <DayNightImg
+                priority
                 src="/images/bandit-bars-reep-voorkant.png"
                 nightSrc="/images/bandit-bars-reep-voorkant-nacht.png"
                 alt="Banditbars — voorkant van de verpakking op een bordeauxrode achtergrond"

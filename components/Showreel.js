@@ -208,8 +208,10 @@ export function ShowreelGrow() {
         onRefresh: measure,
       });
 
+      const END = "translate3d(0.00px, 0.00px, 0) scale(1.0000)";
       const draw = () => {
         const p = trigger.progress;
+        if (p === 1 && x === 0 && last === END) return; // voorbij gescrold: niks te doen
         const scale = startScale + (1 - startScale) * p;
         const max = room * (1 - p);
         x += (gsap.utils.clamp(-max, max, mouse * max) - x) * FOLLOW;

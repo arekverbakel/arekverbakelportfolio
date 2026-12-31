@@ -56,7 +56,7 @@ export default function BiljetProject() {
 
             {/* Eerste foto: het biljet op tafel */}
             <div className={`${styles.imageBlock} ${styles.hero}`}>
-              <Img src="/images/project-200.png" alt="€200 — bankbiljet ontwerp" />
+              <Img priority src="/images/project-200.png" alt="€200 — bankbiljet ontwerp" />
             </div>
 
             {/* Tekst 1 */}

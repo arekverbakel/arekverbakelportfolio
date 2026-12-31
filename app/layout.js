@@ -12,9 +12,9 @@ import PageTransition from "@/components/PageTransition";
 // afhangt van Google tijdens het deployen.
 const inter = localFont({
   src: [
-    { path: "./fonts/Inter-Regular.woff", weight: "400", style: "normal" },
-    { path: "./fonts/Inter-SemiBold.woff", weight: "600", style: "normal" },
-    { path: "./fonts/Inter-Bold.woff", weight: "700", style: "normal" },
+    { path: "./fonts/Inter-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Inter-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Inter-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-inter",
   display: "swap",
@@ -23,6 +23,8 @@ const inter = localFont({
 // Webproject van Adobe Fonts (voor Lores 15 in de diensten-blokjes).
 // Laadt het niet, dan worden de blokjes gewoon in Inter getoond.
 const ADOBE_FONTS_ID = "sjc2ukc";
+// Ophalen zonder dat de pagina erop wacht: is Adobe traag, dan staat je site er toch al.
+const LOAD_ADOBE = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.onload=function(){l.media="all"};l.href="https://use.typekit.net/${ADOBE_FONTS_ID}.css";document.head.appendChild(l)})()`;
 
 export const metadata = {
   title: "Arek Verbakel — Mediavormgever",
@@ -34,9 +36,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="nl" className={inter.variable}>
       <body>
-        {ADOBE_FONTS_ID ? (
-          <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_ID}.css`} />
-        ) : null}
+        {ADOBE_FONTS_ID ? <script dangerouslySetInnerHTML={{ __html: LOAD_ADOBE }} /> : null}
         <Loader />
         <PageTransition>
           <Header />

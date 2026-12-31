@@ -336,7 +336,7 @@ export default function LiquidReveal({ src, alt, animation, children }) {
 
   return (
     <div ref={wrapRef} className={styles.wrap}>
-      <Img src={src} alt={alt} draggable="false" />
+      <Img priority src={src} alt={alt} draggable="false" />
       <span ref={hintRef} className={styles.hint}>
         {children}
       </span>

@@ -3,8 +3,9 @@ import Marquee from "./Marquee";
 import styles from "./ProjectCard.module.css";
 import Img from "./Img";
 import CrashScreen from "./CrashScreen";
+import { CARD_SIZES } from "@/lib/imageUrl";
 
-export default function ProjectCard({ project, sizes = "(max-width: 640px) 100vw, 50vw", tabIndex }) {
+export default function ProjectCard({ project, sizes = CARD_SIZES, tabIndex, priority }) {
   return (
     <TransitionLink href={project.slug} className={styles.card} tabIndex={tabIndex}>
       <div className={`${styles.cardImage} ${project.pixels ? styles.pixels : ""}`}>
@@ -13,6 +14,7 @@ export default function ProjectCard({ project, sizes = "(max-width: 640px) 100vw
           alt={project.title}
           sizes={sizes}
           raw={project.pixels}
+          priority={priority}
           style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
         />
         {project.glitch && <CrashScreen src={project.image} className={styles.crash} />}

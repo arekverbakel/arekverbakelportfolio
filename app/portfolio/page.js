@@ -22,8 +22,8 @@ export default function PortfolioPage() {
 
       <div className={styles.panel}>
         <div className={styles.grid}>
-          {PROJECTS.map((project) => (
-            <ProjectCard project={project} key={project.slug} />
+          {PROJECTS.map((project, i) => (
+            <ProjectCard project={project} key={project.slug} priority={i < 2} />
           ))}
         </div>
       </div>

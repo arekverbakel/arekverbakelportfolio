@@ -13,7 +13,12 @@
 .track {
   display: inline-flex;
   width: max-content;
-  animation: marquee linear infinite;
+  animation: marquee linear infinite paused;
+}
+
+/* alleen in beeld (Marquee.js) */
+.running {
+  animation-play-state: running;
   will-change: transform;
 }
 

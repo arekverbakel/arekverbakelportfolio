@@ -190,7 +190,7 @@ export default function OtherProjects({ current }) {
         </SplitReveal>
       </div>
 
-      <div ref={beltRef} className={styles.belt}>
+      <div ref={beltRef} className={styles.belt} data-samen>
         <div ref={trackRef} className={styles.track}>
           {cards("a", false, false)}
           {cards("b", true, true)}

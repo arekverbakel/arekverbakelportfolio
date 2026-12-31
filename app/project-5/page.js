@@ -66,7 +66,7 @@ export default function WwvStandProject() {
             <div className={styles.quad}>
               {DOEKEN.map((doek) => (
                 <div key={doek.src} className={styles.imageBlock}>
-                  <Img src={doek.src} alt={doek.alt} sizes="(max-width: 640px) 60vw, (min-width: 1280px) 700px, 60vw" />
+                  <Img priority src={doek.src} alt={doek.alt} sizes="(max-width: 640px) 60vw, (min-width: 1280px) 700px, 60vw" />
                 </div>
               ))}
             </div>

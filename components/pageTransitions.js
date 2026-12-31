@@ -129,6 +129,7 @@ export function buildSnapshot() {
         });
         continue; // niet verder kijken binnen iets dat toch verborgen is
       }
+      if (c.tagName === "IMG") c.loading = "eager"; // anders laadt de kopie te laat: leeg vlak
       if (c.tagName === "IMG" && r.currentSrc) {
         // zichtbare foto: precies de versie die al geladen is
         c.removeAttribute("srcset");

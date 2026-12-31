@@ -183,19 +183,19 @@ function toTop() {
   else window.scrollTo(0, 0);
 }
 
-export function DayNightImg({ src, nightSrc, alt, nightAlt, sizes }) {
+export function DayNightImg({ src, nightSrc, alt, nightAlt, sizes, priority }) {
   const { night, ready } = useContext(Context);
   return (
     <div className={styles.stack}>
       <div className={`${styles.layer} ${night ? styles.off : ""}`} aria-hidden={night} data-day>
-        <Img src={src} alt={alt} sizes={sizes} />
+        <Img src={src} alt={alt} sizes={sizes} priority={priority} />
       </div>
       <div
         className={`${styles.layer} ${night ? "" : styles.off}`}
         aria-hidden={!night}
         data-night
       >
-        {ready && <Img src={nightSrc} alt={nightAlt} sizes={sizes} />}
+        {ready && <Img src={nightSrc} alt={nightAlt} sizes={sizes} loading="eager" />}
       </div>
     </div>
   );
