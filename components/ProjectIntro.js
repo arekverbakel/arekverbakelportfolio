@@ -20,6 +20,8 @@ import { chipAnimate, settle } from "@/lib/chipAnimation";
 const START = 0.15; // pauze (sec) nadat het afgescheurde blaadje begint te vallen
 const EASE = "expo.out"; // = cubic-bezier(.16,1,.3,1), dezelfde als itsjay.us
 const DURATION = 1;
+// Telefoon: teksten rustiger laten opkomen (de blokken blijven gelijk)
+const PHONE_TEXT = { ease: "power3.out", duration: 1.4 };
 const STEP = {
   block: 0, // zwart vak
   panel: 0.1, // grijs vak
@@ -55,9 +57,11 @@ export default function ProjectIntro() {
     // Loopt op de grafische chip (chipAnimation.js), dus blijft soepel terwijl de
     // telefoon nog bezig is met de foto's en de rest van de pagina.
     const running = [];
+    const phone = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const play = (els, step, pose, end) =>
       els.forEach((el) => {
-        const a = chipAnimate(el, pose, { duration: DURATION, ease: EASE, delay: START + step });
+        const speed = phone && pose === text ? PHONE_TEXT : { ease: EASE, duration: DURATION };
+        const a = chipAnimate(el, pose, { ...speed, delay: START + step });
         settle(a, el, end);
         running.push(a);
       });

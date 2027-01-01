@@ -26,7 +26,7 @@
   white-space: nowrap;
 }
 
-/* Deze laag schuift mee bij het scrollen (computer: FooterWordmark.js) */
+/* Deze laag beweegt (FooterWordmark.js) */
 .wordmarkInner {
   display: block;
   will-change: transform;
@@ -36,36 +36,11 @@
 .far .blur {
   display: none;
 }
-.far .glass {
+.far .pane {
   clip-path: none;
 }
 .far .wordmarkInner {
   will-change: auto;
-}
-
-/* Telefoon: de browser schuift de naam zelf mee, precies gelijk met je vinger.
-   Kan een (oude) telefoon dit niet, dan staat de naam gewoon stil. */
-@supports (animation-timeline: view()) {
-  @media not all and (hover: hover) and (pointer: fine) {
-    .footer {
-      view-timeline: --footer block;
-    }
-    .wordmarkInner {
-      animation: naam-schuift linear both;
-      animation-timeline: --footer;
-      animation-range: entry 0% entry 100%;
-    }
-  }
-}
-
-/* 266px = 0,4 (DISTANCE) x de hoogte van de footer op de telefoon */
-@keyframes naam-schuift {
-  from {
-    transform: translate3d(0, -266px, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
 }
 
 /* De wazige naam in een blok. De blur is een schaduw van de letters: die wordt
@@ -105,19 +80,28 @@
   grid-area: contact;
 }
 
-/* Bevroren glas-effect: ondoorzichtig blok met daarin de wazige naam.
-   clip-path knipt die naam af op de rand van het blok (met ronde hoeken). */
 .glass {
-  display: flex;
-  align-items: flex-end;
-  padding: var(--gap);
+  display: grid;
+  border-radius: var(--radius);
+}
+
+/* Het glas zelf: ondoorzichtig vlak met daarin de wazige naam.
+   clip-path knipt die naam af op de rand (met ronde hoeken).
+   Geen position: de naam meet vanaf .wrap (zie .grid). */
+.pane {
+  grid-area: 1 / 1;
   border-radius: var(--radius);
   background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.35); /* subtiel wit randje */
   clip-path: inset(0 round var(--radius));
-  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .label {
+  grid-area: 1 / 1;
+  position: relative; /* boven het glas */
+  align-self: end;
+  justify-self: start;
+  padding: calc(var(--gap) + 1px); /* + het randje */
   font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 600;
   color: var(--color-darkest);
@@ -131,7 +115,8 @@
   .wordmark {
     top: 56%; /* midden van het Portfolio-blok */
     transform: translate(-50%, -50%);
-    font-size: 85px; /* exacte waarde uit Figma */
+    /* 85px = waarde uit Figma. Smaller scherm: krimpt mee, zodat hij binnen het blok blijft */
+    font-size: min(85px, (100vw - 2 * var(--section-padding-x)) * 0.243);
     white-space: normal;
   }
 
@@ -150,7 +135,7 @@
   }
 
   .label {
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 600;
   }
 }

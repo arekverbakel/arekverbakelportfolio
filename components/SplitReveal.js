@@ -16,6 +16,11 @@ if (typeof window !== "undefined") {
 // regel pas na seconden). "early" = zo ver onder het scherm begint hij al. De computer blijft op 1,6 s / 0,18 s / top 85%.
 const PHONE = { early: "5%", duration: 1.2, stagger: 0.12, STAGGER_TOTAL: 0.6 };
 
+// ▼ Telefoon, teksten op de projectpagina's. Elke regel begint pas als je hem echt ziet
+// ("inside" = zo ver binnen het scherm), zodat je de hele beweging meekrijgt.
+// "maxWait" = langer hoeft een regel nooit op de vorige te wachten, ook niet bij snel scrollen.
+const PROJECT = { inside: "-5%", duration: 1.5, stagger: 0.13, maxWait: 0.5 };
+
 /**
  * Splitst de tekst in regels en laat elke regel omhoog "in beeld schuiven"
  * zodra hij in het scherm scrolt — zelfde principe als de GSAP
@@ -63,6 +68,15 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
     const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     // Telefoon: via de grafische chip. Computer: gewoon via GSAP, want daar rekent
     // het soepele scrollen toch al elk beeldje en is GSAP lichter (gemeten).
+    const rise = (line, duration, delay) => {
+      const a = chipAnimate(
+        line,
+        (p) => ({ opacity: p, transform: `translate3d(0, ${110 * (1 - p)}%, 0)` }),
+        { duration, ease: "power3.out", delay }
+      );
+      settle(a, line, { opacity: "1", transform: "translate(0%, 0%)" });
+      running.push(a);
+    };
     const play = () => {
       if (desktop) {
         tween = gsap.to(split.lines, {
@@ -76,18 +90,28 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
         return;
       }
       const step = Math.min(PHONE.stagger, PHONE.STAGGER_TOTAL / split.lines.length);
-      split.lines.forEach((line, i) => {
-        const a = chipAnimate(
-          line,
-          (p) => ({ opacity: p, transform: `translate3d(0, ${110 * (1 - p)}%, 0)` }),
-          { duration: PHONE.duration, ease: "power3.out", delay: i * step }
-        );
-        settle(a, line, { opacity: "1", transform: "translate(0%, 0%)" });
-        running.push(a);
-      });
+      split.lines.forEach((line, i) => rise(line, PHONE.duration, i * step));
     };
     let io;
     const cancel = whenPageVisible(() => {
+      if (!desktop && el.closest("article")) {
+        // Projectpagina op de telefoon: regel voor regel, op het moment dat je hem ziet
+        let next = 0; // wanneer de volgende regel mag beginnen (ms)
+        io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              io.unobserve(e.target);
+              const now = performance.now();
+              const start = Math.min(Math.max(now, next), now + PROJECT.maxWait * 1000);
+              next = start + PROJECT.stagger * 1000;
+              rise(split.lines[wrappers.indexOf(e.target)], PROJECT.duration, (start - now) / 1000);
+            }),
+          { rootMargin: `0px 0px ${PROJECT.inside} 0px` }
+        );
+        wrappers.forEach((w) => io.observe(w));
+        return;
+      }
       if (!desktop) {
         // Telefoon: de browser meldt zelf wanneer de tekst in beeld komt. ScrollTrigger
         // onthoudt posities van voor het laden en was op projectpagina's ~100px te laat.

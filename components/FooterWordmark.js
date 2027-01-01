@@ -2,11 +2,14 @@
 
 import { useEffect } from "react";
 import gsap from "gsap";
+import { chipAnimate, settle } from "@/lib/chipAnimation";
 import styles from "./Footer.module.css";
 
 // Hoe ver de naam meeschuift, als deel van de hoogte van de footer (hoger = meer).
-// Zelfde getal staat als --distance in Footer.module.css (telefoon).
 const DISTANCE = 0.4;
+
+// ▼ Telefoon: de naam glijdt één keer op zijn plek zodra de footer in beeld komt.
+const PHONE = { visible: 0.25, duration: 1.6, ease: "power3.out" }; // visible = zoveel van de footer zie je dan al
 
 /**
  * "Arek Verbakel" groot in de footer. Wordt 5x gebruikt:
@@ -25,16 +28,59 @@ export function Wordmark({ blur = false }) {
 }
 
 /**
- * Laat de naam meeschuiven bij het scrollen (parallax) op de COMPUTER.
- * Op de telefoon doet de browser dit zelf, met CSS (zie Footer.module.css):
- * dan loopt het precies gelijk met je vinger.
+ * Telefoon: hier hangt de naam bewust NIET aan het scrollen. Vijf lagen die elk beeldje
+ * je vinger moeten volgen lopen op een iPhone uit de pas, en dat zie je als geglitch.
+ * Nu krijgen ze samen één beweging mee die vanzelf afloopt, hoe je ook scrollt.
+ * Footer helemaal uit beeld = weer klaar voor de volgende keer.
+ */
+function slideOnce(box, items) {
+  let running = [];
+  let waiting = false;
+  const offset = () => -Math.round(box.offsetHeight * DISTANCE);
+  const reset = () => {
+    running.forEach((a) => a.cancel());
+    running = [];
+    const y = offset();
+    items.forEach((el) => (el.style.transform = `translate3d(0, ${y}px, 0)`));
+    waiting = true;
+  };
+  const play = () => {
+    waiting = false;
+    const y = offset();
+    running = items.map((el) => {
+      const a = chipAnimate(el, (p) => ({ transform: `translate3d(0, ${y * (1 - p)}px, 0)` }), PHONE);
+      settle(a, el, { transform: "translate3d(0, 0, 0)" });
+      return a;
+    });
+    // Alle vijf exact tegelijk, anders loopt wazig niet gelijk met scherp
+    const now = document.timeline.currentTime;
+    running.forEach((a) => (a.startTime = now));
+  };
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) reset();
+      else if (waiting && e.intersectionRatio >= PHONE.visible) play();
+    },
+    { threshold: [0, PHONE.visible] }
+  );
+  reset();
+  io.observe(box);
+  return () => {
+    io.disconnect();
+    running.forEach((a) => a.cancel());
+  };
+}
+
+/**
+ * Laat de naam bewegen. Computer: schuift mee met het scrollen (parallax).
+ * Telefoon: glijdt op zijn plek als de footer in beeld komt (slideOnce).
  */
 export default function FooterMotion() {
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const items = [...document.querySelectorAll("#smooth-wrapper [data-wordmark]")];
     const box = items[0]?.closest("footer");
     if (!box) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return slideOnce(box, items);
     let last = null;
 
     const update = () => {
