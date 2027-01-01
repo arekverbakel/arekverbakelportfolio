@@ -50,4 +50,9 @@
   .aboutText p {
     font-size: 32px;
   }
+  /* Elke zin op een nieuwe regel, en de regels ongeveer even lang (geen los woordje) */
+  .sentence {
+    display: block;
+    text-wrap: balance;
+  }
 }

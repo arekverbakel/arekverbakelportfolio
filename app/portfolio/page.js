@@ -12,9 +12,6 @@ export default function PortfolioPage() {
   return (
     <section className={`container ${styles.wrap}`}>
       <div className={styles.header}>
-        <SplitReveal as="p" className={styles.range}>
-          [2024-2027]
-        </SplitReveal>
         <div className={styles.headerText}>
           <SplitReveal as="h1">PORTFOLIO</SplitReveal>
         </div>

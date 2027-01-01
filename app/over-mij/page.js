@@ -16,14 +16,14 @@ const TIMELINE = [
     role: "Freelance Mediavormgever",
     period: "2025 - Heden",
     description:
-      "Bij Studio Springtime spring ik bij op creatieve opdrachten. Ik werk mee aan verschillende projecten en vertaal ideeën naar ontwerpen die kloppen.",
+      "Samen met Studio Springtime werk ik aan verschillende projecten. Van idee tot eindontwerp help ik mee om dingen strak en herkenbaar te maken.",
   },
   {
     title: "Mediavormgever",
     role: "MBO 4 Diploma",
     period: "2021 - 2025",
     description:
-      "Diploma MBO 4 Mediavormgeving behaald aan het SintLucas. Daar legde ik de basis voor mijn creatieve en technische skills.",
+      "Diploma MBO 4 Mediavormgeving behaald aan het SintLucas. Hier legde ik de basis voor mijn creatieve en technische skills.",
   },
   {
     title: "Stage Studio Giftig",

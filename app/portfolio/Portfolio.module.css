@@ -9,13 +9,6 @@
   padding-right: var(--gap);
 }
 
-.range {
-  display: block;
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 0;
-}
-
 .headerText {
   display: flex;
   justify-content: space-between;
@@ -58,10 +51,6 @@
   .headerText h1,
   .year {
     font-size: 40px;
-  }
-
-  .range {
-    font-size: 16px;
   }
 
   .grid {

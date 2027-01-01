@@ -12,10 +12,12 @@ export default function About() {
       <div className={styles.aboutText}>
         <SplitReveal as="h2">WIE IS DIE MEDIAVORMGEVER?</SplitReveal>
         <SplitReveal as="p">
-          Creëren is wat ik doe. Digitaal, op papier, of ergens daartussen.
-          Ik zoek constant naar nieuwe vormen en ideeën die mijn werk sterker
-          maken. Energie haal ik uit bedenken, maken en oplossen. Het liefst
-          iets dat ik nog moet ontdekken.
+          {/* Elke zin apart: op de telefoon begint hij op een nieuwe regel */}
+          <span className={styles.sentence}>Creëren is wat ik doe.</span>{" "}
+          <span className={styles.sentence}>Digitaal, op papier, of ergens daartussen.</span>{" "}
+          <span className={styles.sentence}>Ik zoek constant naar nieuwe vormen en ideeën die mijn werk sterker maken.</span>{" "}
+          <span className={styles.sentence}>Energie haal ik uit bedenken, maken en oplossen.</span>{" "}
+          <span className={styles.sentence}>Het liefst iets dat ik nog moet ontdekken.</span>
         </SplitReveal>
       </div>
       <div className={styles.aboutPhoto}>
