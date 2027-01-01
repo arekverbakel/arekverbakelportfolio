@@ -111,7 +111,7 @@ function Parallax({ src, alt }) {
 
 export default function Services() {
   return (
-    <section className={styles.block}>
+    <section className={styles.block} data-rustig>
       <div className={styles.inner}>
         <div className={styles.intro}>
           <SplitReveal as="h2" className={styles.label}>

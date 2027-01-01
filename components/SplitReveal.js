@@ -16,10 +16,11 @@ if (typeof window !== "undefined") {
 // regel pas na seconden). "early" = zo ver onder het scherm begint hij al. De computer blijft op 1,6 s / 0,18 s / top 85%.
 const PHONE = { early: "5%", duration: 1.2, stagger: 0.12, STAGGER_TOTAL: 0.6 };
 
-// ▼ Telefoon, teksten op de projectpagina's. Elke regel begint pas als je hem echt ziet
+// ▼ Telefoon, teksten op de projectpagina's en in elk blok met data-rustig (Wie is die
+// mediavormgever, Diensten, Ervaringen). Elke regel begint pas als je hem echt ziet
 // ("inside" = zo ver binnen het scherm), zodat je de hele beweging meekrijgt.
 // "maxWait" = langer hoeft een regel nooit op de vorige te wachten, ook niet bij snel scrollen.
-const PROJECT = { inside: "-5%", duration: 1.5, stagger: 0.13, maxWait: 0.5 };
+const CALM = { inside: "-5%", duration: 1.5, stagger: 0.13, maxWait: 0.5 };
 
 /**
  * Splitst de tekst in regels en laat elke regel omhoog "in beeld schuiven"
@@ -94,8 +95,8 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
     };
     let io;
     const cancel = whenPageVisible(() => {
-      if (!desktop && el.closest("article")) {
-        // Projectpagina op de telefoon: regel voor regel, op het moment dat je hem ziet
+      if (!desktop && el.closest("article, [data-rustig]")) {
+        // Rustig op de telefoon: regel voor regel, op het moment dat je hem ziet
         let next = 0; // wanneer de volgende regel mag beginnen (ms)
         io = new IntersectionObserver(
           (entries) =>
@@ -103,11 +104,11 @@ export default function SplitReveal({ as: Tag = "div", className, children }) {
               if (!e.isIntersecting) return;
               io.unobserve(e.target);
               const now = performance.now();
-              const start = Math.min(Math.max(now, next), now + PROJECT.maxWait * 1000);
-              next = start + PROJECT.stagger * 1000;
-              rise(split.lines[wrappers.indexOf(e.target)], PROJECT.duration, (start - now) / 1000);
+              const start = Math.min(Math.max(now, next), now + CALM.maxWait * 1000);
+              next = start + CALM.stagger * 1000;
+              rise(split.lines[wrappers.indexOf(e.target)], CALM.duration, (start - now) / 1000);
             }),
-          { rootMargin: `0px 0px ${PROJECT.inside} 0px` }
+          { rootMargin: `0px 0px ${CALM.inside} 0px` }
         );
         wrappers.forEach((w) => io.observe(w));
         return;

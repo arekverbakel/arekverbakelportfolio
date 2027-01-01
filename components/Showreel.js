@@ -54,7 +54,7 @@ function Player({ src, still = false }) {
     let reveal;
     const cancel = whenPageVisible(() => {
       // De video staat verkleind op de pagina: reken de 24px om, zodat je er ook echt 24 ziet
-      const rise = (REVEAL.rise * mask.offsetWidth) / mask.getBoundingClientRect().width;
+      const rise = (REVEAL.rise * mask.offsetWidth) / (mask.getBoundingClientRect().width || 1); // || 1: op de telefoon is hij verborgen
       // Na het zandlopertje komt de pagina eerst zelf op, anders mis je de beweging
       const delay = document.querySelector("[data-laden]") ? REVEAL.afterLoader : REVEAL.delay;
       reveal = chipAnimate(

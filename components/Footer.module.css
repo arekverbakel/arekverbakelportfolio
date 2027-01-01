@@ -96,6 +96,22 @@
   clip-path: inset(0 round var(--radius));
 }
 
+/* Telefoon: echt matglas over één scherpe naam, zoals itsjay.us.
+   Niet in het vallende blaadje (.snapshot): daar is de getekende versie veel lichter. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not all and (hover: hover) and (pointer: fine) {
+    .footer:not(:global(.snapshot) *) .blur {
+      display: none;
+    }
+    .footer:not(:global(.snapshot) *) .pane {
+      clip-path: none;
+      background: var(--glass-clear);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+  }
+}
+
 .label {
   grid-area: 1 / 1;
   position: relative; /* boven het glas */

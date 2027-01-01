@@ -8,7 +8,7 @@ import styles from "./About.module.css";
  */
 export default function About() {
   return (
-    <section className={`container ${styles.about}`}>
+    <section className={`container ${styles.about}`} data-rustig>
       <div className={styles.aboutText}>
         <SplitReveal as="h2">WIE IS DIE MEDIAVORMGEVER?</SplitReveal>
         <SplitReveal as="p">

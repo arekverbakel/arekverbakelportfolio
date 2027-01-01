@@ -50,7 +50,7 @@ export default function OverMijPage() {
       <About />
 
       {/* ---------- ERVARINGEN (zelfde stijl als het dienstenblok op home) ---------- */}
-      <section className={styles.block}>
+      <section className={styles.block} data-rustig>
         <div className={styles.intro}>
           <SplitReveal as="h2" className={styles.blockTitle}>
             Ervaringen

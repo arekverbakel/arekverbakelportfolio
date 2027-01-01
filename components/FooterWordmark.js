@@ -2,20 +2,21 @@
 
 import { useEffect } from "react";
 import gsap from "gsap";
-import { chipAnimate, settle } from "@/lib/chipAnimation";
 import styles from "./Footer.module.css";
 
 // Hoe ver de naam meeschuift, als deel van de hoogte van de footer (hoger = meer).
 const DISTANCE = 0.4;
 
-// ▼ Telefoon: de naam glijdt één keer op zijn plek zodra de footer in beeld komt.
-const PHONE = { visible: 0.25, duration: 1.6, ease: "power3.out" }; // visible = zoveel van de footer zie je dan al
+// ▼ Telefoon (zelfde aanpak als itsjay.us): de naam schuift zachtjes een klein stukje mee.
+// distance = hoeveel px in totaal, soft = hoe rustig hij volgt in ms (hoger = trager, zachter)
+const PHONE = { distance: 84, soft: 90 };
 
 /**
  * "Arek Verbakel" groot in de footer. Wordt 5x gebruikt:
  * 1x scherp achter de blokken, en 1x wazig (blur) in elk blok. Die wazige
- * versie is één keer getekend en wordt daarna alleen verschoven. Dat ziet
- * eruit als matglas, maar kost de telefoon bijna niks.
+ * versie is één keer getekend en wordt daarna alleen verschoven.
+ * Telefoon: daar zie je alleen de scherpe, de blokken zijn echt matglas. De wazige
+ * versies zijn daar alleen voor het vallende blaadje (zie .snapshot in Footer.module.css).
  */
 export function Wordmark({ blur = false }) {
   return (
@@ -28,59 +29,78 @@ export function Wordmark({ blur = false }) {
 }
 
 /**
- * Telefoon: hier hangt de naam bewust NIET aan het scrollen. Vijf lagen die elk beeldje
- * je vinger moeten volgen lopen op een iPhone uit de pas, en dat zie je als geglitch.
- * Nu krijgen ze samen één beweging mee die vanzelf afloopt, hoe je ook scrollt.
- * Footer helemaal uit beeld = weer klaar voor de volgende keer.
+ * Telefoon: één scherpe naam, met echt matglas in de blokken erboven (Footer.module.css).
+ * Omdat het maar om een klein stukje gaat en hij met een zachte vertraging volgt,
+ * zie je geen schokjes, ook niet als de telefoon even een beeldje mist.
  */
-function slideOnce(box, items) {
-  let running = [];
-  let waiting = false;
-  const offset = () => -Math.round(box.offsetHeight * DISTANCE);
-  const reset = () => {
-    running.forEach((a) => a.cancel());
-    running = [];
-    const y = offset();
-    items.forEach((el) => (el.style.transform = `translate3d(0, ${y}px, 0)`));
-    waiting = true;
+function followScroll(box, items) {
+  // 100vh = scherm zonder adresbalk. window.innerHeight verspringt als die balk in- of uitklapt.
+  const ruler = document.createElement("div");
+  ruler.style.cssText = "position:fixed;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(ruler);
+
+  let y = null;
+  let frame = 0;
+  let before = 0;
+
+  const target = () => {
+    const r = box.getBoundingClientRect();
+    const progress = gsap.utils.clamp(0, 1, (ruler.offsetHeight - r.top) / r.height);
+    return (progress - 1) * PHONE.distance;
   };
-  const play = () => {
-    waiting = false;
-    const y = offset();
-    running = items.map((el) => {
-      const a = chipAnimate(el, (p) => ({ transform: `translate3d(0, ${y * (1 - p)}px, 0)` }), PHONE);
-      settle(a, el, { transform: "translate3d(0, 0, 0)" });
-      return a;
-    });
-    // Alle vijf exact tegelijk, anders loopt wazig niet gelijk met scherp
-    const now = document.timeline.currentTime;
-    running.forEach((a) => (a.startTime = now));
+  const show = (value) => {
+    y = value;
+    items.forEach((el) => (el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`));
   };
+  const tick = (now) => {
+    const goal = target();
+    const step = 1 - Math.exp(-Math.min(now - before, 50) / PHONE.soft);
+    before = now;
+    const rest = goal - y;
+    if (Math.abs(rest) < 0.05) {
+      show(goal);
+      frame = 0; // stil: niks meer rekenen tot je weer scrollt
+      return;
+    }
+    show(y + rest * step);
+    frame = requestAnimationFrame(tick);
+  };
+  const wake = () => {
+    if (frame) return;
+    before = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+
+  // Alleen als de footer in de buurt is
   const io = new IntersectionObserver(
     ([e]) => {
-      if (!e.isIntersecting) reset();
-      else if (waiting && e.intersectionRatio >= PHONE.visible) play();
+      window.removeEventListener("scroll", wake);
+      if (!e.isIntersecting) return;
+      window.addEventListener("scroll", wake, { passive: true });
+      wake();
     },
-    { threshold: [0, PHONE.visible] }
+    { rootMargin: "100px 0px" }
   );
-  reset();
+  show(target());
   io.observe(box);
   return () => {
     io.disconnect();
-    running.forEach((a) => a.cancel());
+    window.removeEventListener("scroll", wake);
+    cancelAnimationFrame(frame);
+    ruler.remove();
   };
 }
 
 /**
- * Laat de naam bewegen. Computer: schuift mee met het scrollen (parallax).
- * Telefoon: glijdt op zijn plek als de footer in beeld komt (slideOnce).
+ * Laat de naam meeschuiven met het scrollen (parallax).
+ * Telefoon: zie followScroll. Computer: hieronder.
  */
 export default function FooterMotion() {
   useEffect(() => {
     const items = [...document.querySelectorAll("#smooth-wrapper [data-wordmark]")];
     const box = items[0]?.closest("footer");
     if (!box) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return slideOnce(box, items);
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return followScroll(box, items);
     let last = null;
 
     const update = () => {
