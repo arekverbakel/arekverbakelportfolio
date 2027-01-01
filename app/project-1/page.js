@@ -48,8 +48,8 @@ export default function SmartProject() {
                   Smart is een marketingconsultant die ondernemers helpt om op
                   te vallen op social media. Voor dit merk maakte ik het logo
                   en de complete huisstijl, van kleurgebruik tot
-                  visitekaartjes en posters. Het moest er professioneel
-                  uitzien, maar ook persoonlijk blijven.
+                  visitekaartjes en posters. De gewenste uitstraling was
+                  professioneel en tegelijk persoonlijk.
                 </p>
               </div>
             </div>
@@ -65,9 +65,9 @@ export default function SmartProject() {
               <SplitReveal as="p" className={styles.text}>
                 Als je anderen helpt om op te vallen, moet je dat zelf ook
                 doen. Daar draait de hele huisstijl om: &ldquo;Stand Out. Be
-                Smart.&rdquo; De stijl moest zakelijk genoeg zijn voor
-                ondernemers, maar wel opvallen tussen alles wat er op social
-                media voorbijkomt.
+                Smart.&rdquo; Smart wilde een zakelijke stijl die ondernemers
+                aanspreekt en opvalt tussen alles wat er op social media
+                voorbijkomt.
               </SplitReveal>
             </div>
 
